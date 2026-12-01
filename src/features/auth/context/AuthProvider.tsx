@@ -1,9 +1,15 @@
-import { useEffect, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
 import type { StoredUserData } from "@/shared/types/auth.types";
 import { authStorage } from "../services/authStorage";
 import { USER_UPDATED_EVENT } from "@/shared/constants/auth.constants";
-import { AuthContext } from "./auth.context";
+import { AuthContext, type AuthContextValue } from "./auth.context";
 
 interface AuthProviderProps {
   children: ReactNode;
@@ -28,40 +34,39 @@ export function AuthProvider({ children }: AuthProviderProps) {
     return () => window.removeEventListener(USER_UPDATED_EVENT, syncAuthState);
   }, []);
 
-  const isAuthenticated = Boolean(token && user);
-
-  const login = (newToken: string, newUser: StoredUserData) => {
+  const login = useCallback((newToken: string, newUser: StoredUserData) => {
     authStorage.setToken(newToken);
     authStorage.setUser(newUser);
 
     setToken(newToken);
     setUser(newUser);
-  };
+  }, []);
 
-  const logout = () => {
+  const logout = useCallback(() => {
     authStorage.clear();
 
     setToken(null);
     setUser(null);
-  };
+  }, []);
 
-  const updateUser = (newUser: StoredUserData) => {
+  const updateUser = useCallback((newUser: StoredUserData) => {
     authStorage.setUser(newUser);
     setUser(newUser);
-  };
+  }, []);
 
-  return (
-    <AuthContext.Provider
-      value={{
-        user,
-        token,
-        isAuthenticated,
-        login,
-        logout,
-        updateUser,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
+  // Стабільне value: Header, Sidebar і Groups перемальовуються
+  // лише коли справді змінився користувач або токен.
+  const value = useMemo<AuthContextValue>(
+    () => ({
+      user,
+      token,
+      isAuthenticated: Boolean(token && user),
+      login,
+      logout,
+      updateUser,
+    }),
+    [user, token, login, logout, updateUser],
   );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
