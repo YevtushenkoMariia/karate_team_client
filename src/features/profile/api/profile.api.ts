@@ -1,10 +1,12 @@
 import api from "@/shared/api/axios.api";
 import { ENDPOINTS } from "@/shared/api/endpoints";
+import { parseApiResponse } from "@/shared/api/apiContract";
 import {
   type Profile,
   type ProfileRequest,
   type ProfileUpdateRequest,
 } from "../types/profile.types";
+import { profileSchema } from "./profile.schemas";
 import type { IProfileApi } from "./api.interface";
 
 export class ProfileApi implements IProfileApi {
@@ -17,12 +19,15 @@ export class ProfileApi implements IProfileApi {
       signal,
     });
 
-    return response.data;
+    return parseApiResponse(profileSchema, response.data, "профіль");
   }
 
-  public async updateProfile(userData: ProfileUpdateRequest): Promise<Profile> {
+  public async updateProfile(
+    userData: ProfileUpdateRequest,
+  ): Promise<Profile> {
     const response = await api.put(ENDPOINTS.user.profileUpdate, userData);
-    return response.data;
+
+    return parseApiResponse(profileSchema, response.data, "профіль");
   }
 }
 

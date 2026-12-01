@@ -7,13 +7,8 @@ import type {
 import type { LocationOption } from "../types/locations.type";
 import { KarateLevel } from "@/shared/types/karate_level";
 import { karateLevelConvertor } from "@/shared/utils/sportsmen";
-import {
-  STATUS_OPTIONS,
-  FALLBACK_CLUBS,
-  FALLBACK_CITIES,
-} from "../constants/profile.constants";
+import { STATUS_OPTIONS } from "../constants/profile.constants";
 import { userFormatter } from "@/shared/utils/profile";
-import { normalizeOptions } from "../utils/locations";
 import FieldRow from "./FieldRow";
 import { useLocations } from "../hooks/useLocations";
 
@@ -53,14 +48,10 @@ export default function ProfileEditForm({
   onFieldChange,
 }: ProfileEditFormProps) {
   const { citiesQuery, clubsQuery } = useLocations();
-  const cities = withCurrentOption(
-    citiesQuery.data ? normalizeOptions(citiesQuery.data) : FALLBACK_CITIES,
-    draft.city,
-  );
-  const clubs = withCurrentOption(
-    clubsQuery.data ? normalizeOptions(clubsQuery.data) : FALLBACK_CLUBS,
-    draft.club,
-  );
+  // Жодних підставних значень: якщо довідник не завантажився,
+  // показуємо помилку, а список лишається порожнім.
+  const cities = withCurrentOption(citiesQuery.data ?? [], draft.city);
+  const clubs = withCurrentOption(clubsQuery.data ?? [], draft.club);
 
   const handleLocationChange = (
     field: "city" | "club",
