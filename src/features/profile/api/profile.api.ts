@@ -5,9 +5,9 @@ import {
   type ProfileRequest,
   type ProfileUpdateRequest,
 } from "../types/profile.types";
-import type { IAuthApi } from "./api.interface";
+import type { IProfileApi } from "./api.interface";
 
-export class AuthApi implements IAuthApi {
+export class ProfileApi implements IProfileApi {
   public async getProfile(
     userData: ProfileRequest,
     signal?: AbortSignal,
@@ -26,4 +26,4 @@ export class AuthApi implements IAuthApi {
   }
 }
 
-export const authApiInstance = new AuthApi();
+export const profileApiInstance = new ProfileApi();

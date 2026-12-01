@@ -1,17 +1,17 @@
 import type { Role } from "@/shared/types/roles";
-import type { IAuthApi } from "../api/api.interface";
-import { authApiInstance } from "../api/profile.api";
+import type { IProfileApi } from "../api/api.interface";
+import { profileApiInstance } from "../api/profile.api";
 import type {
   Profile,
   ProfileRequest,
   ProfileUpdateRequest,
 } from "../types/profile.types";
 
-export class UserService {
-  private auth: IAuthApi;
+export class ProfileService {
+  private readonly profileApi: IProfileApi;
 
-  constructor(authApi: IAuthApi) {
-    this.auth = authApi;
+  constructor(profileApi: IProfileApi) {
+    this.profileApi = profileApi;
   }
 
   public async getProfileData(
@@ -29,7 +29,7 @@ export class UserService {
       role,
     };
 
-    const response = await this.auth.getProfile(requestData, signal);
+    const response = await this.profileApi.getProfile(requestData, signal);
 
     return response;
   }
@@ -37,10 +37,10 @@ export class UserService {
   public async updateProfile(
     payload: ProfileUpdateRequest,
   ): Promise<Profile> {
-    const response = await this.auth.updateProfile(payload);
+    const response = await this.profileApi.updateProfile(payload);
 
     return response;
   }
 }
 
-export const userService = new UserService(authApiInstance);
+export const profileService = new ProfileService(profileApiInstance);

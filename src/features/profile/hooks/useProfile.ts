@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/features/auth";
 import type { Role } from "@/shared/types/roles";
-import { userService } from "../services/profile.service";
+import { profileService } from "../services/profile.service";
 import type { ProfileUpdateRequest } from "../types/profile.types";
 
 export const profileKeys = {
@@ -22,7 +22,7 @@ export function useProfile() {
         throw new Error("Не вдалося визначити користувача");
       }
 
-      return userService.getProfileData(userId, role, signal);
+      return profileService.getProfileData(userId, role, signal);
     },
     enabled: Boolean(userId && role),
   });
@@ -33,6 +33,6 @@ export function useProfile() {
 export function useUpdateProfile() {
   return useMutation({
     mutationFn: (payload: ProfileUpdateRequest) =>
-      userService.updateProfile(payload),
+      profileService.updateProfile(payload),
   });
 }
