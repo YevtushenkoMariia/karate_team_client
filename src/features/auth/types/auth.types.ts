@@ -1,5 +1,6 @@
 
 import type { Role } from "@/shared/types/roles";
+import type { StoredUserData } from "@/shared/types/auth.types";
 
 export type LoginRequest = {
   email: string;
@@ -12,7 +13,33 @@ export type RegisterRequest = {
   surname: string;
   email: string;
   password: string;
-  confirmPassword: string
+  confirmPassword: string;
 };
 
-export type { StoredUserData } from "@/shared/types/auth.types";
+export type AuthUserDto = Omit<StoredUserData, "id"> & {
+  id: string | number;
+};
+
+export type LoginResponse =
+  | {
+      success: true;
+      token: string;
+      user: AuthUserDto;
+    }
+  | {
+      success: false;
+      message?: string;
+    };
+
+export type RegisterResponse =
+  | {
+      success: true;
+      token: string;
+      data: AuthUserDto;
+    }
+  | {
+      success: false;
+      message?: string;
+    };
+
+export type { StoredUserData };

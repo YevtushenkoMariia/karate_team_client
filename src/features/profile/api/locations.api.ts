@@ -1,19 +1,14 @@
 import api from "@/shared/api/axios.api";
+import type { LocationDto } from "../types/locations.type";
 
-
-
-export const getCities = async() => {
-
-    const response = await   api.get("/api/location/cities");
-
-    return response.data;
+export const getCities = async (): Promise<LocationDto[]> => {
+  const response = await api.get<LocationDto[]>("/api/location/cities");
+  return response.data;
 };
 
-export const getClubs = async() => {
-
-    const response = await  api.get("/api/location/clubs");
-
-    return response.data;
+export const getClubs = async (): Promise<LocationDto[]> => {
+  const response = await api.get<LocationDto[]>("/api/location/clubs");
+  return response.data;
 };
 
 

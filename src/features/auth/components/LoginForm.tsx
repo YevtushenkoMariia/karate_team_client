@@ -36,7 +36,7 @@ export default function LoginForm({
 
       if (result.success) {
         const user = {
-          id: result.user.id,
+          id: String(result.user.id),
           role: result.user.role,
           name: result.user.name,
           surname: result.user.surname,

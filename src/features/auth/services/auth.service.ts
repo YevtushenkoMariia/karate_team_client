@@ -1,7 +1,11 @@
 import { register } from "../api/auth.api";
 import { login } from "../api/auth.api";
-import type { RegisterRequest } from "../types/auth.types";
-import type { LoginRequest } from "../types/auth.types";
+import type {
+  LoginRequest,
+  LoginResponse,
+  RegisterRequest,
+  RegisterResponse,
+} from "../types/auth.types";
 
 export class AuthService {
   private IsNamesValid(name: string): boolean {
@@ -12,7 +16,7 @@ export class AuthService {
     return password === confirmPassword;
   }
 
-  public async register(data: RegisterRequest) {
+  public async register(data: RegisterRequest): Promise<RegisterResponse> {
     if (!this.IsPasswordEqual(data.password, data.confirmPassword)) {
       throw new Error("Passwords do not match");
     }
@@ -35,7 +39,7 @@ export class AuthService {
     return response;
   }
 
-  public async login(data: LoginRequest) {
+  public async login(data: LoginRequest): Promise<LoginResponse> {
     const requestData: LoginRequest = {
       email: data.email,
       password: data.password,
