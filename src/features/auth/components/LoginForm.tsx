@@ -6,6 +6,13 @@ import { useNavigate } from "react-router-dom";
 import FormField from "@/shared/components/FormField";
 import { authService } from "../services/auth.service";
 import { useAuth } from "../hooks/useAuth";
+import { getErrorMessage } from "@/shared/utils/errorMessage";
+import { useToast } from "@/shared/hooks/useToast";
+import {
+  getLocalizedAuthMessage,
+  getAuthFieldErrors,
+  type AuthFieldErrors,
+} from "../utils/authErrors";
 
 type LoginFormProps = {
   onRegisterClick?: () => void;
@@ -17,14 +24,17 @@ export default function LoginForm({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<AuthFieldErrors>({});
 
   const navigate = useNavigate();
   const { login } = useAuth();
+  const { showError } = useToast();
 
   const handleSubmit = async (
     event: FormEvent<HTMLFormElement>
   ) => {
     event.preventDefault();
+    setFieldErrors({});
 
     try {
       const result = await authService.login({
@@ -43,12 +53,32 @@ export default function LoginForm({
         login(result.token, user);
 
         navigate("/home");
+      } else {
+        const errors = getAuthFieldErrors(result);
+        if (Object.keys(errors).length > 0) {
+          setFieldErrors(errors);
+        } else {
+          showError(
+            getLocalizedAuthMessage(
+              result.message,
+              "Не вдалося увійти. Перевірте дані",
+            ),
+          );
+        }
       }
     } catch (error) {
-      console.error(
-        "Login failed:",
-        error instanceof Error ? error.message : "Unknown error",
-      );
+      const errors = getAuthFieldErrors(error);
+      if (Object.keys(errors).length > 0) {
+        setFieldErrors(errors);
+      } else {
+        showError(
+          getErrorMessage(
+            error,
+            "Не вдалося увійти. Спробуйте ще раз.",
+            "Забагато спроб входу. Зачекайте трохи та спробуйте ще раз.",
+          ),
+        );
+      }
     }
   };
 
@@ -62,8 +92,12 @@ export default function LoginForm({
         type="email"
         placeholder="Електронна пошта"
         value={email}
-        onChange={(event) => setEmail(event.target.value)}
+        onChange={(event) => {
+          setEmail(event.target.value);
+          setFieldErrors((previous) => ({ ...previous, email: undefined }));
+        }}
         icon={<User className="h-5 w-5" />}
+        error={fieldErrors.email}
       />
 
       <FormField
@@ -71,8 +105,12 @@ export default function LoginForm({
         type={showPassword ? "text" : "password"}
         placeholder="Пароль"
         value={password}
-        onChange={(event) => setPassword(event.target.value)}
+        onChange={(event) => {
+          setPassword(event.target.value);
+          setFieldErrors((previous) => ({ ...previous, password: undefined }));
+        }}
         icon={<Lock className="h-5 w-5" />}
+        error={fieldErrors.password}
         trailing={
           <button
             type="button"

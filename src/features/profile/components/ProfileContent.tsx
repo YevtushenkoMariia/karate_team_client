@@ -27,6 +27,8 @@ import {
 import { MOBILE_SIZE, TABLET_SIZE } from "@/shared/constants/mediaQuery";
 import { useAuth } from "@/features/auth";
 import type { Role } from "@/shared/types/roles";
+import { getErrorMessage } from "@/shared/utils/errorMessage";
+import { useToast } from "@/shared/hooks/useToast";
 
 type ProfileDraft = Partial<
   Omit<ProfileSportsmanData, "role"> & Omit<ProfileCoachData, "role">
@@ -46,6 +48,7 @@ export default function ProfileContent() {
 
   const [isEditing, setIsEditing] = useState(false);
   const [draft, setDraft] = useState<ProfileDraft>({});
+  const { showError } = useToast();
 
  useEffect(() => {
   const loadProfile = async () => {
@@ -60,12 +63,14 @@ export default function ProfileContent() {
       setUserData(profileData as ProfileSportsmanData | ProfileCoachData | null);
       setDraft(profileData as ProfileDraft);
     } catch (error) {
-      console.error("Failed to load profile:", error);
+      showError(
+        getErrorMessage(error, "Не вдалося завантажити профіль. Спробуйте ще раз."),
+      );
     }
   };
 
   void loadProfile();
-}, [user?.id, user?.role]);
+}, [showError, user?.id, user?.role]);
 
   const avatarLetter = userFormatter.GetAvatarLetter(
     userData?.name ?? "",
@@ -127,26 +132,23 @@ export default function ProfileContent() {
   const handleSave = async () => {
     if (!user?.id || !user?.role || !userData) return;
 
-    const payload: ProfileUpdateRequest = {
-      name: draft.name,
-      surname: draft.surname,
-      email: draft.email,
-      gender: draft.gender,
-      phone_number: draft.phone_number,
-      birth_date: toISOdate(draft.birth_date),
-      city: draft.city?.name?.trim() || undefined,
-      club: draft.club?.name?.trim() || undefined,
-      karate_level: draft.karate_level,
-      position: draft.position,
-      specialization: draft.specialization,
-      status: draft.status,
-    };
-
-    console.log("Saving profile with payload:", payload);
-
     try {
+      const payload: ProfileUpdateRequest = {
+        name: draft.name,
+        surname: draft.surname,
+        email: draft.email,
+        gender: draft.gender,
+        phone_number: draft.phone_number,
+        birth_date: toISOdate(draft.birth_date),
+        city: draft.city?.name?.trim() || undefined,
+        club: draft.club?.name?.trim() || undefined,
+        karate_level: draft.karate_level,
+        position: draft.position,
+        specialization: draft.specialization,
+        status: draft.status,
+      };
+
       const updatedProfileData = await userService.updateProfile(payload);
-      console.log("Profile updated successfully:", updatedProfileData);
 
       const updatedUser = {
         id: String(updatedProfileData.id),
@@ -167,7 +169,9 @@ export default function ProfileContent() {
       setDraft(updatedProfile);
       setIsEditing(false);
     } catch (error) {
-      console.error("Failed to update profile", error);
+      showError(
+        getErrorMessage(error, "Не вдалося зберегти профіль. Спробуйте ще раз."),
+      );
     }
   };
 

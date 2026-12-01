@@ -6,8 +6,15 @@ import type { Role } from "@/shared/types/roles";
 import type { StoredUserData } from "@/shared/types/auth.types";
 import { authService } from "../services/auth.service";
 import { useAuth } from "../hooks/useAuth";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { getErrorMessage } from "@/shared/utils/errorMessage";
+import { useToast } from "@/shared/hooks/useToast";
+import {
+  getLocalizedAuthMessage,
+  getAuthFieldErrors,
+  type AuthField,
+  type AuthFieldErrors,
+} from "../utils/authErrors";
 
 type RegisterFormProps = {
   onLoginClick?: () => void;
@@ -22,12 +29,19 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<AuthFieldErrors>({});
 
   const navigate = useNavigate();
   const { login } = useAuth();
+  const { showError } = useToast();
+
+  const clearFieldError = (field: AuthField) => {
+    setFieldErrors((previous) => ({ ...previous, [field]: undefined }));
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setFieldErrors({});
 
     try {
       const result = await authService.register({
@@ -41,22 +55,39 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
 
       if (result.success === true) {
         const user: StoredUserData = {
-          id: String(result.data.id),
-          role: result.data.role,
-          name: result.data.name,
-          surname: result.data.surname,
+          id: String(result.user.id),
+          role: result.user.role,
+          name: result.user.name,
+          surname: result.user.surname,
         };
 
         login(result.token, user);
         navigate("/home");
       } else {
-        console.log("Registration failed");
-        console.log(result.message);
+        const errors = getAuthFieldErrors(result);
+        if (Object.keys(errors).length > 0) {
+          setFieldErrors(errors);
+        } else {
+          showError(
+            getLocalizedAuthMessage(
+              result.message,
+              "Не вдалося зареєструватися",
+            ),
+          );
+        }
       }
     } catch (error) {
-      if (axios.isAxiosError(error)) {
-        console.log(error.response?.status);
-        console.log(error.response?.data);
+      const errors = getAuthFieldErrors(error);
+      if (Object.keys(errors).length > 0) {
+        setFieldErrors(errors);
+      } else {
+        showError(
+          getErrorMessage(
+            error,
+            "Не вдалося зареєструватися. Спробуйте ще раз.",
+            "Забагато спроб реєстрації. Зачекайте трохи та спробуйте ще раз.",
+          ),
+        );
       }
     }
   };
@@ -94,16 +125,24 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           type="text"
           placeholder="Прізвище"
           value={surname}
-          onChange={(event) => setLastName(event.target.value)}
+          onChange={(event) => {
+            setLastName(event.target.value);
+            clearFieldError("surname");
+          }}
           icon={<User className="h-5 w-5" />}
+          error={fieldErrors.surname}
         />
         <FormField
           id="firstName"
           type="text"
           placeholder="Ім’я"
           value={name}
-          onChange={(event) => setFirstName(event.target.value)}
+          onChange={(event) => {
+            setFirstName(event.target.value);
+            clearFieldError("name");
+          }}
           icon={<User className="h-5 w-5" />}
+          error={fieldErrors.name}
         />
       </div>
 
@@ -112,8 +151,12 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
         type="email"
         placeholder="Електронна пошта"
         value={email}
-        onChange={(event) => setEmail(event.target.value)}
+        onChange={(event) => {
+          setEmail(event.target.value);
+          clearFieldError("email");
+        }}
         icon={<Mail className="h-5 w-5" />}
+        error={fieldErrors.email}
       />
 
       <FormField
@@ -121,8 +164,12 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
         type={showPassword ? "text" : "password"}
         placeholder="Пароль"
         value={password}
-        onChange={(event) => setPassword(event.target.value)}
+        onChange={(event) => {
+          setPassword(event.target.value);
+          clearFieldError("password");
+        }}
         icon={<Lock className="h-5 w-5" />}
+        error={fieldErrors.password}
         trailing={
           <button
             type="button"
@@ -144,8 +191,12 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
         type={showConfirmPassword ? "text" : "password"}
         placeholder="Підтвердіть пароль"
         value={confirmPassword}
-        onChange={(event) => setConfirmPassword(event.target.value)}
+        onChange={(event) => {
+          setConfirmPassword(event.target.value);
+          clearFieldError("confirmPassword");
+        }}
         icon={<Lock className="h-5 w-5" />}
+        error={fieldErrors.confirmPassword}
         trailing={
           <button
             type="button"

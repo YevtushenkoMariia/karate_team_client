@@ -1,11 +1,14 @@
 import AppRouter from './routes/AppRouter'
 import { AuthProvider } from "@/features/auth";
+import { ToastProvider } from "@/shared/components/ToastProvider";
 
 function App() {
   return (
-    <AuthProvider>
-      <AppRouter />
-    </AuthProvider>
+    <ToastProvider>
+      <AuthProvider>
+        <AppRouter />
+      </AuthProvider>
+    </ToastProvider>
   );
 }
 

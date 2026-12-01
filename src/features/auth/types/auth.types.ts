@@ -35,7 +35,7 @@ export type RegisterResponse =
   | {
       success: true;
       token: string;
-      data: AuthUserDto;
+      user: AuthUserDto;
     }
   | {
       success: false;

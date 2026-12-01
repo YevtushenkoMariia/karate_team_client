@@ -6,6 +6,7 @@ import type {
   RegisterRequest,
   RegisterResponse,
 } from "../types/auth.types";
+import { AuthValidationError } from "../utils/authErrors";
 
 export class AuthService {
   private IsNamesValid(name: string): boolean {
@@ -18,11 +19,21 @@ export class AuthService {
 
   public async register(data: RegisterRequest): Promise<RegisterResponse> {
     if (!this.IsPasswordEqual(data.password, data.confirmPassword)) {
-      throw new Error("Passwords do not match");
+      throw new AuthValidationError("confirmPassword", "Паролі не збігаються.");
     }
 
-    if (!this.IsNamesValid(data.name) || !this.IsNamesValid(data.surname)) {
-      throw new Error("Entered name and surname are invalid!");
+    if (!this.IsNamesValid(data.name)) {
+      throw new AuthValidationError(
+        "name",
+        "Ім’я має містити щонайменше 2 символи.",
+      );
+    }
+
+    if (!this.IsNamesValid(data.surname)) {
+      throw new AuthValidationError(
+        "surname",
+        "Прізвище має містити щонайменше 2 символи.",
+      );
     }
 
     const requestData: RegisterRequest = {

@@ -1,5 +1,26 @@
 @import "tailwindcss";
 
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.toast-slide-in {
+  animation: toast-slide-in 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-slide-in {
+    animation: none;
+  }
+}
+
 @theme {
   /* =========================
      FONTS
