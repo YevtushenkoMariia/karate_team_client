@@ -32,8 +32,6 @@ export default function LoginForm({
         password,
       });
 
-      console.log("Login result:", result);
-
       if (result.success) {
         const user = {
           id: String(result.user.id),
@@ -45,14 +43,12 @@ export default function LoginForm({
         login(result.token, user);
 
         navigate("/home");
-
-        console.log("OK");
-      } else {
-        console.log("FAILED");
-        console.log(result);
       }
     } catch (error) {
-      console.error("Login failed:", error);
+      console.error(
+        "Login failed:",
+        error instanceof Error ? error.message : "Unknown error",
+      );
     }
   };
 
