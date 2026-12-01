@@ -17,7 +17,7 @@ export type ProfileRequest = {
   role: Role;
 };
 
-/** Body for PUT /api/user/profile-update — matches server UpdateUserProfileSchema */
+/** Body for PUT /api/v1/user/profile-update — matches server UpdateUserProfileSchema */
 export type ProfileUpdateRequest = {
   name?: string;
   surname?: string;
