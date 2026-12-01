@@ -19,7 +19,11 @@ import {
   userFormatter,
 } from "@/shared/utils/profile";
 import FieldRow from "./FieldRow";
-import { toISOdate } from "@/shared/utils/dataFormatter";
+import {
+  formatDateForView,
+  toDateInputValue,
+  toISOdate,
+} from "@/shared/utils/dataFormatter";
 import { MOBILE_SIZE, TABLET_SIZE } from "@/shared/constants/mediaQuery";
 import { useAuth } from "@/features/auth";
 import type { Role } from "@/shared/types/roles";
@@ -49,9 +53,12 @@ export default function ProfileContent() {
 
     try {
       const data = await userService.getProfileData(user.id, user.role);
+      const profileData = data
+        ? { ...data, birth_date: toDateInputValue(data.birth_date) }
+        : null;
 
-      setUserData(data as ProfileSportsmanData | ProfileCoachData | null);
-      setDraft(data as ProfileDraft);
+      setUserData(profileData as ProfileSportsmanData | ProfileCoachData | null);
+      setDraft(profileData as ProfileDraft);
     } catch (error) {
       console.error("Failed to load profile:", error);
     }
@@ -75,7 +82,10 @@ export default function ProfileContent() {
   const generalInfoItems = [
     { label: "Електронна пошта", value: userData?.email ?? "—" },
     { label: "Номер телефону", value: userData?.phone_number ?? "—" },
-    { label: "Дата народження", value: userData?.birth_date ?? "—" },
+    {
+      label: "Дата народження",
+      value: formatDateForView(userData?.birth_date),
+    },
     { label: "Місто", value: userData?.city?.name ?? "—" },
   ];
 
@@ -147,7 +157,10 @@ export default function ProfileContent() {
 
       updateUser(updatedUser);
 
-      const updatedProfile = updatedProfileData as
+      const updatedProfile = {
+        ...updatedProfileData,
+        birth_date: toDateInputValue(updatedProfileData.birth_date),
+      } as
         | ProfileSportsmanData
         | ProfileCoachData;
       setUserData(updatedProfile);

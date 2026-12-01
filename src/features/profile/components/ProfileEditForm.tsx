@@ -102,11 +102,11 @@ export default function ProfileEditForm({
         <FieldRow label="Дата народження">
           <input
             className={fieldControlClassName}
+            type="date"
             value={draft.birth_date ?? ""}
             onChange={(event) =>
               onFieldChange("birth_date", event.target.value)
             }
-            placeholder="Дата народження"
           />
         </FieldRow>
         <FieldRow label="Місто">

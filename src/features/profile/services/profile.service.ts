@@ -30,10 +30,6 @@ export class UserService {
 
     const response = await this.auth.getProfile(requestData);
 
-    response.birth_date = new Date(response.birth_date).toLocaleDateString(
-      "uk-UA",
-    );
-
     return response;
   }
 
@@ -43,9 +39,6 @@ export class UserService {
     console.log("Updating profile with payload:", payload);
 
     const response = await this.auth.updateProfile(payload);
-    response.birth_date = new Date(response.birth_date).toLocaleDateString(
-      "uk-UA",
-    );
 
     return response;
   }
