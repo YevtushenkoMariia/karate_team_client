@@ -1,3 +1,5 @@
+import type { Id } from "@/shared/types/id.types";
+import type { Role } from "@/shared/types/roles";
 import type {
   GroupData,
   GroupMember,
@@ -8,6 +10,25 @@ import type {
 } from "../types/groups.types";
 import type { IGroupApi } from "../api/group.interface";
 import { groupApiInstance } from "../api/groups";
+import { MissingGroupContextError } from "../utils/groupsErrors";
+
+function requireUserId(userId: Id | undefined): void {
+  if (!userId) {
+    throw new MissingGroupContextError("Не вдалося визначити користувача");
+  }
+}
+
+function requireRole(role: Role | undefined): void {
+  if (!role) {
+    throw new MissingGroupContextError("Не вдалося визначити роль користувача");
+  }
+}
+
+function requireGroupId(groupId: Id | undefined): void {
+  if (!groupId) {
+    throw new MissingGroupContextError("Не вдалося визначити групу");
+  }
+}
 
 export class GroupsService {
   private readonly groupsApi: IGroupApi;
@@ -15,85 +36,48 @@ export class GroupsService {
   constructor(groupsApi: IGroupApi) {
     this.groupsApi = groupsApi;
   }
+
   public async getGroups(
     userData: GroupsRequest,
     signal?: AbortSignal,
   ): Promise<GroupData[]> {
-    const { userId, role } = userData;
+    requireUserId(userData.userId);
+    requireRole(userData.role);
 
-    if (!userId || !role) {
-      console.error("User ID or role is missing. Cannot fetch groups");
-      return [];
-    }
-
-    const requestData: GroupsRequest = {
-      userId,
-      role,
-    };
-
-    const response = await this.groupsApi.getGroups(requestData, signal);
-    return response;
+    // Порожній масив тут означає саме «груп немає»:
+    // будь-яка помилка запиту підіймається вище.
+    return this.groupsApi.getGroups(userData, signal);
   }
 
   public async getGroup(
     userData: GroupRequest,
     signal?: AbortSignal,
   ): Promise<GroupData | null> {
-    const { userId, groupId } = userData;
+    requireUserId(userData.userId);
+    requireGroupId(userData.groupId);
 
-    if (
-      !userId ||
-      groupId === undefined ||
-      groupId === null ||
-      groupId === ""
-    ) {
-      console.error("User ID or group ID is missing. Cannot fetch group");
-      return null;
-    }
-
-    const response = await this.groupsApi.getGroup(userData, signal);
-    return response;
+    return this.groupsApi.getGroup(userData, signal);
   }
 
   public async joinGroup(
     userData: JoinGroupRequest,
   ): Promise<GroupData | null> {
-    const { userId, groupCode } = userData;
+    requireUserId(userData.userId);
 
-    if (!userId) {
-      console.error("User ID is missing. Cannot join group");
-      return null;
-    }
-
-    const requestData: JoinGroupRequest = {
-      userId,
-      groupCode: groupCode.trim(),
-    };
-    const response = await this.groupsApi.joinGroup(requestData);
-    return response;
+    return this.groupsApi.joinGroup({
+      userId: userData.userId,
+      groupCode: userData.groupCode.trim(),
+    });
   }
 
   public async getGroupMembers(
     userData: GroupMembersRequest,
     signal?: AbortSignal,
   ): Promise<GroupMember[]> {
-    const { userId, groupId } = userData;
+    requireUserId(userData.userId);
+    requireGroupId(userData.groupId);
 
-    if (
-      !userId ||
-      groupId === undefined ||
-      groupId === null ||
-      groupId === ""
-    ) {
-      console.error(
-        "User ID or group ID is missing. Cannot fetch group members",
-      );
-      return [];
-    }
-
-    const response = await this.groupsApi.getGroupMembers(userData, signal);
-
-    return response;
+    return this.groupsApi.getGroupMembers(userData, signal);
   }
 }
 
