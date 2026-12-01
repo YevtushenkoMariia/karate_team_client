@@ -1,4 +1,3 @@
-
 import type { Role } from "@/shared/types/roles";
 import type { StoredUserData } from "@/shared/types/auth.types";
 
@@ -16,9 +15,7 @@ export type RegisterRequest = {
   confirmPassword: string;
 };
 
-export type AuthUserDto = Omit<StoredUserData, "id"> & {
-  id: string | number;
-};
+export type AuthUserDto = StoredUserData;
 
 export type LoginResponse =
   | {

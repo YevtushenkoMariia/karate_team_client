@@ -1,17 +1,18 @@
+import type { Id } from "@/shared/types/id.types";
 
 export type ProfileResponse = {
   birth_date: string;
   city: {
-    id: string | number;
+    id: Id;
     name: string;
   };
   club: {
-    id: string | number;
+    id: Id;
     name: string;
   };
   email: string;
   gender: string;
-  id: string | number;
+  id: Id;
   karate_level: string;
   name: string;
   surname: string;

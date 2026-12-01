@@ -1,10 +1,12 @@
+import type { Id } from "@/shared/types/id.types";
+
 export type LocationOption = {
-  id?: string | number;
+  id?: Id;
   name?: string;
   value?: string;
 };
 
 export type LocationDto = {
-  id: string | number;
+  id: Id;
   name: string;
 };

@@ -1,3 +1,5 @@
+import type { Id } from "@/shared/types/id.types";
+
 export const API_PREFIX = "/api/v1";
 
 export const ENDPOINTS = {
@@ -14,11 +16,11 @@ export const ENDPOINTS = {
     clubs: `${API_PREFIX}/location/clubs`,
   },
   groups: {
-    list: (userId: string) => `${API_PREFIX}/${userId}/groups`,
-    detail: (userId: string, groupId: string | number) =>
+    list: (userId: Id) => `${API_PREFIX}/${userId}/groups`,
+    detail: (userId: Id, groupId: Id) =>
       `${API_PREFIX}/${userId}/groups/${groupId}`,
-    join: (userId: string) => `${API_PREFIX}/${userId}/groups/join`,
-    members: (userId: string, groupId: string | number) =>
+    join: (userId: Id) => `${API_PREFIX}/${userId}/groups/join`,
+    members: (userId: Id, groupId: Id) =>
       `${API_PREFIX}/${userId}/groups/${groupId}/members`,
   },
 } as const;

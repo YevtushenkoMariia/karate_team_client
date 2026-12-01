@@ -1,25 +1,25 @@
-
 import { type Role } from "@/shared/types/roles";
+import type { Id } from "@/shared/types/id.types";
 
 export type GroupsRequest = {
-  userId: string;
+  userId: Id;
   role: Role;
 };
 
 export type GroupRequest = {
-  userId: string;
-  groupId: string | number;
+  userId: Id;
+  groupId: Id;
   role?: Role;
 };
 
 export type GroupAuthor = {
-  id?: string;
+  id?: Id;
   name: string;
   surname: string;
 };
 
 export type GroupData = {
-  id: string;
+  id: Id;
   name: string;
   code: string;
   membersCount: number;
@@ -27,18 +27,18 @@ export type GroupData = {
 };
 
 export type JoinGroupRequest = {
-  userId: string;
+  userId: Id;
   groupCode: string;
 };
 
 export type GroupMembersRequest = {
-  userId: string;
-  groupId: string | number;
+  userId: Id;
+  groupId: Id;
 };
 
 export type GroupMember = {
-  id: string;
+  id: Id;
   name: string;
   surname: string;
   role: Role;
-}
+};

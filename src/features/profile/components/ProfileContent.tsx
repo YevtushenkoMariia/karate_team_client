@@ -167,7 +167,7 @@ export default function ProfileContent() {
         await updateProfileMutation.mutateAsync(payload);
 
       const updatedUser = {
-        id: String(updatedProfileData.id),
+        id: updatedProfileData.id,
         role: updatedProfileData.role as Role,
         name: updatedProfileData.name,
         surname: updatedProfileData.surname,

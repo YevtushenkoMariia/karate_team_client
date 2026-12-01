@@ -1,19 +1,20 @@
 import { type Role } from "@/shared/types/roles";
 import { type KarateLevel } from "@/shared/types/karate_level";
+import type { Id } from "@/shared/types/id.types";
 
 export type ProfileLocation = {
-  id: string | number;
+  id: Id;
   name: string;
 };
 
 export type ProfileCoachRef = {
-  id: string | number;
+  id: Id;
   name: string;
   surname: string;
 };
 
 export type ProfileRequest = {
-  userId: string;
+  userId: Id;
   role: Role;
 };
 
@@ -34,7 +35,7 @@ export type ProfileUpdateRequest = {
 };
 
 export interface ProfileData {
-  id: string | number;
+  id: Id;
   name: string;
   surname: string;
   role: Role;

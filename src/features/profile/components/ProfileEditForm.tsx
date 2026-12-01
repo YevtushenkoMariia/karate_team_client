@@ -1,3 +1,4 @@
+import type { Id } from "@/shared/types/id.types";
 import type {
   ProfileCoachData,
   ProfileLocation,
@@ -53,7 +54,7 @@ export default function ProfileEditForm({
   const handleLocationChange = (
     field: "city" | "club",
     value: string,
-    id: string | number | null,
+    id: Id | null,
   ) => {
     onFieldChange(field, {
       id: id ?? "",
@@ -135,7 +136,7 @@ export default function ProfileEditForm({
               handleLocationChange(
                 "city",
                 value,
-                matchedOption?.id ? String(matchedOption.id) : null,
+                matchedOption?.id ?? null,
               );
             }}
             placeholder="Місто"
@@ -177,7 +178,7 @@ export default function ProfileEditForm({
                 handleLocationChange(
                   "club",
                   value,
-                  matchedOption?.id ? String(matchedOption.id) : null,
+                  matchedOption?.id ?? null,
                 );
               }}
               placeholder="Клуб"
@@ -244,7 +245,7 @@ export default function ProfileEditForm({
                 handleLocationChange(
                   "club",
                   value,
-                  matchedOption?.id ? String(matchedOption.id) : null,
+                  matchedOption?.id ?? null,
                 );
               }}
               placeholder="Клуб"

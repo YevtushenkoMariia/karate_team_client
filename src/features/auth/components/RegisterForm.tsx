@@ -55,7 +55,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
 
       if (result.success === true) {
         const user: StoredUserData = {
-          id: String(result.user.id),
+          id: result.user.id,
           role: result.user.role,
           name: result.user.name,
           surname: result.user.surname,
