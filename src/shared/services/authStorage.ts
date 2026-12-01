@@ -1,5 +1,11 @@
 import { TOKEN_KEY, USER_KEY } from "../constants/auth.constants";
 import type { StoredUserData } from "../types/auth.types";
+import { isTokenExpired } from "../utils/jwt.utils";
+
+export type StoredSession = {
+  token: string | null;
+  user: StoredUserData | null;
+};
 
 export const authStorage = {
   getToken() {
@@ -31,5 +37,23 @@ export const authStorage = {
   clear() {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
+  },
+
+  /**
+   * Сесія зі сховища. Протермінований токен одразу прибирається,
+   * щоб застосунок не стартував у стані «залогінений».
+   */
+  getSession(): StoredSession {
+    const token = this.getToken();
+
+    if (!token || isTokenExpired(token)) {
+      if (token) {
+        this.clear();
+      }
+
+      return { token: null, user: null };
+    }
+
+    return { token, user: this.getUser() };
   },
 };

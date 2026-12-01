@@ -7,7 +7,7 @@ import {
 } from "react";
 
 import type { StoredUserData } from "@/shared/types/auth.types";
-import { authStorage } from "../services/authStorage";
+import { authStorage, type StoredSession } from "@/shared/services/authStorage";
 import { USER_UPDATED_EVENT } from "@/shared/constants/auth.constants";
 import { AuthContext, type AuthContextValue } from "./auth.context";
 
@@ -16,18 +16,16 @@ interface AuthProviderProps {
 }
 
 export function AuthProvider({ children }: AuthProviderProps) {
-  const [user, setUser] = useState<StoredUserData | null>(() =>
-    authStorage.getUser(),
+  // Протермінований токен прибирається ще до першого рендера,
+  // тому ProtectedRoute не пустить у застосунок із мертвою сесією.
+  const [session, setSession] = useState<StoredSession>(() =>
+    authStorage.getSession(),
   );
-
-  const [token, setToken] = useState<string | null>(() =>
-    authStorage.getToken(),
-  );
+  const { user, token } = session;
 
   useEffect(() => {
     const syncAuthState = () => {
-      setUser(authStorage.getUser());
-      setToken(authStorage.getToken());
+      setSession(authStorage.getSession());
     };
 
     window.addEventListener(USER_UPDATED_EVENT, syncAuthState);
@@ -38,20 +36,18 @@ export function AuthProvider({ children }: AuthProviderProps) {
     authStorage.setToken(newToken);
     authStorage.setUser(newUser);
 
-    setToken(newToken);
-    setUser(newUser);
+    setSession({ token: newToken, user: newUser });
   }, []);
 
   const logout = useCallback(() => {
     authStorage.clear();
 
-    setToken(null);
-    setUser(null);
+    setSession({ token: null, user: null });
   }, []);
 
   const updateUser = useCallback((newUser: StoredUserData) => {
     authStorage.setUser(newUser);
-    setUser(newUser);
+    setSession((previous) => ({ ...previous, user: newUser }));
   }, []);
 
   // Стабільне value: Header, Sidebar і Groups перемальовуються
