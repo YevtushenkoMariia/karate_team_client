@@ -4,7 +4,7 @@ import type { ProfileResponse } from "../types/response.type";
 
 export interface IAuthApi {
 
-    getProfile(userData: ProfileRequest): Promise<ProfileResponse>;
+    getProfile(userData: ProfileRequest, signal?: AbortSignal): Promise<ProfileResponse>;
 
     updateProfile(userData: ProfileUpdateRequest): Promise<ProfileResponse>;
 }

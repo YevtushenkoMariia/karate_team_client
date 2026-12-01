@@ -1,6 +1,6 @@
 import { Check, Pencil, Undo2, User } from "lucide-react";
-import { userService } from "../services/profile.service";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import ProfileEditForm from "./ProfileEditForm";
 import ProfileInfoList from "./ProfileInfoList";
 import type {
@@ -29,6 +29,7 @@ import { useAuth } from "@/features/auth";
 import type { Role } from "@/shared/types/roles";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import { useToast } from "@/shared/hooks/useToast";
+import { profileKeys, useProfile, useUpdateProfile } from "../hooks/useProfile";
 
 type ProfileDraft = Partial<
   Omit<ProfileSportsmanData, "role"> & Omit<ProfileCoachData, "role">
@@ -41,36 +42,55 @@ export default function ProfileContent() {
   const isTablet = useMediaQuery(TABLET_SIZE);
 
   const { user, updateUser } = useAuth();
-
-  const [userData, setUserData] = useState<
-    ProfileSportsmanData | ProfileCoachData | null
-  >(null);
-
+  const profileQuery = useProfile();
+  const updateProfileMutation = useUpdateProfile();
+  const queryClient = useQueryClient();
   const [isEditing, setIsEditing] = useState(false);
   const [draft, setDraft] = useState<ProfileDraft>({});
   const { showError } = useToast();
 
- useEffect(() => {
-  const loadProfile = async () => {
-    if (!user?.id || !user?.role) return;
+  const userData = profileQuery.data
+    ? ({
+        ...profileQuery.data,
+        birth_date: toDateInputValue(profileQuery.data.birth_date),
+      } as ProfileSportsmanData | ProfileCoachData)
+    : null;
 
-    try {
-      const data = await userService.getProfileData(user.id, user.role);
-      const profileData = data
-        ? { ...data, birth_date: toDateInputValue(data.birth_date) }
-        : null;
+  if (!user?.id || !user.role) {
+    return (
+      <p className="p-8 text-center text-body text-(--dark-grey)">
+        Не вдалося визначити користувача
+      </p>
+    );
+  }
 
-      setUserData(profileData as ProfileSportsmanData | ProfileCoachData | null);
-      setDraft(profileData as ProfileDraft);
-    } catch (error) {
-      showError(
-        getErrorMessage(error, "Не вдалося завантажити профіль. Спробуйте ще раз"),
-      );
-    }
-  };
+  if (profileQuery.isLoading) {
+    return (
+      <p className="p-8 text-center text-body text-(--dark-grey)">
+        Завантаження профілю...
+      </p>
+    );
+  }
 
-  void loadProfile();
-}, [showError, user?.id, user?.role]);
+  if (profileQuery.isError) {
+    return (
+      <div className="flex flex-col items-center gap-3 p-8 text-center">
+        <p className="text-body text-(--red)">
+          {getErrorMessage(
+            profileQuery.error,
+            "Не вдалося завантажити профіль",
+          )}
+        </p>
+        <button
+          type="button"
+          className="text-button text-(--green) underline"
+          onClick={() => void profileQuery.refetch()}
+        >
+          Спробувати ще раз
+        </button>
+      </div>
+    );
+  }
 
   const avatarLetter = userFormatter.GetAvatarLetter(
     userData?.name ?? "",
@@ -148,7 +168,8 @@ export default function ProfileContent() {
         status: draft.status,
       };
 
-      const updatedProfileData = await userService.updateProfile(payload);
+      const updatedProfileData =
+        await updateProfileMutation.mutateAsync(payload);
 
       const updatedUser = {
         id: String(updatedProfileData.id),
@@ -158,15 +179,18 @@ export default function ProfileContent() {
       };
 
       updateUser(updatedUser);
+      queryClient.setQueryData(
+        profileKeys.detail(user.id, user.role),
+        updatedProfileData,
+      );
 
-      const updatedProfile = {
+      const normalizedProfile = {
         ...updatedProfileData,
         birth_date: toDateInputValue(updatedProfileData.birth_date),
       } as
         | ProfileSportsmanData
         | ProfileCoachData;
-      setUserData(updatedProfile);
-      setDraft(updatedProfile);
+      setDraft(normalizedProfile);
       setIsEditing(false);
     } catch (error) {
       showError(
@@ -320,9 +344,10 @@ export default function ProfileContent() {
               onClick={() => {
                 void handleSave();
               }}
+              disabled={updateProfileMutation.isPending}
             >
               <Check className="h-4 w-4" />
-              Зберегти
+              {updateProfileMutation.isPending ? "Збереження..." : "Зберегти"}
             </button>
           </div>
         )}

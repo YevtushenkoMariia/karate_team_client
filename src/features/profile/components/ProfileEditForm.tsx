@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import type {
   ProfileCoachData,
   ProfileLocation,
@@ -6,16 +5,15 @@ import type {
 } from "../types/profile.types";
 import { KarateLevel } from "@/shared/types/karate_level";
 import { karateLevelConvertor } from "@/shared/utils/sportsmen";
-import { getCities, getClubs } from "../api/locations.api";
 import {
   STATUS_OPTIONS,
   FALLBACK_CLUBS,
   FALLBACK_CITIES,
 } from "../constants/profile.constants";
-import type { LocationOption } from "../types/locations.type";
 import { userFormatter } from "@/shared/utils/profile";
 import { normalizeOptions } from "../utils/locations";
 import FieldRow from "./FieldRow";
+import { useLocations } from "../hooks/useLocations";
 
 type ProfileDraft = Partial<
   Omit<ProfileSportsmanData, "role"> & Omit<ProfileCoachData, "role">
@@ -42,26 +40,15 @@ export default function ProfileEditForm({
   role,
   onFieldChange,
 }: ProfileEditFormProps) {
-  const [cities, setCities] = useState<LocationOption[]>(FALLBACK_CITIES);
-  const [clubs, setClubs] = useState<LocationOption[]>(FALLBACK_CLUBS);
+  const { citiesQuery, clubsQuery } = useLocations();
+  const cities = citiesQuery.data
+    ? normalizeOptions(citiesQuery.data)
+    : FALLBACK_CITIES;
+  const clubs = clubsQuery.data
+    ? normalizeOptions(clubsQuery.data)
+    : FALLBACK_CLUBS;
   // add list of coaches
   // const [coaches, setCoach] = useState(null);
-
-  useEffect(() => {
-    const fetchLocations = async () => {
-      try {
-        const citiesResponse = await getCities();
-        const clubsResponse = await getClubs();
-
-        setCities(normalizeOptions(citiesResponse));
-        setClubs(normalizeOptions(clubsResponse));
-      } catch (error) {
-        console.error("Failed to fetch location options", error);
-      }
-    };
-
-    void fetchLocations();
-  }, []);
 
   const handleLocationChange = (
     field: "city" | "club",
@@ -79,6 +66,35 @@ export default function ProfileEditForm({
 
   return (
     <>
+      {(citiesQuery.isLoading || clubsQuery.isLoading) && (
+        <p className="col-span-full text-small text-(--dark-grey)">
+          Завантаження міст і клубів...
+        </p>
+      )}
+      {citiesQuery.isError && (
+        <div className="col-span-full text-small text-(--red)">
+          Не вдалося завантажити список міст
+          <button
+            type="button"
+            className="ml-2 underline"
+            onClick={() => void citiesQuery.refetch()}
+          >
+            Спробувати ще раз
+          </button>
+        </div>
+      )}
+      {clubsQuery.isError && (
+        <div className="col-span-full text-small text-(--red)">
+          Не вдалося завантажити список клубів
+          <button
+            type="button"
+            className="ml-2 underline"
+            onClick={() => void clubsQuery.refetch()}
+          >
+            Спробувати ще раз
+          </button>
+        </div>
+      )}
       <dl className={listClassName}>
         <FieldRow label="Електронна пошта">
           <input

@@ -1,15 +1,13 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import clsx from "clsx";
-import { groupService } from "../services/groups.services";
-import type { GroupData } from "../types/groups.types";
 import TABS, { type GroupTab } from "../constants/groupsTabs.constants";
-import { useAuth } from "@/features/auth";
 import GroupInfoTab from "./groupTabs/groupInfoTab";
 import GroupMembersTab from "./groupTabs/groupMembersTab";
 import GroupPlansTab from "./groupTabs/groupPlansTab";
-import type { GroupRequest } from "../types/groups.types";
+import { useGroup } from "../hooks/useGroups";
+import { getErrorMessage } from "@/shared/utils/errorMessage";
 
 const CARD_CLASSNAME =
   "rounded-[20px] border-2 border-(--grey) bg-(--white) shadow-xs";
@@ -18,49 +16,22 @@ export default function GroupInfoContent() {
   const { groupId } = useParams();
   const navigate = useNavigate();
 
-  const { user } = useAuth();
-  const [group, setGroup] = useState<GroupData | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState("");
-
+  const groupQuery = useGroup(groupId);
+  const group = groupQuery.data ?? null;
   const [activeTab, setActiveTab] = useState<GroupTab>("info");
-
-  useEffect(() => {
-    const loadGroup = async () => {
-      if (!user?.id || !groupId) {
-        setIsLoading(false);
-        setError("Не вдалося завантажити групу");
-        return;
-      }
-
-      const userData: GroupRequest = {
-        userId: user.id,
-        groupId,
-        role: user.role
-      }
-
-      try {
-        const data = await groupService.getGroup(userData);
-        setGroup(data);
-        if (!data) {
-          setError("Групу не знайдено");
-        }
-      } catch {
-        setError("Не вдалося завантажити інформацію про групу");
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    void loadGroup();
-  }, [user?.id, groupId]);
+  const errorMessage = groupQuery.error
+    ? getErrorMessage(
+        groupQuery.error,
+        "Не вдалося завантажити інформацію про групу",
+      )
+    : "Групу не знайдено";
 
   const pageTitle = group?.name ?? "Група";
 
   return (
     <div>
       <h1 className="mt-3 font-family-header text-2xl font-bold text-(--black) sm:text-3xl">
-        {isLoading ? "Завантаження..." : pageTitle}
+        {groupQuery.isLoading ? "Завантаження..." : pageTitle}
       </h1>
 
       <button
@@ -75,13 +46,22 @@ export default function GroupInfoContent() {
       </button>
 
       <div className="mt-2 pb-8">
-        {isLoading ? (
+        {groupQuery.isLoading ? (
           <GroupInfoSkeleton />
         ) : !group ? (
           <div className={clsx(CARD_CLASSNAME, "px-5 py-12 text-center")}>
             <p className="font-family-desc text-body text-(--red)">
-              {error || "Групу не знайдено"}
+              {errorMessage}
             </p>
+            {groupQuery.isError && (
+              <button
+                type="button"
+                className="mt-3 text-button text-(--green) underline"
+                onClick={() => void groupQuery.refetch()}
+              >
+                Спробувати ще раз
+              </button>
+            )}
           </div>
         ) : (
           <div className="flex flex-col gap-4">

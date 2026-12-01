@@ -17,6 +17,7 @@ export class UserService {
   public async getProfileData(
     userId?: string,
     role?: Role,
+    signal?: AbortSignal,
   ): Promise<ProfileResponse | null> {
     if (!userId || !role) {
       console.error("User ID or role is missing. Cannot fetch profile data");
@@ -28,7 +29,7 @@ export class UserService {
       role,
     };
 
-    const response = await this.auth.getProfile(requestData);
+    const response = await this.auth.getProfile(requestData, signal);
 
     return response;
   }
@@ -36,8 +37,6 @@ export class UserService {
   public async updateProfile(
     payload: ProfileUpdateRequest,
   ): Promise<ProfileResponse> {
-    console.log("Updating profile with payload:", payload);
-
     const response = await this.auth.updateProfile(payload);
 
     return response;

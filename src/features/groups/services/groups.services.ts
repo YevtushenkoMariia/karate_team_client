@@ -15,7 +15,10 @@ export class GroupsService {
   constructor(groupsApi: IGroupApi) {
     this.groupsApi = groupsApi;
   }
-  public async getGroups(userData: GroupsRequest): Promise<GroupData[]> {
+  public async getGroups(
+    userData: GroupsRequest,
+    signal?: AbortSignal,
+  ): Promise<GroupData[]> {
     const { userId, role } = userData;
 
     if (!userId || !role) {
@@ -28,11 +31,14 @@ export class GroupsService {
       role,
     };
 
-    const response = await this.groupsApi.getGroups(requestData);
+    const response = await this.groupsApi.getGroups(requestData, signal);
     return response;
   }
 
-  public async getGroup(userData: GroupRequest): Promise<GroupData | null> {
+  public async getGroup(
+    userData: GroupRequest,
+    signal?: AbortSignal,
+  ): Promise<GroupData | null> {
     const { userId, groupId } = userData;
 
     if (
@@ -45,7 +51,7 @@ export class GroupsService {
       return null;
     }
 
-    const response = await this.groupsApi.getGroup(userData);
+    const response = await this.groupsApi.getGroup(userData, signal);
     return response;
   }
 
@@ -69,6 +75,7 @@ export class GroupsService {
 
   public async getGroupMembers(
     userData: GroupMembersRequest,
+    signal?: AbortSignal,
   ): Promise<GroupMember[]> {
     const { userId, groupId } = userData;
 
@@ -84,7 +91,7 @@ export class GroupsService {
       return [];
     }
 
-    const response = await this.groupsApi.getGroupMembers(userData);
+    const response = await this.groupsApi.getGroupMembers(userData, signal);
 
     return response;
   }

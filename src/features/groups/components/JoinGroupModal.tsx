@@ -1,45 +1,45 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Hash, X } from "lucide-react";
 import FormField from "@/shared/components/FormField";
-import { groupService } from "../services/groups.services";
 import axios from "axios";
 import { useAuth } from "@/features/auth";
-import type { JoinGroupRequest } from "../types/groups.types";
 import { removeTrailingPeriod } from "@/shared/utils/errorMessage";
+import { useJoinGroup } from "../hooks/useGroups";
 
 type JoinGroupModalProps = {
   open: boolean;
   onClose: () => void;
-  onJoined: () => void;
 };
 
 export default function JoinGroupModal({
   open,
   onClose,
-  onJoined,
 }: JoinGroupModalProps) {
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const { user } = useAuth();
+  const joinGroupMutation = useJoinGroup();
+
+  const closeModal = useCallback(() => {
+    setCode("");
+    setError("");
+    onClose();
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) {
-      setCode("");
-      setError("");
-      setIsSubmitting(false);
       return;
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        onClose();
+        closeModal();
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, onClose]);
+  }, [open, closeModal]);
 
   if (!open) {
     return null;
@@ -54,19 +54,20 @@ export default function JoinGroupModal({
       return;
     }
 
-    setIsSubmitting(true);
     setError("");
 
-    const userData: JoinGroupRequest = {
-      userId: user?.id ?? "",
-      groupCode: trimmedCode,
-    };
+    if (!user?.id) {
+      setError("Не вдалося визначити користувача");
+      return;
+    }
 
     try {
-      await groupService.joinGroup(userData);
+      await joinGroupMutation.mutateAsync({
+        userId: user.id,
+        groupCode: trimmedCode,
+      });
 
-      onJoined();
-      onClose();
+      closeModal();
     } catch (joinError) {
       if (axios.isAxiosError(joinError)) {
         const message =
@@ -80,8 +81,6 @@ export default function JoinGroupModal({
       } else {
         setError("Не вдалося приєднатися. Спробуйте ще раз");
       }
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
@@ -91,7 +90,7 @@ export default function JoinGroupModal({
         type="button"
         aria-label="Закрити"
         className="absolute inset-0 bg-(--black)/40"
-        onClick={onClose}
+        onClick={closeModal}
       />
 
       <div className="relative z-10 w-full max-w-md rounded-[24px] bg-(--white) p-6 shadow-xl">
@@ -111,7 +110,7 @@ export default function JoinGroupModal({
           <button
             type="button"
             aria-label="Закрити"
-            onClick={onClose}
+            onClick={closeModal}
             className="rounded-lg p-2 text-(--dark-grey) transition-colors hover:bg-(--hover-nav-bg) hover:text-(--black)"
           >
             <X className="h-5 w-5" />
@@ -139,17 +138,17 @@ export default function JoinGroupModal({
           <div className="flex justify-end gap-3 pt-2">
             <button
               type="button"
-              onClick={onClose}
+              onClick={closeModal}
               className="rounded-full px-5 py-2.5 text-button text-(--dark-grey) transition-colors hover:bg-(--hover-nav-bg) hover:text-(--black)"
             >
               Скасувати
             </button>
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={joinGroupMutation.isPending}
               className="rounded-full bg-(--red) px-5 py-2.5 text-button text-white transition hover:bg-(--middle-red) disabled:opacity-60"
             >
-              {isSubmitting ? "Приєднання..." : "Приєднатися"}
+              {joinGroupMutation.isPending ? "Приєднання..." : "Приєднатися"}
             </button>
           </div>
         </form>

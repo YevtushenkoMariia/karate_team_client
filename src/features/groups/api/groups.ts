@@ -11,27 +11,33 @@ import type { IGroupApi } from "./group.interface";
 import { ENDPOINTS } from "@/shared/api/endpoints";
 
 export class GroupsApi implements IGroupApi {
-  public async getGroups(userData: GroupsRequest): Promise<GroupData[]> {
+  public async getGroups(
+    userData: GroupsRequest,
+    signal?: AbortSignal,
+  ): Promise<GroupData[]> {
     const { userId, role } = userData;
 
     const response = await api.get(ENDPOINTS.groups.list(userId), {
       params: { role },
+      signal,
     });
 
-    console.log("getGroups response:", response);
     return response.data;
   }
 
-  public async getGroup(userData: GroupRequest): Promise<GroupData> {
+  public async getGroup(
+    userData: GroupRequest,
+    signal?: AbortSignal,
+  ): Promise<GroupData> {
     const { userId, groupId, role } = userData;
     const response = await api.get(
       ENDPOINTS.groups.detail(userId, groupId),
       {
-      params: role ? { role } : undefined,
+        params: role ? { role } : undefined,
+        signal,
       },
     );
 
-    console.log("getGroup response:", response);
     return response.data;
   }
 
@@ -42,43 +48,20 @@ export class GroupsApi implements IGroupApi {
     const response = await api.post(ENDPOINTS.groups.join(userId), {
       groupCode,
     });
-    console.log("joinGroup response:", response);
     return response.data;
   }
 
   public async getGroupMembers(
     userData: GroupMembersRequest,
+    signal?: AbortSignal,
   ): Promise<GroupMember[]> {
     const { userId, groupId } = userData;
 
-    console.log(`Fetching members for userId: ${userId}, groupId: ${groupId}`);
-
     const response = await api.get(
       ENDPOINTS.groups.members(userId, groupId),
+      { signal },
     );
 
-    // const response: GroupMember[] = [
-    //     {
-    //         id: 1,
-    //         name: "John",
-    //         surname: "Doe",
-    //         role: 'ADMIN',
-    //     },
-    //     {
-    //         id: 2,
-    //         name: "Jane",
-    //         surname: "Smith",
-    //         role: 'SPORTSMAN',
-    //     },
-    //     {
-    //         id: 3,
-    //         name: "Alice",
-    //         surname: "Johnson",
-    //         role: 'SPORTSMAN',
-    //     }
-    // ]
-
-    console.log("getGroupMembers response:", response);
     return response.data;
   }
 }

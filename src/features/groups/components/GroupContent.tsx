@@ -6,12 +6,13 @@ import JoinGroupModal from "./JoinGroupModal";
 import { MOBILE_SIZE, TABLET_SIZE } from "@/shared/constants/mediaQuery";
 import { useGroups } from "../hooks/useGroups";
 import { useAuth } from "@/features/auth";
+import { getErrorMessage } from "@/shared/utils/errorMessage";
 
 export default function GroupContent() {
   const isMobile = useMediaQuery(MOBILE_SIZE);
   const isTablet = useMediaQuery(TABLET_SIZE);
   const { user } = useAuth();
-  const { groups, loadGroups } = useGroups();
+  const { groups, isLoading, error, refetch } = useGroups();
   const [isJoinOpen, setIsJoinOpen] = useState(false);
 
   const canCreateGroup = user?.role === "ADMIN" || user?.role === "COACH";
@@ -31,7 +32,24 @@ export default function GroupContent() {
         </button>
       </div>
 
-      {groups.length > 0 ? (
+      {isLoading ? (
+        <p className="p-8 text-center text-body text-(--dark-grey)">
+          Завантаження груп...
+        </p>
+      ) : error ? (
+        <div className="flex flex-col items-center gap-3 p-8 text-center">
+          <p className="text-body text-(--red)">
+            {getErrorMessage(error, "Не вдалося завантажити групи")}
+          </p>
+          <button
+            type="button"
+            className="text-button text-(--green) underline"
+            onClick={() => void refetch()}
+          >
+            Спробувати ще раз
+          </button>
+        </div>
+      ) : groups.length > 0 ? (
         <div
           className={` mx-auto w-full grid gap-4 pb-28
         ${isMobile ? "grid-cols-1 " : isTablet ? "grid-cols-2" : "grid-cols-2"}
@@ -64,9 +82,6 @@ export default function GroupContent() {
       <JoinGroupModal
         open={isJoinOpen}
         onClose={() => setIsJoinOpen(false)}
-        onJoined={() => {
-          void loadGroups();
-        }}
       />
     </>
   );
