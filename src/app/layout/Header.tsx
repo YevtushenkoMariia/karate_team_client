@@ -47,8 +47,7 @@ export default function Header({
         >
           <img src={logo} alt="Kata Team" className="h-8 w-8 rounded-full" />
           <span
-            className="text-section-body font-bold text-(--black) uppercase"
-            style={{ fontFamily: "var(--font-family-header)" }}
+            className="font-heading text-section-body font-bold text-(--black) uppercase"
           >
             Kata Team
           </span>
@@ -63,16 +62,14 @@ export default function Header({
         >
           <span
             className="flex h-9 w-9 items-center justify-center rounded-full  
-            text-sm font-bold text-(--white)"
-            style={{ fontFamily: "var(--font-family-header)", 
-              backgroundColor: userFormatter.getAvatarColor(displayName), }}
+            font-heading text-sm font-bold text-(--white)"
+            style={{ backgroundColor: userFormatter.getAvatarColor(displayName) }}
              
           >
             {avatarLetter}
           </span>
           <span
-            className="hidden text-sm font-semibold text-(--black) sm:inline"
-            style={{ fontFamily: "var(--font-family-main)" }}
+            className="hidden font-body text-sm font-semibold text-(--black) sm:inline"
           >
             {displayName}
           </span>

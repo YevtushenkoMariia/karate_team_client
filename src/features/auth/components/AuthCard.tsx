@@ -12,7 +12,6 @@ export default function AuthCard({ title, subtitle, children }: AuthCardProps) {
       <div className="mb-8 space-y-0">
         <h1
           className="text-page-title text-(--black)"
-          style={{ fontFamily: "var(--font-family-header)" }}
         >
           {title}
         </h1>

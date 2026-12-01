@@ -30,7 +30,7 @@ export default function GroupInfoContent() {
 
   return (
     <div>
-      <h1 className="mt-3 font-family-header text-2xl font-bold text-(--black) sm:text-3xl">
+      <h1 className="mt-3 font-heading text-2xl font-bold text-(--black) sm:text-3xl">
         {groupQuery.isLoading ? "Завантаження..." : pageTitle}
       </h1>
 

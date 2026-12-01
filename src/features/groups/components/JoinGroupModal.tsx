@@ -98,7 +98,6 @@ export default function JoinGroupModal({
           <div>
             <h2
               className="text-modal-title text-(--black)"
-              style={{ fontFamily: "var(--font-family-header)" }}
             >
               Приєднатися до групи
             </h2>

@@ -72,8 +72,7 @@ export default function NavigationSideBar({
               className="h-10 w-10 shrink-0 rounded-full"
             />
             <span
-              className="truncate text-sm font-bold tracking-wide text-(--black) uppercase"
-              style={{ fontFamily: "var(--font-family-header)" }}
+              className="truncate font-heading text-sm font-bold tracking-wide text-(--black) uppercase"
             >
               Kata Team
             </span>
@@ -132,10 +131,9 @@ export default function NavigationSideBar({
                       {!collapsed && (
                         <span
                           className={clsx(
-                            "text-sm transition-colors",
+                            "font-body text-sm transition-colors",
                             isActive ? "font-bold" : "",
                           )}
-                          style={{ fontFamily: "var(--font-family-main)" }}
                         >
                           {item.name}
                         </span>

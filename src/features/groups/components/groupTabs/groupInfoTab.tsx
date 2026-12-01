@@ -1,9 +1,4 @@
 import { useState } from "react";
-import {
-  MOBILE_SIZE,
-  TABLET_SIZE,
-} from "@/shared/constants/mediaQuery";
-import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { formatMembersCount } from "@/shared/utils/dataFormatter";
 import {  userFormatter } from "@/shared/utils/profile";
 import type { GroupData } from "../../types/groups.types";
@@ -15,9 +10,6 @@ type GroupInfoTabProps = {
 };
 
 export default function GroupInfoTab({ group }: GroupInfoTabProps) {
-  const isMobile = useMediaQuery(MOBILE_SIZE);
-  const isTablet = useMediaQuery(TABLET_SIZE);
-
   const authorName = userFormatter.GetDisplayName(
     group?.author?.name,
     group?.author?.surname,
@@ -44,16 +36,13 @@ export default function GroupInfoTab({ group }: GroupInfoTabProps) {
     <div
       className={clsx(
         "rounded-[20px] border-2 border-(--grey) bg-(--white) shadow-xs",
-        "flex flex-col p-4 sm:flex-row sm:items-center ",
-        " min-w-04",
-        isMobile ? "flex-col items-start gap-4" : "flex-row items-center gap-8",
+        "flex min-w-0 flex-col gap-4 p-4 md:flex-row md:items-center md:gap-8",
       )}
     >
       <div
         className={clsx(
           "flex h-20 w-20 shrink-0 items-center justify-center",
-          "rounded-full font-family-header text-[28px] text-section-title text-(--white)",
-          isMobile ? "self-center" : "",
+          "self-center rounded-full font-heading text-[28px] text-section-title text-(--white)",
         )}
         style={{ backgroundColor: userFormatter.getAvatarColor(group.name) }}
       >
@@ -74,12 +63,7 @@ export default function GroupInfoTab({ group }: GroupInfoTabProps) {
         </div>
       </div>
 
-      <div
-        className={clsx(
-          "flex min-w-0 flex-col ",
-          isMobile ? "ml-0" : isTablet ? "ml-8" : "ml-10",
-        )}
-      >
+      <div className="flex min-w-0 flex-col md:ml-8 lg:ml-10">
         <span className="truncate text-small text-(--dark-grey)">
           Код групи
         </span>

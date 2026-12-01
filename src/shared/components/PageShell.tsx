@@ -16,7 +16,6 @@ const pageTitle = title ?? getNavTitle(pathname, NAV_ITEMS);
     <div>
       <h1
         className="text-page-title"
-        style={{ fontFamily: "var(--font-family-header)" }}
       >
         {pageTitle}
       </h1>

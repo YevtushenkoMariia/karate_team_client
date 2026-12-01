@@ -9,7 +9,6 @@ import type {
   ProfileLocation,
   ProfileUpdateRequest,
 } from "../types/profile.types";
-import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import clsx from "clsx";
 import {
   karateLevelConvertor,
@@ -24,7 +23,6 @@ import {
   toDateInputValue,
   toISOdate,
 } from "@/shared/utils/dataFormatter";
-import { MOBILE_SIZE, TABLET_SIZE } from "@/shared/constants/mediaQuery";
 import { useAuth } from "@/features/auth";
 import type { Role } from "@/shared/types/roles";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
@@ -38,9 +36,6 @@ type ProfileDraft = Partial<
 };
 
 export default function ProfileContent() {
-  const isMobile = useMediaQuery(MOBILE_SIZE);
-  const isTablet = useMediaQuery(TABLET_SIZE);
-
   const { user, updateUser } = useAuth();
   const profileQuery = useProfile();
   const updateProfileMutation = useUpdateProfile();
@@ -203,22 +198,14 @@ export default function ProfileContent() {
     <>
       <div className="w-full overflow-hidden">
         <div
-          className={clsx(
-            "grid py-4 px-4",
-            isMobile
-              ? "grid-cols-1 gap-3"
-              : isTablet
-                ? "grid-cols-2 gap-4"
-                : "grid-cols-3 gap-6",
-          )}
+          className="grid grid-cols-1 gap-3 px-4 py-4 md:grid-cols-2 md:gap-4 lg:grid-cols-3 lg:gap-6"
         >
           {/* Card */}
           <div
             className={clsx(
               "flex flex-col rounded-[20px] border-4 border-(--light-green) bg-(--white) px-8 py-8 shadow-md",
-              isTablet
-                ? "col-span-2 flex-row items-center gap-8"
-                : "col-span-1 gap-4",
+              "col-span-1 gap-4 md:col-span-2 md:flex-row md:items-center md:gap-8",
+              "lg:col-span-1 lg:flex-col lg:items-stretch lg:gap-4",
             )}
           >
             <div className="flex flex-col items-center md:items-start">

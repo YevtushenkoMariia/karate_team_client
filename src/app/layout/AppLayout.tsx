@@ -45,8 +45,8 @@ export default function AppLayout() {
       )}
 
       <div
-        className={`flex min-h-screen min-w-0 flex-1 flex-col transition-[margin] duration-300 ${
-          isDesktop ? (sidebarOpen ? "ml-64" : "ml-20") : "ml-0"
+        className={`ml-0 flex min-h-screen min-w-0 flex-1 flex-col transition-[margin] duration-300 ${
+          desktopOpen ? "lg:ml-64" : "lg:ml-20"
         }`}
       >
         <Header

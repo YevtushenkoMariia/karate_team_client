@@ -21,7 +21,7 @@ const avatarLetter   = userFormatter.GetAvatarLetter(member.name, member.surname
       <div
         className={clsx(
           "flex h-16 w-16 shrink-0 items-center justify-center",
-          "rounded-full font-family-header text-section-title",
+          "rounded-full font-heading text-section-title",
           "text-(--white)",
         )}
         style={{
