@@ -8,18 +8,15 @@ export class UserInfoFormatter {
    * @param surname 
    * @returns 2 letter for the avatar 
    */
-  public  GetAvatarLetter(name: string, surname: string) {
-    if (
-      (name == null && surname == null) ||
-      (name == undefined && surname == undefined)
-    ) {
-      console.error("Both name and surname are null or undefined");
-      return "";
-    }
-
-    const letter = (name?.charAt(0) + surname?.charAt(0)).toUpperCase();
-
-    return letter ?? "";
+  public GetAvatarLetter(
+    name?: string | null,
+    surname?: string | null,
+  ): string {
+    return [name, surname]
+      .map((part) => part?.trim().charAt(0) ?? "")
+      .filter(Boolean)
+      .join("")
+      .toUpperCase();
   }
 
   /**

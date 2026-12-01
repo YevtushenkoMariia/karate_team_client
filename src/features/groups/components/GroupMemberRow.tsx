@@ -13,12 +13,9 @@ export default function GroupMemberRow({ member }: GroupMemberRowProps) {
 const avatarLetter   = userFormatter.GetAvatarLetter(member.name, member.surname);
   return (
     <div
-      key={member.id}
       className={clsx(
         "flex items-center gap-4 border-2 border-(--grey)",
-        "rounded-[20px] p-4 bg-(-white) shadow-xs transition-all duration-200",
-        "hover:-translate-y-0.5 hover:border-(--light-grey) hover:shadow-md active:scale-[0.99]",
-        "cursor-pointer w-full",
+        "rounded-[20px] p-4 bg-(-white) shadow-xs w-full",
       )}
     >
       <div
