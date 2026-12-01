@@ -5,6 +5,7 @@ import { groupService } from "../services/groups.services";
 import axios from "axios";
 import { useAuth } from "@/features/auth";
 import type { JoinGroupRequest } from "../types/groups.types";
+import { removeTrailingPeriod } from "@/shared/utils/errorMessage";
 
 type JoinGroupModalProps = {
   open: boolean;
@@ -70,12 +71,14 @@ export default function JoinGroupModal({
       if (axios.isAxiosError(joinError)) {
         const message =
           joinError.response?.data?.message ??
-          "Не вдалося приєднатися. Перевірте код групи.";
+          "Не вдалося приєднатися. Перевірте код групи";
         setError(
-          typeof message === "string" ? message : "Не вдалося приєднатися.",
+          typeof message === "string"
+            ? removeTrailingPeriod(message)
+            : "Не вдалося приєднатися",
         );
       } else {
-        setError("Не вдалося приєднатися. Спробуйте ще раз.");
+        setError("Не вдалося приєднатися. Спробуйте ще раз");
       }
     } finally {
       setIsSubmitting(false);

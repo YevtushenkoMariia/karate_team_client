@@ -19,20 +19,20 @@ export class AuthService {
 
   public async register(data: RegisterRequest): Promise<RegisterResponse> {
     if (!this.IsPasswordEqual(data.password, data.confirmPassword)) {
-      throw new AuthValidationError("confirmPassword", "Паролі не збігаються.");
+      throw new AuthValidationError("confirmPassword", "Паролі не збігаються");
     }
 
     if (!this.IsNamesValid(data.name)) {
       throw new AuthValidationError(
         "name",
-        "Ім’я має містити щонайменше 2 символи.",
+        "Ім’я має містити щонайменше 2 символи",
       );
     }
 
     if (!this.IsNamesValid(data.surname)) {
       throw new AuthValidationError(
         "surname",
-        "Прізвище має містити щонайменше 2 символи.",
+        "Прізвище має містити щонайменше 2 символи",
       );
     }
 

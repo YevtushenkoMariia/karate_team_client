@@ -11,7 +11,7 @@ export function useGroups() {
   const loadGroups = useCallback( async () => {
 
     if (!user?.id || !user?.role){
-        console.error("USE GROUPS:User ID or role is missing. Cannot load groups.");
+        console.error("USE GROUPS:User ID or role is missing. Cannot load groups");
         return;
     }
 

@@ -19,7 +19,7 @@ export class GroupsService {
     const { userId, role } = userData;
 
     if (!userId || !role) {
-      console.error("User ID or role is missing. Cannot fetch groups.");
+      console.error("User ID or role is missing. Cannot fetch groups");
       return [];
     }
 
@@ -41,7 +41,7 @@ export class GroupsService {
       groupId === null ||
       groupId === ""
     ) {
-      console.error("User ID or group ID is missing. Cannot fetch group.");
+      console.error("User ID or group ID is missing. Cannot fetch group");
       return null;
     }
 
@@ -55,7 +55,7 @@ export class GroupsService {
     const { userId, groupCode } = userData;
 
     if (!userId) {
-      console.error("User ID is missing. Cannot join group.");
+      console.error("User ID is missing. Cannot join group");
       return null;
     }
 
@@ -79,7 +79,7 @@ export class GroupsService {
       groupId === ""
     ) {
       console.error(
-        "User ID or group ID is missing. Cannot fetch group members.",
+        "User ID or group ID is missing. Cannot fetch group members",
       );
       return [];
     }

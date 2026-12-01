@@ -74,8 +74,8 @@ export default function LoginForm({
         showError(
           getErrorMessage(
             error,
-            "Не вдалося увійти. Спробуйте ще раз.",
-            "Забагато спроб входу. Зачекайте трохи та спробуйте ще раз.",
+            "Не вдалося увійти. Спробуйте ще раз",
+            "Забагато спроб входу. Зачекайте трохи та спробуйте ще раз",
           ),
         );
       }
@@ -102,8 +102,8 @@ export default function LoginForm({
           setFieldErrors((previous) => ({
             ...previous,
             email: event.currentTarget.validity.valueMissing
-              ? "Введіть електронну пошту."
-              : "Введіть коректну електронну пошту.",
+              ? "Введіть електронну пошту"
+              : "Введіть коректну електронну пошту",
           }));
         }}
         icon={<User className="h-5 w-5" />}
@@ -124,7 +124,7 @@ export default function LoginForm({
           event.preventDefault();
           setFieldErrors((previous) => ({
             ...previous,
-            password: "Введіть пароль.",
+            password: "Введіть пароль",
           }));
         }}
         icon={<Lock className="h-5 w-5" />}

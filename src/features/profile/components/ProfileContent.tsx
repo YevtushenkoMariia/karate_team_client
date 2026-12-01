@@ -64,7 +64,7 @@ export default function ProfileContent() {
       setDraft(profileData as ProfileDraft);
     } catch (error) {
       showError(
-        getErrorMessage(error, "Не вдалося завантажити профіль. Спробуйте ще раз."),
+        getErrorMessage(error, "Не вдалося завантажити профіль. Спробуйте ще раз"),
       );
     }
   };
@@ -170,7 +170,7 @@ export default function ProfileContent() {
       setIsEditing(false);
     } catch (error) {
       showError(
-        getErrorMessage(error, "Не вдалося зберегти профіль. Спробуйте ще раз."),
+        getErrorMessage(error, "Не вдалося зберегти профіль. Спробуйте ще раз"),
       );
     }
   };

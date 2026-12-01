@@ -19,7 +19,7 @@ export class UserService {
     role?: Role,
   ): Promise<ProfileResponse | null> {
     if (!userId || !role) {
-      console.error("User ID or role is missing. Cannot fetch profile data.");
+      console.error("User ID or role is missing. Cannot fetch profile data");
       return null;
     }
 

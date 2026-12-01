@@ -4,6 +4,10 @@ function isCyrillicMessage(message: string): boolean {
   return /[\u0400-\u04FF]/.test(message);
 }
 
+export function removeTrailingPeriod(message: string): string {
+  return message.replace(/\.+\s*$/, "");
+}
+
 export function getRateLimitMessage(message?: string): string | undefined {
   const normalizedMessage = message?.toLowerCase() ?? "";
   const isRateLimited =
@@ -27,21 +31,21 @@ export function getRateLimitMessage(message?: string): string | undefined {
     const [, amount, unit] = timeMatch;
     const isMinutes = /min|хвилин/.test(unit);
     const duration = isMinutes
-      ? `${amount} хв.`
+      ? `${amount} хв`
       : Number(amount) >= 60
-        ? `${Math.ceil(Number(amount) / 60)} хв.`
-        : `${amount} с.`;
+        ? `${Math.ceil(Number(amount) / 60)} хв`
+        : `${amount} с`;
 
-    return `Перевищено ліміт ${limitLabel}. Спробуйте ще раз через ${duration}.`;
+    return `Перевищено ліміт ${limitLabel}. Спробуйте ще раз через ${duration}`;
   }
 
-  return `Перевищено ліміт ${limitLabel}. Зачекайте трохи та спробуйте ще раз.`;
+  return `Перевищено ліміт ${limitLabel}. Зачекайте трохи та спробуйте ще раз`;
 }
 
 export function getErrorMessage(
   error: unknown,
   fallback: string,
-  rateLimitFallback = "Перевищено ліміт запитів. Зачекайте трохи та спробуйте ще раз.",
+  rateLimitFallback = "Перевищено ліміт запитів. Зачекайте трохи та спробуйте ще раз",
 ): string {
   if (axios.isAxiosError(error)) {
     const responseData: unknown = error.response?.data;
@@ -67,7 +71,7 @@ export function getErrorMessage(
       responseMessage.trim()
     ) {
       return isCyrillicMessage(responseMessage)
-        ? responseMessage
+        ? removeTrailingPeriod(responseMessage)
         : fallback;
     }
 
@@ -80,7 +84,9 @@ export function getErrorMessage(
       return rateLimitMessage;
     }
 
-    return isCyrillicMessage(error.message) ? error.message : fallback;
+    return isCyrillicMessage(error.message)
+      ? removeTrailingPeriod(error.message)
+      : fallback;
   }
 
   return fallback;

@@ -84,8 +84,8 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
         showError(
           getErrorMessage(
             error,
-            "Не вдалося зареєструватися. Спробуйте ще раз.",
-            "Забагато спроб реєстрації. Зачекайте трохи та спробуйте ще раз.",
+            "Не вдалося зареєструватися. Спробуйте ще раз",
+            "Забагато спроб реєстрації. Зачекайте трохи та спробуйте ще раз",
           ),
         );
       }
@@ -136,8 +136,8 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
             setFieldErrors((previous) => ({
               ...previous,
               surname: event.currentTarget.validity.valueMissing
-                ? "Введіть прізвище."
-                : "Прізвище має містити щонайменше 2 символи.",
+                ? "Введіть прізвище"
+                : "Прізвище має містити щонайменше 2 символи",
             }));
           }}
           icon={<User className="h-5 w-5" />}
@@ -159,8 +159,8 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
             setFieldErrors((previous) => ({
               ...previous,
               name: event.currentTarget.validity.valueMissing
-                ? "Введіть ім’я."
-                : "Ім’я має містити щонайменше 2 символи.",
+                ? "Введіть ім’я"
+                : "Ім’я має містити щонайменше 2 символи",
             }));
           }}
           icon={<User className="h-5 w-5" />}
@@ -183,8 +183,8 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           setFieldErrors((previous) => ({
             ...previous,
             email: event.currentTarget.validity.valueMissing
-              ? "Введіть електронну пошту."
-              : "Введіть коректну електронну пошту.",
+              ? "Введіть електронну пошту"
+              : "Введіть коректну електронну пошту",
           }));
         }}
         icon={<Mail className="h-5 w-5" />}
@@ -207,8 +207,8 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           setFieldErrors((previous) => ({
             ...previous,
             password: event.currentTarget.validity.valueMissing
-              ? "Введіть пароль."
-              : "Пароль має містити щонайменше 8 символів.",
+              ? "Введіть пароль"
+              : "Пароль має містити щонайменше 8 символів",
           }));
         }}
         icon={<Lock className="h-5 w-5" />}
@@ -245,8 +245,8 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           setFieldErrors((previous) => ({
             ...previous,
             confirmPassword: event.currentTarget.validity.valueMissing
-              ? "Підтвердіть пароль."
-              : "Пароль має містити щонайменше 8 символів.",
+              ? "Підтвердіть пароль"
+              : "Пароль має містити щонайменше 8 символів",
           }));
         }}
         icon={<Lock className="h-5 w-5" />}

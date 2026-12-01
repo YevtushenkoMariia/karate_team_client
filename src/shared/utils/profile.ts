@@ -13,7 +13,7 @@ export class UserInfoFormatter {
       (name == null && surname == null) ||
       (name == undefined && surname == undefined)
     ) {
-      console.error("Both name and surname are null or undefined.");
+      console.error("Both name and surname are null or undefined");
       return "";
     }
 
@@ -33,7 +33,7 @@ export class UserInfoFormatter {
     surname: string | undefined,
   ) {
     if (name == null && surname == null) {
-      console.error("Both name and surname are null or undefined.");
+      console.error("Both name and surname are null or undefined");
       return "Користувач";
     }
 
@@ -42,7 +42,7 @@ export class UserInfoFormatter {
 
   public  GetRoleLabel(role: string | undefined) {
     if (role == undefined) {
-      console.error("Role is undefined.");
+      console.error("Role is undefined");
       return "Користувач";
     }
 

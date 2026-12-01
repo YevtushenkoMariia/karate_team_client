@@ -24,11 +24,11 @@ export class AuthValidationError extends Error {
 }
 
 const FIELD_FALLBACKS: Record<AuthField, string> = {
-  email: "Перевірте електронну пошту.",
-  name: "Перевірте ім’я.",
-  surname: "Перевірте прізвище.",
-  password: "Перевірте пароль.",
-  confirmPassword: "Паролі не збігаються.",
+  email: "Перевірте електронну пошту",
+  name: "Перевірте ім’я",
+  surname: "Перевірте прізвище",
+  password: "Перевірте пароль",
+  confirmPassword: "Паролі не збігаються",
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -50,60 +50,60 @@ export function getLocalizedAuthMessage(
   }
 
   if (/[\u0400-\u04FF]/.test(message)) {
-    return message;
+    return message.replace(/\.\s*$/, "");
   }
 
   const normalizedMessage = message.toLowerCase();
 
   if (/invalid email or password|incorrect email or password|wrong email or password/.test(normalizedMessage)) {
-    return "Неправильна електронна пошта або пароль.";
+    return "Неправильна електронна пошта або пароль";
   }
 
   if (/confirm|repeat|match/.test(normalizedMessage)) {
-    return "Паролі не збігаються.";
+    return "Паролі не збігаються";
   }
 
   if (/password/.test(normalizedMessage)) {
     if (/length|character|char/.test(normalizedMessage)) {
       const minimumLength = message.match(/\d+/)?.[0];
       return minimumLength
-        ? `Пароль має містити щонайменше ${minimumLength} символів.`
-        : "Перевірте довжину пароля.";
+        ? `Пароль має містити щонайменше ${minimumLength} символів`
+        : "Перевірте довжину пароля";
     }
 
     if (/too short|shorter than/.test(normalizedMessage)) {
-      return "Пароль закороткий.";
+      return "Пароль закороткий";
     }
 
     if (/invalid|incorrect|wrong|not valid/.test(normalizedMessage)) {
-      return "Неправильний пароль.";
+      return "Неправильний пароль";
     }
 
-    return field ? FIELD_FALLBACKS[field] : "Перевірте пароль.";
+    return field ? FIELD_FALLBACKS[field] : "Перевірте пароль";
   }
 
   if (/email.*(already|exist|taken)|account.*(already|exist)/.test(normalizedMessage)) {
-    return "Акаунт із такою електронною поштою вже існує.";
+    return "Акаунт із такою електронною поштою вже існує";
   }
 
   if (/email/.test(normalizedMessage) && /invalid|incorrect|not valid/.test(normalizedMessage)) {
-    return "Неправильно вказана електронна пошта.";
+    return "Неправильно вказана електронна пошта";
   }
 
   if (/user not found|account not found|email not found|no such user|user does not exist|does not exist/.test(normalizedMessage)) {
-    return "Користувача з такою електронною поштою не знайдено.";
+    return "Користувача з такою електронною поштою не знайдено";
   }
 
   if (/name not found|no such name|name does not exist/.test(normalizedMessage)) {
-    return "Такого імені не знайдено.";
+    return "Такого імені не знайдено";
   }
 
   if (/surname|last name/.test(normalizedMessage)) {
-    return "Прізвище має містити щонайменше 2 символи.";
+    return "Прізвище має містити щонайменше 2 символи";
   }
 
   if (/first name|name/.test(normalizedMessage)) {
-    return "Ім’я має містити щонайменше 2 символи.";
+    return "Ім’я має містити щонайменше 2 символи";
   }
 
   return field ? FIELD_FALLBACKS[field] : fallback;
