@@ -1,5 +1,6 @@
 import type { Id } from "@/shared/types/id.types";
 import type {
+  Profile,
   ProfileCoachData,
   ProfileLocation,
   ProfileSportsmanData,
@@ -19,12 +20,12 @@ import { useLocations } from "../hooks/useLocations";
 type ProfileDraft = Partial<
   Omit<ProfileSportsmanData, "role"> & Omit<ProfileCoachData, "role">
 > & {
-  role?: ProfileSportsmanData["role"] | ProfileCoachData["role"];
+  role?: Profile["role"];
 };
 
 type ProfileEditFormProps = {
   draft: ProfileDraft;
-  role: ProfileSportsmanData["role"] | ProfileCoachData["role"] | undefined;
+  role: Profile["role"] | undefined;
   onFieldChange: (
     field: string,
     value: string | ProfileLocation | null,

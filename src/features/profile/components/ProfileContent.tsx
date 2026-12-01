@@ -4,11 +4,13 @@ import { useQueryClient } from "@tanstack/react-query";
 import ProfileEditForm from "./ProfileEditForm";
 import ProfileInfoList from "./ProfileInfoList";
 import type {
+  Profile,
   ProfileSportsmanData,
   ProfileCoachData,
   ProfileLocation,
   ProfileUpdateRequest,
 } from "../types/profile.types";
+import { toProfileFormValues } from "../utils/profile.mapper";
 import clsx from "clsx";
 import {
   karateLevelConvertor,
@@ -18,13 +20,8 @@ import {
   userFormatter,
 } from "@/shared/utils/profile";
 import FieldRow from "./FieldRow";
-import {
-  formatDateForView,
-  toDateInputValue,
-  toISOdate,
-} from "@/shared/utils/dataFormatter";
+import { formatDateForView, toISOdate } from "@/shared/utils/dataFormatter";
 import { useAuth } from "@/features/auth";
-import type { Role } from "@/shared/types/roles";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import { useToast } from "@/shared/hooks/useToast";
 import { profileKeys, useProfile, useUpdateProfile } from "../hooks/useProfile";
@@ -32,7 +29,7 @@ import { profileKeys, useProfile, useUpdateProfile } from "../hooks/useProfile";
 type ProfileDraft = Partial<
   Omit<ProfileSportsmanData, "role"> & Omit<ProfileCoachData, "role">
 > & {
-  role?: ProfileSportsmanData["role"] | ProfileCoachData["role"];
+  role?: Profile["role"];
 };
 
 export default function ProfileContent() {
@@ -45,10 +42,7 @@ export default function ProfileContent() {
   const { showError } = useToast();
 
   const userData = profileQuery.data
-    ? ({
-        ...profileQuery.data,
-        birth_date: toDateInputValue(profileQuery.data.birth_date),
-      } as ProfileSportsmanData | ProfileCoachData)
+    ? toProfileFormValues(profileQuery.data)
     : null;
 
   if (!user?.id || !user.role) {
@@ -168,7 +162,7 @@ export default function ProfileContent() {
 
       const updatedUser = {
         id: updatedProfileData.id,
-        role: updatedProfileData.role as Role,
+        role: updatedProfileData.role,
         name: updatedProfileData.name,
         surname: updatedProfileData.surname,
       };
@@ -179,13 +173,7 @@ export default function ProfileContent() {
         updatedProfileData,
       );
 
-      const normalizedProfile = {
-        ...updatedProfileData,
-        birth_date: toDateInputValue(updatedProfileData.birth_date),
-      } as
-        | ProfileSportsmanData
-        | ProfileCoachData;
-      setDraft(normalizedProfile);
+      setDraft(toProfileFormValues(updatedProfileData));
       setIsEditing(false);
     } catch (error) {
       showError(

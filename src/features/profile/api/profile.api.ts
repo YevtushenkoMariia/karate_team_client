@@ -1,17 +1,17 @@
 import api from "@/shared/api/axios.api";
 import { ENDPOINTS } from "@/shared/api/endpoints";
 import {
+  type Profile,
   type ProfileRequest,
   type ProfileUpdateRequest,
 } from "../types/profile.types";
-import type { ProfileResponse } from "../types/response.type";
 import type { IAuthApi } from "./api.interface";
 
 export class AuthApi implements IAuthApi {
   public async getProfile(
     userData: ProfileRequest,
     signal?: AbortSignal,
-  ): Promise<ProfileResponse> {
+  ): Promise<Profile> {
     const response = await api.get(ENDPOINTS.user.profile, {
       params: userData,
       signal,
@@ -20,7 +20,7 @@ export class AuthApi implements IAuthApi {
     return response.data;
   }
 
-  public async updateProfile(userData: ProfileUpdateRequest): Promise<ProfileResponse> {
+  public async updateProfile(userData: ProfileUpdateRequest): Promise<Profile> {
     const response = await api.put(ENDPOINTS.user.profileUpdate, userData);
     return response.data;
   }

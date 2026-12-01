@@ -2,10 +2,10 @@ import type { Role } from "@/shared/types/roles";
 import type { IAuthApi } from "../api/api.interface";
 import { authApiInstance } from "../api/profile.api";
 import type {
+  Profile,
   ProfileRequest,
-  ProfileUpdateRequest
+  ProfileUpdateRequest,
 } from "../types/profile.types";
-import type { ProfileResponse } from "../types/response.type";
 
 export class UserService {
   private auth: IAuthApi;
@@ -18,7 +18,7 @@ export class UserService {
     userId?: string,
     role?: Role,
     signal?: AbortSignal,
-  ): Promise<ProfileResponse | null> {
+  ): Promise<Profile | null> {
     if (!userId || !role) {
       console.error("User ID or role is missing. Cannot fetch profile data");
       return null;
@@ -36,7 +36,7 @@ export class UserService {
 
   public async updateProfile(
     payload: ProfileUpdateRequest,
-  ): Promise<ProfileResponse> {
+  ): Promise<Profile> {
     const response = await this.auth.updateProfile(payload);
 
     return response;

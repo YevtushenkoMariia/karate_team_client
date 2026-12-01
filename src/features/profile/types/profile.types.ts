@@ -34,19 +34,19 @@ export type ProfileUpdateRequest = {
   status?: string;
 };
 
-export interface ProfileData {
+/** Поля, спільні для всіх ролей. */
+type ProfileBase = {
   id: Id;
   name: string;
   surname: string;
-  role: Role;
   email: string;
   gender: string;
   phone_number: string;
   birth_date: string;
   city: ProfileLocation | null;
-}
+};
 
-export type ProfileSportsmanData = Omit<ProfileData, "role"> & {
+export type ProfileSportsmanData = ProfileBase & {
   role: "SPORTSMAN";
   karate_level: KarateLevel;
   club: ProfileLocation | null;
@@ -54,7 +54,7 @@ export type ProfileSportsmanData = Omit<ProfileData, "role"> & {
   coach: ProfileCoachRef | null;
 };
 
-export type ProfileCoachData = Omit<ProfileData, "role"> & {
+export type ProfileCoachData = ProfileBase & {
   role: "COACH";
   karate_level: KarateLevel;
   club: ProfileLocation | null;
@@ -62,7 +62,16 @@ export type ProfileCoachData = Omit<ProfileData, "role"> & {
   specialization: string;
 };
 
-export type ProfileUpdateResponse =
+export type ProfileAdminData = ProfileBase & {
+  role: "ADMIN";
+};
+
+/**
+ * Єдиний тип профілю — discriminated union за полем `role`.
+ * Використовується і як відповідь API, і як модель для UI,
+ * тому кастинг між «response» і «data» типами більше не потрібен.
+ */
+export type Profile =
   | ProfileSportsmanData
   | ProfileCoachData
-  | ProfileData;
+  | ProfileAdminData;

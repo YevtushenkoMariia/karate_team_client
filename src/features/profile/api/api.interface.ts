@@ -1,10 +1,13 @@
 
-import { type ProfileRequest, type ProfileUpdateRequest } from "../types/profile.types";
-import type { ProfileResponse } from "../types/response.type";
+import {
+    type Profile,
+    type ProfileRequest,
+    type ProfileUpdateRequest,
+} from "../types/profile.types";
 
 export interface IAuthApi {
 
-    getProfile(userData: ProfileRequest, signal?: AbortSignal): Promise<ProfileResponse>;
+    getProfile(userData: ProfileRequest, signal?: AbortSignal): Promise<Profile>;
 
-    updateProfile(userData: ProfileUpdateRequest): Promise<ProfileResponse>;
+    updateProfile(userData: ProfileUpdateRequest): Promise<Profile>;
 }
