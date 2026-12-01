@@ -8,12 +8,13 @@ import type {
 } from "../types/groups.types";
 import api from "@/shared/api/axios.api";
 import type { IGroupApi } from "./group.interface";
+import { ENDPOINTS } from "@/shared/api/endpoints";
 
 export class GroupsApi implements IGroupApi {
   public async getGroups(userData: GroupsRequest): Promise<GroupData[]> {
     const { userId, role } = userData;
 
-    const response = await api.get(`/api/${userId}/groups`, {
+    const response = await api.get(ENDPOINTS.groups.list(userId), {
       params: { role },
     });
 
@@ -23,9 +24,12 @@ export class GroupsApi implements IGroupApi {
 
   public async getGroup(userData: GroupRequest): Promise<GroupData> {
     const { userId, groupId, role } = userData;
-    const response = await api.get(`/api/${userId}/groups/${groupId}`, {
+    const response = await api.get(
+      ENDPOINTS.groups.detail(userId, groupId),
+      {
       params: role ? { role } : undefined,
-    });
+      },
+    );
 
     console.log("getGroup response:", response);
     return response.data;
@@ -35,7 +39,7 @@ export class GroupsApi implements IGroupApi {
     userData: JoinGroupRequest,
   ): Promise<GroupData | null> {
     const { userId, groupCode } = userData;
-    const response = await api.post(`/api/${userId}/groups/join`, {
+    const response = await api.post(ENDPOINTS.groups.join(userId), {
       groupCode,
     });
     console.log("joinGroup response:", response);
@@ -49,7 +53,9 @@ export class GroupsApi implements IGroupApi {
 
     console.log(`Fetching members for userId: ${userId}, groupId: ${groupId}`);
 
-    const response = await api.get(`/api/${userId}/groups/${groupId}/members`);
+    const response = await api.get(
+      ENDPOINTS.groups.members(userId, groupId),
+    );
 
     // const response: GroupMember[] = [
     //     {

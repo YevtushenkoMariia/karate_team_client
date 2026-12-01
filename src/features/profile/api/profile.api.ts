@@ -1,4 +1,5 @@
 import api from "@/shared/api/axios.api";
+import { ENDPOINTS } from "@/shared/api/endpoints";
 import {
   type ProfileRequest,
   type ProfileUpdateRequest,
@@ -8,7 +9,7 @@ import type { IAuthApi } from "./api.interface";
 
 export class AuthApi implements IAuthApi {
   public async getProfile(userData: ProfileRequest): Promise<ProfileResponse> {
-    const response = await api.get("/api/user/profile", {
+    const response = await api.get(ENDPOINTS.user.profile, {
       params: userData,
     });
 
@@ -17,7 +18,7 @@ export class AuthApi implements IAuthApi {
   }
 
   public async updateProfile(userData: ProfileUpdateRequest): Promise<ProfileResponse> {
-    const response = await api.put("/api/user/profile-update", userData);
+    const response = await api.put(ENDPOINTS.user.profileUpdate, userData);
     console.log("updateProfile response:", response);
     return response.data;
   }

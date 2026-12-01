@@ -1,4 +1,5 @@
 import api from "@/shared/api/axios.api";
+import { ENDPOINTS } from "@/shared/api/endpoints";
 import type {
   LoginRequest,
   LoginResponse,
@@ -10,7 +11,7 @@ export const login = async (
   credentials: LoginRequest,
 ): Promise<LoginResponse> => {
   const response = await api.post<LoginResponse>(
-    "/api/auth/login",
+    ENDPOINTS.auth.login,
     credentials,
   );
 
@@ -21,7 +22,7 @@ export const register = async (
   requestData: RegisterRequest,
 ): Promise<RegisterResponse> => {
   const response = await api.post<RegisterResponse>(
-    "/api/auth/register",
+    ENDPOINTS.auth.register,
     requestData,
   );
   return response.data;
