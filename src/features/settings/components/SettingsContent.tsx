@@ -1,13 +1,14 @@
 import { useNavigate } from "react-router-dom";
 import clsx from "clsx";
+import { useAuth } from "@/features/auth";
 // import { useMediaQuery } from "../../hooks/useMediaQuery";
 
 export default function SettingsContent() {
   const navigate = useNavigate();
+  const { logout } = useAuth();
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    logout();
     navigate("/login");
   };
 
