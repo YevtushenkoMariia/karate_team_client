@@ -3,8 +3,9 @@ import type { FormEvent } from "react";
 import FormField from "@/shared/components/FormField";
 import { EyeIcon, EyeOffIcon, User, Mail, Lock } from "lucide-react";
 import type { Role } from "@/shared/types/roles";
+import type { StoredUserData } from "@/shared/types/auth.types";
 import { authService } from "../services/auth.service";
-import { TOKEN_KEY } from "@/shared/constants/auth.constants";
+import { useAuth } from "../hooks/useAuth";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
@@ -23,6 +24,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -38,10 +40,14 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
       });
 
       if (result.success === true) {
-        localStorage.setItem(TOKEN_KEY, result.token);
-        console.log(result.data);
+        const user: StoredUserData = {
+          id: String(result.data.id),
+          role: result.data.role,
+          name: result.data.name,
+          surname: result.data.surname,
+        };
 
-        console.log("IT IS SUCCESFULL)))");
+        login(result.token, user);
         navigate("/home");
       } else {
         console.log("Registration failed");
