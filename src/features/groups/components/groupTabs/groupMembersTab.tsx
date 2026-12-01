@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { useGroupMembers } from "../../hooks/useGroups";
 import GroupMemberRow from "../GroupMemberRow";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
+import GroupMembersSkeleton from "../GroupMembersSkeleton";
 
 type GroupMembersTabProps = {
   groupId: string;
@@ -20,9 +21,7 @@ export default function GroupMembersTab({ groupId }: GroupMembersTabProps) {
     >
       <div className="flex flex-col gap-4">
         {membersQuery.isLoading ? (
-          <p className="py-6 text-center text-small text-(--dark-grey)">
-            Завантаження учасників...
-          </p>
+          <GroupMembersSkeleton />
         ) : membersQuery.isError ? (
           <div className="py-6 text-center">
             <p className="text-small text-(--red)">

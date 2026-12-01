@@ -8,6 +8,7 @@ import GroupMembersTab from "./groupTabs/groupMembersTab";
 import GroupPlansTab from "./groupTabs/groupPlansTab";
 import { useGroup } from "../hooks/useGroups";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
+import Skeleton, { SkeletonScreen } from "@/shared/components/Skeleton";
 
 const CARD_CLASSNAME =
   "rounded-[20px] border-2 border-(--grey) bg-(--white) shadow-xs";
@@ -103,21 +104,19 @@ export default function GroupInfoContent() {
 
 function GroupInfoSkeleton() {
   return (
-    <div className="flex flex-col gap-4">
-      <div className="h-11 w-full max-w-[320px] animate-pulse rounded-full bg-(--light-grey)" />
-      <div
-        className={clsx(
-          CARD_CLASSNAME,
-          "flex animate-pulse items-center gap-4 p-5 sm:p-6",
-        )}
-      >
-        <div className="h-20 w-20 shrink-0 rounded-full bg-(--light-grey)" />
+    <SkeletonScreen
+      label="Завантаження інформації про групу"
+      className="flex flex-col gap-4"
+    >
+      <Skeleton className="h-11 w-full max-w-[320px] rounded-full" />
+      <div className={clsx(CARD_CLASSNAME, "flex items-center gap-4 p-5 sm:p-6")}>
+        <Skeleton className="h-20 w-20 shrink-0 rounded-full" />
         <div className="flex flex-col gap-3">
-          <div className="h-4 w-40 rounded-full bg-(--light-grey)" />
-          <div className="h-4 w-28 rounded-full bg-(--light-grey)" />
+          <Skeleton className="h-4 w-40 rounded-full" />
+          <Skeleton className="h-4 w-28 rounded-full" />
         </div>
       </div>
-    </div>
+    </SkeletonScreen>
   );
 }
 

@@ -23,6 +23,7 @@ import { useAuth } from "@/features/auth";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import { useToast } from "@/shared/hooks/useToast";
 import { profileKeys, useProfile, useUpdateProfile } from "../hooks/useProfile";
+import ProfileSkeleton from "./ProfileSkeleton";
 
 export default function ProfileContent() {
   const { user, updateUser } = useAuth();
@@ -46,11 +47,7 @@ export default function ProfileContent() {
   }
 
   if (profileQuery.isLoading) {
-    return (
-      <p className="p-8 text-center text-body text-(--dark-grey)">
-        Завантаження профілю...
-      </p>
-    );
+    return <ProfileSkeleton />;
   }
 
   if (profileQuery.isError) {

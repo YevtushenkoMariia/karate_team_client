@@ -5,6 +5,7 @@ import JoinGroupModal from "./JoinGroupModal";
 import { useGroups } from "../hooks/useGroups";
 import { useAuth } from "@/features/auth";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
+import GroupsSkeleton from "./GroupsSkeleton";
 
 export default function GroupContent() {
   const { user } = useAuth();
@@ -29,9 +30,7 @@ export default function GroupContent() {
       </div>
 
       {isLoading ? (
-        <p className="p-8 text-center text-body text-(--dark-grey)">
-          Завантаження груп...
-        </p>
+        <GroupsSkeleton />
       ) : error ? (
         <div className="flex flex-col items-center gap-3 p-8 text-center">
           <p className="text-body text-(--red)">
