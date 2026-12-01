@@ -4,7 +4,7 @@ import FormField from "@/shared/components/FormField";
 import { EyeIcon, EyeOffIcon, User, Mail, Lock } from "lucide-react";
 import type { Role } from "@/shared/types/roles";
 import { authService } from "../services/auth.service";
-import { TOKEN_KEY } from "../constants/storage.constants";
+import { TOKEN_KEY } from "@/shared/constants/auth.constants";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 

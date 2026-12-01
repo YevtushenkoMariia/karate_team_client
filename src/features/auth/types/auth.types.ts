@@ -15,10 +15,4 @@ export type RegisterRequest = {
   confirmPassword: string
 };
 
-
-export type StoredUserData = {
-  id: string;
-  role: Role;
-  name: string;
-  surname: string;
-};
+export type { StoredUserData } from "@/shared/types/auth.types";

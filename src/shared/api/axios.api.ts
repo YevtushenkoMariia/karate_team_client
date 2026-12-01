@@ -1,4 +1,6 @@
 import axios from "axios";
+import { authStorage } from "@/shared/services/authStorage";
+import { USER_UPDATED_EVENT } from "@/shared/constants/auth.constants";
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
@@ -18,8 +20,8 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      localStorage.removeItem("token");
-      window.location.href = "/login";
+      authStorage.clear();
+      window.dispatchEvent(new Event(USER_UPDATED_EVENT));
     }
 
     return Promise.reject(error);

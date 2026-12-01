@@ -1,11 +1,13 @@
 import {
   createContext,
+  useEffect,
   useState,
   type ReactNode,
 } from "react";
 
-import type { StoredUserData } from "../types/auth.types";
+import type { StoredUserData } from "@/shared/types/auth.types";
 import { authStorage } from "../services/authStorage";
+import { USER_UPDATED_EVENT } from "@/shared/constants/auth.constants";
 
 interface AuthContextValue {
   user: StoredUserData | null;
@@ -30,6 +32,16 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const [token, setToken] = useState<string | null>(
     () => authStorage.getToken()
   );
+
+  useEffect(() => {
+    const syncAuthState = () => {
+      setUser(authStorage.getUser());
+      setToken(authStorage.getToken());
+    };
+
+    window.addEventListener(USER_UPDATED_EVENT, syncAuthState);
+    return () => window.removeEventListener(USER_UPDATED_EVENT, syncAuthState);
+  }, []);
 
   const isAuthenticated = Boolean(token && user);
 
