@@ -4,9 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import ProfileEditForm from "./ProfileEditForm";
 import ProfileInfoList from "./ProfileInfoList";
 import type {
-  Profile,
-  ProfileSportsmanData,
-  ProfileCoachData,
+  ProfileDraft,
   ProfileLocation,
   ProfileUpdateRequest,
 } from "../types/profile.types";
@@ -25,12 +23,6 @@ import { useAuth } from "@/features/auth";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import { useToast } from "@/shared/hooks/useToast";
 import { profileKeys, useProfile, useUpdateProfile } from "../hooks/useProfile";
-
-type ProfileDraft = Partial<
-  Omit<ProfileSportsmanData, "role"> & Omit<ProfileCoachData, "role">
-> & {
-  role?: Profile["role"];
-};
 
 export default function ProfileContent() {
   const { user, updateUser } = useAuth();

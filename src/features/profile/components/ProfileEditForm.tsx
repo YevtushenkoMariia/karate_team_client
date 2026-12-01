@@ -1,9 +1,8 @@
 import type { Id } from "@/shared/types/id.types";
 import type {
   Profile,
-  ProfileCoachData,
+  ProfileDraft,
   ProfileLocation,
-  ProfileSportsmanData,
 } from "../types/profile.types";
 import type { LocationOption } from "../types/locations.type";
 import { KarateLevel } from "@/shared/types/karate_level";
@@ -17,12 +16,6 @@ import { userFormatter } from "@/shared/utils/profile";
 import { normalizeOptions } from "../utils/locations";
 import FieldRow from "./FieldRow";
 import { useLocations } from "../hooks/useLocations";
-
-type ProfileDraft = Partial<
-  Omit<ProfileSportsmanData, "role"> & Omit<ProfileCoachData, "role">
-> & {
-  role?: Profile["role"];
-};
 
 type ProfileEditFormProps = {
   draft: ProfileDraft;

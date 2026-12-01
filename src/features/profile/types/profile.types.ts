@@ -87,3 +87,13 @@ export type Profile =
 
 /** Роль, у якої є спортивна частина профілю (місто, клуб, рівень). */
 export type MemberProfile = ProfileSportsmanData | ProfileCoachData;
+
+/**
+ * Профіль у стані редагування: усі поля опційні, бо форма заповнюється
+ * поступово, а роль визначає, які поля взагалі показуються.
+ */
+export type ProfileDraft = Partial<
+  Omit<ProfileSportsmanData, "role"> & Omit<ProfileCoachData, "role">
+> & {
+  role?: Profile["role"];
+};
