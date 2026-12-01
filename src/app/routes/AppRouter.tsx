@@ -1,47 +1,75 @@
+import { Suspense, lazy, type ReactNode } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
-import Login from "@/pages/Login";
-import Register from "@/pages/Register";
 import AppLayout from "../layout/AppLayout";
+import PageLoader from "@/shared/components/PageLoader";
 
 import ProtectedRoute from "./ProtectedRoute";
 import RoleRoute from "./RoleRoute";
-import { ROUTE_ELEMENTS } from "./routeElements";
 
-import { APP_ROUTES } from "@/shared/constants/routes";
+import { APP_ROUTES, type AppRouteId } from "@/shared/constants/routes";
 import { APP_ROLES } from "@/shared/constants/appRoles";
+
+// Кожна сторінка — окремий чанк: при першому вході завантажується
+// лише те, що справді відкривають.
+const Login = lazy(() => import("@/pages/Login"));
+const Register = lazy(() => import("@/pages/Register"));
+const Home = lazy(() => import("@/pages/Home"));
+const Plans = lazy(() => import("@/pages/Plans"));
+const Groups = lazy(() => import("@/pages/Groups"));
+const GroupInfo = lazy(() => import("@/pages/GroupInfo"));
+const Sportsmens = lazy(() => import("@/pages/Sportsmens"));
+const Statistics = lazy(() => import("@/pages/Statistics"));
+const Messages = lazy(() => import("@/pages/Messages"));
+const Profile = lazy(() => import("@/pages/Profile"));
+const Settings = lazy(() => import("@/pages/Settings"));
+
+/** Сторінка для кожного маршруту з APP_ROUTES. */
+const ROUTE_ELEMENTS: Record<AppRouteId, ReactNode> = {
+  home: <Home />,
+  plans: <Plans />,
+  groups: <Groups />,
+  groupInfo: <GroupInfo />,
+  sportsmens: <Sportsmens />,
+  statistics: <Statistics />,
+  messages: <Messages />,
+  profile: <Profile />,
+  settings: <Settings />,
+};
 
 export default function AppRouter() {
   return (
-    <Routes>
-      <Route path="/" element={<Navigate to="/home" replace />} />
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
+        <Route path="/" element={<Navigate to="/home" replace />} />
 
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
-      <Route
-        element={
-          <ProtectedRoute>
-            <RoleRoute allowedRoles={APP_ROLES}>
-              <AppLayout />
-            </RoleRoute>
-          </ProtectedRoute>
-        }
-      >
-        {APP_ROUTES.map((route) => (
-          <Route
-            key={route.id}
-            path={route.path}
-            element={
-              <RoleRoute allowedRoles={route.allowedRoles}>
-                {ROUTE_ELEMENTS[route.id]}
+        <Route
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowedRoles={APP_ROLES}>
+                <AppLayout />
               </RoleRoute>
-            }
-          />
-        ))}
-      </Route>
+            </ProtectedRoute>
+          }
+        >
+          {APP_ROUTES.map((route) => (
+            <Route
+              key={route.id}
+              path={route.path}
+              element={
+                <RoleRoute allowedRoles={route.allowedRoles}>
+                  {ROUTE_ELEMENTS[route.id]}
+                </RoleRoute>
+              }
+            />
+          ))}
+        </Route>
 
-      <Route path="*" element={<Navigate to="/login" replace />} />
-    </Routes>
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    </Suspense>
   );
 }
