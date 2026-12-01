@@ -1,36 +1,31 @@
-
 import { type Role } from "../types/roles";
-import { type NavigationItem
- } from "../constants/navigation";
+import type { AppRoute, NavigationItem } from "../constants/routes";
 
-export function getNavItems(role: Role | undefined, navigationList: NavigationItem[]): NavigationItem[] {
-if (navigationList.length === 0) {
-    return [];
-  }
+function isNavigationItem(route: AppRoute): route is NavigationItem {
+  return Boolean(route.navLabel && route.icon);
+}
 
+/** Пункти сайдбару, доступні цій ролі. */
+export function getNavItems(
+  role: Role | undefined,
+  routes: AppRoute[],
+): NavigationItem[] {
   if (!role) {
     return [];
   }
 
-   return navigationList.filter((item) => {
-    if (!item.allowedRoles) {
-      return true;
-    }
-
-    if (!role) {
-      return false;
-    }
-
-    return item.allowedRoles.includes(role);
-  });
-
-
+  return routes
+    .filter(isNavigationItem)
+    .filter((route) => route.allowedRoles.includes(role));
 }
 
+export function getNavTitle(pathname: string, routes: AppRoute[]): string {
+  const route = routes
+    .filter(isNavigationItem)
+    .find(
+      (item) =>
+        pathname === item.path || pathname.startsWith(`${item.path}/`),
+    );
 
-export function getNavTitle(pathname: string, navigationList: NavigationItem[]): string {
-  const item = navigationList.find(
-    (nav) => pathname === nav.path || pathname.startsWith(`${nav.path}/`),
-  );
-  return item?.name ?? "Головна";
+  return route?.navLabel ?? "Головна";
 }
