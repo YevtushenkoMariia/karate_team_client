@@ -1,26 +1,33 @@
+import type { KarateLevel } from "../types/karate_level";
+import { SportsmanStatus } from "../types/sportsmanStatus.types";
 
-export function sportsmeStatusConvertor(status: string): string {
-  switch (status) {
-    case "JUST_TRAIN":
-      return "Тренуюсь";
-    case "RESERVE":
-      return "Резерв збірної";
-    case "NATIONAL_TEAM":
-      return "Збірник";
-    default:
-      return "Невідомий статус";
+const STATUS_LABELS: Record<SportsmanStatus, string> = {
+  [SportsmanStatus.JUST_TRAIN]: "Тренуюсь",
+  [SportsmanStatus.RESERVE]: "Резерв збірної",
+  [SportsmanStatus.NATIONAL_TEAM]: "Збірник",
+};
+
+export function sportsmeStatusConvertor(
+  status: SportsmanStatus | null | undefined,
+): string {
+  if (!status) {
+    return "—";
   }
+
+  return STATUS_LABELS[status] ?? "Невідомий статус";
 }
 
-export function karateLevelConvertor(level: string): string {
+export function karateLevelConvertor(
+  level: KarateLevel | null | undefined,
+): string {
   if (!level) return "—";
 
-  const [rank, type] = level.split("_");
+  const [type, rank] = level.split("_");
 
   if (!rank || !type) return level;
 
-  const normalizedRank = rank.replace(/^0+/, "");
-  const normalizedType = type === "KYU" ? "Kyu" : type === "DAN" ? "Dan" : type;
+  const normalizedType =
+    type === "KYU" ? "Kyu" : type === "DAN" ? "Dan" : type;
 
-  return `${normalizedRank} ${normalizedType}`;
+  return `${rank} ${normalizedType}`;
 }

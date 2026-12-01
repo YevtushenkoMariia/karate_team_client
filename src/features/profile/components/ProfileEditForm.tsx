@@ -5,6 +5,7 @@ import type {
   ProfileLocation,
   ProfileSportsmanData,
 } from "../types/profile.types";
+import type { LocationOption } from "../types/locations.type";
 import { KarateLevel } from "@/shared/types/karate_level";
 import { karateLevelConvertor } from "@/shared/utils/sportsmen";
 import {
@@ -37,34 +38,83 @@ const KARATE_LEVEL_OPTIONS = Object.values(KarateLevel);
 const fieldControlClassName =
   " w-full bg-transparent text-small-bold text-(--black) outline-none placeholder:text-[color:var(--dark-grey)]";
 
+/**
+ * Довідник може не містити поточного значення профілю
+ * (місто або клуб прибрали зі списку) — тоді додаємо його окремо,
+ * щоб вибір не скидався під час редагування інших полів.
+ */
+function withCurrentOption(
+  options: LocationOption[],
+  current: ProfileLocation | null | undefined,
+): LocationOption[] {
+  if (!current || options.some((option) => option.id === current.id)) {
+    return options;
+  }
+
+  return [...options, current];
+}
+
 export default function ProfileEditForm({
   draft,
   role,
   onFieldChange,
 }: ProfileEditFormProps) {
   const { citiesQuery, clubsQuery } = useLocations();
-  const cities = citiesQuery.data
-    ? normalizeOptions(citiesQuery.data)
-    : FALLBACK_CITIES;
-  const clubs = clubsQuery.data
-    ? normalizeOptions(clubsQuery.data)
-    : FALLBACK_CLUBS;
-  // add list of coaches
-  // const [coaches, setCoach] = useState(null);
+  const cities = withCurrentOption(
+    citiesQuery.data ? normalizeOptions(citiesQuery.data) : FALLBACK_CITIES,
+    draft.city,
+  );
+  const clubs = withCurrentOption(
+    clubsQuery.data ? normalizeOptions(clubsQuery.data) : FALLBACK_CLUBS,
+    draft.club,
+  );
 
   const handleLocationChange = (
     field: "city" | "club",
-    value: string,
-    id: Id | null,
+    id: Id,
+    options: LocationOption[],
   ) => {
-    onFieldChange(field, {
-      id: id ?? "",
-      name: value,
-    });
+    onFieldChange(field, options.find((option) => option.id === id) ?? null);
   };
 
   const listClassName =
     "flex h-full flex-col divide-y divide-[color:var(--grey)] rounded-[20px] bg-(--white) px-8 py-6 shadow-md";
+
+  const clubField = (
+    <FieldRow label="Клуб">
+      <select
+        className={fieldControlClassName}
+        value={draft.club?.id ?? ""}
+        onChange={(event) =>
+          handleLocationChange("club", event.target.value, clubs)
+        }
+      >
+        <option value="">Оберіть клуб</option>
+        {clubs.map((club) => (
+          <option key={club.id} value={club.id}>
+            {club.name}
+          </option>
+        ))}
+      </select>
+    </FieldRow>
+  );
+
+  const karateLevelField = (
+    <FieldRow label="Рівень">
+      <select
+        className={fieldControlClassName}
+        value={draft.karate_level ?? ""}
+        onChange={(event) => onFieldChange("karate_level", event.target.value)}
+      >
+        <option value="">Оберіть рівень</option>
+        {KARATE_LEVEL_OPTIONS.map((level) => (
+          <option key={level} value={level}>
+            {karateLevelConvertor(level)}
+          </option>
+        ))}
+      </select>
+    </FieldRow>
+  );
 
   return (
     <>
@@ -100,7 +150,8 @@ export default function ProfileEditForm({
       <dl className={listClassName}>
         <FieldRow label="Електронна пошта">
           <input
-            className={  "mt-1 w-full bg-transparent text-sm font-semibold text-(--black) outline-none placeholder:font-normal placeholder:text-[color:var(--dark-grey)]"}
+            className={fieldControlClassName}
+            type="email"
             value={draft.email ?? ""}
             onChange={(event) => onFieldChange("email", event.target.value)}
             placeholder="Електронна пошта"
@@ -109,7 +160,8 @@ export default function ProfileEditForm({
 
         <FieldRow label="Номер телефону">
           <input
-            className={  "mt-1 w-full bg-transparent text-sm font-semibold text-(--black) outline-none placeholder:font-normal placeholder:text-[color:var(--dark-grey)]"}
+            className={fieldControlClassName}
+            type="tel"
             value={draft.phone_number ?? ""}
             onChange={(event) =>
               onFieldChange("phone_number", event.target.value)
@@ -128,69 +180,27 @@ export default function ProfileEditForm({
           />
         </FieldRow>
         <FieldRow label="Місто">
-          <input
+          <select
             className={fieldControlClassName}
-            value={draft.city?.name ?? ""}
-            onChange={(event) => {
-              const value = event.target.value;
-              const matchedOption = cities.find((item) => item.name === value);
-              handleLocationChange(
-                "city",
-                value,
-                matchedOption?.id ?? null,
-              );
-            }}
-            placeholder="Місто"
-            list="city-options"
-          />
-          <datalist id="city-options">
+            value={draft.city?.id ?? ""}
+            onChange={(event) =>
+              handleLocationChange("city", event.target.value, cities)
+            }
+          >
+            <option value="">Оберіть місто</option>
             {cities.map((city) => (
-              <option key={city.id ?? city.name} value={city.name} />
+              <option key={city.id} value={city.id}>
+                {city.name}
+              </option>
             ))}
-          </datalist>
+          </select>
         </FieldRow>
       </dl>
 
       {role === "SPORTSMAN" ? (
         <dl className={listClassName}>
-          <FieldRow label="Рівень">
-            <select
-              className={fieldControlClassName}
-              value={draft.karate_level ?? ""}
-              onChange={(event) =>
-                onFieldChange("karate_level", event.target.value)
-              }
-            >
-              <option value="">Оберіть рівень</option>
-              {KARATE_LEVEL_OPTIONS.map((level) => (
-                <option key={level} value={level}>
-                  {karateLevelConvertor(level)}
-                </option>
-              ))}
-            </select>
-          </FieldRow>
-          <FieldRow label="Клуб">
-            <input
-              className={fieldControlClassName}
-              value={draft.club?.name ?? ""}
-              onChange={(event) => {
-                const value = event.target.value;
-                const matchedOption = clubs.find((item) => item.name === value);
-                handleLocationChange(
-                  "club",
-                  value,
-                  matchedOption?.id ?? null,
-                );
-              }}
-              placeholder="Клуб"
-              list="club-options"
-            />
-            <datalist id="club-options">
-              {clubs.map((club) => (
-                <option key={club.id ?? club.name} value={club.name} />
-              ))}
-            </datalist>
-          </FieldRow>
+          {karateLevelField}
+          {clubField}
           <FieldRow label="Статус">
             <select
               className={fieldControlClassName}
@@ -210,7 +220,10 @@ export default function ProfileEditForm({
               className={fieldControlClassName}
               value={
                 draft.coach
-                  ? userFormatter.GetDisplayName(draft.coach.name, draft.coach.surname)
+                  ? userFormatter.GetDisplayName(
+                      draft.coach.name,
+                      draft.coach.surname,
+                    )
                   : ""
               }
               placeholder="Тренер"
@@ -220,44 +233,8 @@ export default function ProfileEditForm({
         </dl>
       ) : role === "COACH" ? (
         <dl className={listClassName}>
-          <FieldRow label="Рівень">
-            <select
-              className={fieldControlClassName}
-              value={draft.karate_level ?? ""}
-              onChange={(event) =>
-                onFieldChange("karate_level", event.target.value)
-              }
-            >
-              <option value="">Оберіть рівень</option>
-              {KARATE_LEVEL_OPTIONS.map((level) => (
-                <option key={level} value={level}>
-                  {karateLevelConvertor(level)}
-                </option>
-              ))}
-            </select>
-          </FieldRow>
-          <FieldRow label="Клуб">
-            <input
-              className={fieldControlClassName}
-              value={draft.club?.name ?? ""}
-              onChange={(event) => {
-                const value = event.target.value;
-                const matchedOption = clubs.find((item) => item.name === value);
-                handleLocationChange(
-                  "club",
-                  value,
-                  matchedOption?.id ?? null,
-                );
-              }}
-              placeholder="Клуб"
-              list="club-options"
-            />
-            <datalist id="club-options">
-              {clubs.map((club) => (
-                <option key={club.id ?? club.name} value={club.name} />
-              ))}
-            </datalist>
-          </FieldRow>
+          {karateLevelField}
+          {clubField}
 
           <FieldRow label="Посада">
             <input

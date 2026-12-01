@@ -43,16 +43,21 @@ export function toDateInputValue(date: string | null | undefined): string {
   return dateValue;
 }
 
-export function toISOdate(date: string | undefined): string {
+/**
+ * Дата для API: сервер очікує `format: "date"` (YYYY-MM-DD),
+ * тому повертаємо перевірений рядок, а не повний ISO-datetime.
+ * `undefined` означає «поле не передаємо».
+ */
+export function toApiDate(date: string | null | undefined): string | undefined {
   if (!date) {
-    return "";
+    return undefined;
   }
 
   if (!isValidISODate(date)) {
     throw new RangeError(`Invalid birth date: ${date}`);
   }
 
-  return `${date}T00:00:00.000Z`;
+  return date;
 }
 
 export function formatDateForView(date: string | null | undefined): string {

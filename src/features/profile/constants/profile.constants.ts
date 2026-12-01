@@ -1,11 +1,12 @@
-import type {LocationOption} from "../types/locations.type"
+import type { LocationOption } from "../types/locations.type";
+import { SportsmanStatus } from "@/shared/types/sportsmanStatus.types";
+import { sportsmeStatusConvertor } from "@/shared/utils/sportsmen";
 
-export const STATUS_OPTIONS = [
-  { value: "JUST_TRAIN", label: "Тренуюсь" },
-  { value: "RESERVE", label: "Резерв збірної" },
-  { value: "NATIONAL_TEAM", label: "Збірник" },
-];
-
+export const STATUS_OPTIONS: { value: SportsmanStatus; label: string }[] =
+  Object.values(SportsmanStatus).map((value) => ({
+    value,
+    label: sportsmeStatusConvertor(value),
+  }));
 
 export const FALLBACK_CITIES: LocationOption[] = [
   { id: "kyiv", name: "Київ" },

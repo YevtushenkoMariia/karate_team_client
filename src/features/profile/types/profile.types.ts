@@ -1,5 +1,7 @@
 import { type Role } from "@/shared/types/roles";
 import { type KarateLevel } from "@/shared/types/karate_level";
+import { type Gender } from "@/shared/types/gender.types";
+import { type SportsmanStatus } from "@/shared/types/sportsmanStatus.types";
 import type { Id } from "@/shared/types/id.types";
 
 export type ProfileLocation = {
@@ -18,48 +20,55 @@ export type ProfileRequest = {
   role: Role;
 };
 
-/** Body for PUT /api/v1/user/profile-update — matches server UpdateUserProfileSchema */
+/**
+ * Body for PUT /api/v1/user/profile-update — matches server UpdateProfileBody.
+ * `undefined` означає «не змінювати», явний `null` у city/club — «очистити».
+ * Місто й клуб сервер приймає за назвою (findOrCreateCity/Club),
+ * тому в UI вибір робиться за id, а на запит іде назва вибраного варіанта.
+ */
 export type ProfileUpdateRequest = {
   name?: string;
   surname?: string;
   email?: string;
-  gender?: string;
+  gender?: Gender;
   phone_number?: string;
   birth_date?: string;
-  city?: string;
-  club?: string;
-  karate_level?: string;
+  city?: string | null;
+  club?: string | null;
+  karate_level?: KarateLevel;
   position?: string;
   specialization?: string;
-  status?: string;
+  status?: SportsmanStatus;
 };
 
-/** Поля, спільні для всіх ролей. */
+/** Поля, спільні для всіх ролей (ProfileIdentityDto на бекенді). */
 type ProfileBase = {
   id: Id;
   name: string;
   surname: string;
   email: string;
-  gender: string;
-  phone_number: string;
-  birth_date: string;
-  city: ProfileLocation | null;
+  gender: Gender | null;
+  phone_number: string | null;
+  birth_date: string | null;
 };
 
-export type ProfileSportsmanData = ProfileBase & {
-  role: "SPORTSMAN";
-  karate_level: KarateLevel;
+/** Поля, які є лише в ролей із «спортивним» профілем. */
+type MemberProfileBase = ProfileBase & {
+  karate_level: KarateLevel | null;
+  city: ProfileLocation | null;
   club: ProfileLocation | null;
-  status: string;
+};
+
+export type ProfileSportsmanData = MemberProfileBase & {
+  role: "SPORTSMAN";
+  status: SportsmanStatus | null;
   coach: ProfileCoachRef | null;
 };
 
-export type ProfileCoachData = ProfileBase & {
+export type ProfileCoachData = MemberProfileBase & {
   role: "COACH";
-  karate_level: KarateLevel;
-  club: ProfileLocation | null;
-  position: string;
-  specialization: string;
+  position: string | null;
+  specialization: string | null;
 };
 
 export type ProfileAdminData = ProfileBase & {
@@ -75,3 +84,6 @@ export type Profile =
   | ProfileSportsmanData
   | ProfileCoachData
   | ProfileAdminData;
+
+/** Роль, у якої є спортивна частина профілю (місто, клуб, рівень). */
+export type MemberProfile = ProfileSportsmanData | ProfileCoachData;

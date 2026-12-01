@@ -20,7 +20,7 @@ import {
   userFormatter,
 } from "@/shared/utils/profile";
 import FieldRow from "./FieldRow";
-import { formatDateForView, toISOdate } from "@/shared/utils/dataFormatter";
+import { formatDateForView, toApiDate } from "@/shared/utils/dataFormatter";
 import { useAuth } from "@/features/auth";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import { useToast } from "@/shared/hooks/useToast";
@@ -93,6 +93,8 @@ export default function ProfileContent() {
       ? userFormatter.GetDisplayName(userData.coach.name, userData.coach.surname)
       : "—";
 
+  const city = userData && "city" in userData ? userData.city : null;
+
   const generalInfoItems = [
     { label: "Електронна пошта", value: userData?.email ?? "—" },
     { label: "Номер телефону", value: userData?.phone_number ?? "—" },
@@ -100,17 +102,20 @@ export default function ProfileContent() {
       label: "Дата народження",
       value: formatDateForView(userData?.birth_date),
     },
-    { label: "Місто", value: userData?.city?.name ?? "—" },
+    { label: "Місто", value: city?.name ?? "—" },
   ];
 
   const roleSpecificItems =
     userData?.role === "SPORTSMAN"
       ? [
-          { label: "Рівень", value: userData.karate_level ?? "—" },
+          {
+            label: "Рівень",
+            value: karateLevelConvertor(userData.karate_level),
+          },
           { label: "Клуб", value: userData.club?.name ?? "—" },
           {
             label: "Статус",
-            value: sportsmeStatusConvertor(userData.status) ?? "—",
+            value: sportsmeStatusConvertor(userData.status),
           },
           { label: "Тренер", value: coachDisplayName },
         ]
@@ -118,7 +123,7 @@ export default function ProfileContent() {
         ? [
             {
               label: "Рівень",
-              value: karateLevelConvertor(userData.karate_level) ?? "—",
+              value: karateLevelConvertor(userData.karate_level),
             },
             { label: "Клуб", value: userData.club?.name ?? "—" },
             { label: "Посада", value: userData.position ?? "—" },
@@ -146,15 +151,16 @@ export default function ProfileContent() {
         name: draft.name,
         surname: draft.surname,
         email: draft.email,
-        gender: draft.gender,
-        phone_number: draft.phone_number,
-        birth_date: toISOdate(draft.birth_date),
-        city: draft.city?.name?.trim() || undefined,
-        club: draft.club?.name?.trim() || undefined,
-        karate_level: draft.karate_level,
-        position: draft.position,
-        specialization: draft.specialization,
-        status: draft.status,
+        gender: draft.gender ?? undefined,
+        phone_number: draft.phone_number ?? undefined,
+        birth_date: toApiDate(draft.birth_date),
+        // Сервер приймає назву (findOrCreateCity/Club); null — очистити поле.
+        city: draft.city === undefined ? undefined : (draft.city?.name ?? null),
+        club: draft.club === undefined ? undefined : (draft.club?.name ?? null),
+        karate_level: draft.karate_level ?? undefined,
+        position: draft.position ?? undefined,
+        specialization: draft.specialization ?? undefined,
+        status: draft.status ?? undefined,
       };
 
       const updatedProfileData =
