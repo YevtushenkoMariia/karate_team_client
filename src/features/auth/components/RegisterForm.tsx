@@ -124,10 +124,21 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           id="lastName"
           type="text"
           placeholder="Прізвище"
+          required
+          minLength={2}
           value={surname}
           onChange={(event) => {
             setLastName(event.target.value);
             clearFieldError("surname");
+          }}
+          onInvalid={(event) => {
+            event.preventDefault();
+            setFieldErrors((previous) => ({
+              ...previous,
+              surname: event.currentTarget.validity.valueMissing
+                ? "Введіть прізвище."
+                : "Прізвище має містити щонайменше 2 символи.",
+            }));
           }}
           icon={<User className="h-5 w-5" />}
           error={fieldErrors.surname}
@@ -136,10 +147,21 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           id="firstName"
           type="text"
           placeholder="Ім’я"
+          required
+          minLength={2}
           value={name}
           onChange={(event) => {
             setFirstName(event.target.value);
             clearFieldError("name");
+          }}
+          onInvalid={(event) => {
+            event.preventDefault();
+            setFieldErrors((previous) => ({
+              ...previous,
+              name: event.currentTarget.validity.valueMissing
+                ? "Введіть ім’я."
+                : "Ім’я має містити щонайменше 2 символи.",
+            }));
           }}
           icon={<User className="h-5 w-5" />}
           error={fieldErrors.name}
@@ -150,10 +172,20 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
         id="email"
         type="email"
         placeholder="Електронна пошта"
+        required
         value={email}
         onChange={(event) => {
           setEmail(event.target.value);
           clearFieldError("email");
+        }}
+        onInvalid={(event) => {
+          event.preventDefault();
+          setFieldErrors((previous) => ({
+            ...previous,
+            email: event.currentTarget.validity.valueMissing
+              ? "Введіть електронну пошту."
+              : "Введіть коректну електронну пошту.",
+          }));
         }}
         icon={<Mail className="h-5 w-5" />}
         error={fieldErrors.email}
@@ -163,10 +195,21 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
         id="password"
         type={showPassword ? "text" : "password"}
         placeholder="Пароль"
+        required
+        minLength={8}
         value={password}
         onChange={(event) => {
           setPassword(event.target.value);
           clearFieldError("password");
+        }}
+        onInvalid={(event) => {
+          event.preventDefault();
+          setFieldErrors((previous) => ({
+            ...previous,
+            password: event.currentTarget.validity.valueMissing
+              ? "Введіть пароль."
+              : "Пароль має містити щонайменше 8 символів.",
+          }));
         }}
         icon={<Lock className="h-5 w-5" />}
         error={fieldErrors.password}
@@ -190,10 +233,21 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
         id="confirmPassword"
         type={showConfirmPassword ? "text" : "password"}
         placeholder="Підтвердіть пароль"
+        required
+        minLength={8}
         value={confirmPassword}
         onChange={(event) => {
           setConfirmPassword(event.target.value);
           clearFieldError("confirmPassword");
+        }}
+        onInvalid={(event) => {
+          event.preventDefault();
+          setFieldErrors((previous) => ({
+            ...previous,
+            confirmPassword: event.currentTarget.validity.valueMissing
+              ? "Підтвердіть пароль."
+              : "Пароль має містити щонайменше 8 символів.",
+          }));
         }}
         icon={<Lock className="h-5 w-5" />}
         error={fieldErrors.confirmPassword}

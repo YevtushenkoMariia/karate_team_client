@@ -91,10 +91,20 @@ export default function LoginForm({
         id="email"
         type="email"
         placeholder="Електронна пошта"
+        required
         value={email}
         onChange={(event) => {
           setEmail(event.target.value);
           setFieldErrors((previous) => ({ ...previous, email: undefined }));
+        }}
+        onInvalid={(event) => {
+          event.preventDefault();
+          setFieldErrors((previous) => ({
+            ...previous,
+            email: event.currentTarget.validity.valueMissing
+              ? "Введіть електронну пошту."
+              : "Введіть коректну електронну пошту.",
+          }));
         }}
         icon={<User className="h-5 w-5" />}
         error={fieldErrors.email}
@@ -104,10 +114,18 @@ export default function LoginForm({
         id="password"
         type={showPassword ? "text" : "password"}
         placeholder="Пароль"
+        required
         value={password}
         onChange={(event) => {
           setPassword(event.target.value);
           setFieldErrors((previous) => ({ ...previous, password: undefined }));
+        }}
+        onInvalid={(event) => {
+          event.preventDefault();
+          setFieldErrors((previous) => ({
+            ...previous,
+            password: "Введіть пароль.",
+          }));
         }}
         icon={<Lock className="h-5 w-5" />}
         error={fieldErrors.password}
