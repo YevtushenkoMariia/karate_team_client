@@ -8,7 +8,9 @@ import { USER_UPDATED_EVENT } from "@/shared/constants/auth.constants";
 import { authStorage } from "@/shared/services/authStorage";
 import type { StoredUserData } from "@/shared/types/auth.types";
 import { createJwt } from "@/test/jwt";
+
 import { useAuth } from "../hooks/useAuth";
+
 import { AuthProvider } from "./AuthProvider";
 
 const USER: StoredUserData = {

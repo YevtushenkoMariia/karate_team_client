@@ -3,7 +3,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 
 import PageLoader from "@/shared/components/PageLoader";
 import { APP_ROUTES, type AppRouteId } from "@/shared/constants/routes";
-import { APP_ROLES } from "@/shared/constants/appRoles";
+import { APP_ROLES } from "@/shared/domain";
 
 import AppLayout from "../layout/AppLayout";
 

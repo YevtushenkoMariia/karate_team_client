@@ -10,9 +10,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import type { Role } from "../types/roles";
-
-import { APP_ROLES } from "./appRoles";
+import type { Role } from "../domain";
+import { APP_ROLES } from "../domain";
 
 export type AppRouteId =
   | "home"

@@ -30,3 +30,20 @@ export const KarateLevel = {
 } as const;
 
 export type KarateLevel = (typeof KarateLevel)[keyof typeof KarateLevel];
+
+export const KARATE_LEVEL_OPTIONS = Object.values(KarateLevel);
+
+/** Назва варіанта enum → підпис для користувача (KYU_9 → «9 Kyu»). */
+export function karateLevelConvertor(
+  level: KarateLevel | null | undefined,
+): string {
+  if (!level) return "—";
+
+  const [type, rank] = level.split("_");
+
+  if (!rank || !type) return level;
+
+  const normalizedType = type === "KYU" ? "Kyu" : type === "DAN" ? "Dan" : type;
+
+  return `${rank} ${normalizedType}`;
+}

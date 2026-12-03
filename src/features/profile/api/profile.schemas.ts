@@ -1,9 +1,7 @@
 import { z } from "zod";
 
 import { idSchema, placeSchema } from "@/shared/api/common.schemas";
-import { KarateLevel } from "@/shared/types/karate_level";
-import { Gender } from "@/shared/types/gender.types";
-import { SportsmanStatus } from "@/shared/types/sportsmanStatus.types";
+import { KarateLevel, Gender, SportsmanStatus } from "@/shared/domain";
 
 import type { Profile } from "../types/profile.types";
 import type { LocationDto } from "../types/locations.type";

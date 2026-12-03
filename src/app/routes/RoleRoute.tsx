@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 
-import type { Role } from "@/shared/types/roles";
+import type { Role } from "@/shared/domain";
 import { useAuth } from "@/features/auth";
 
 type RoleRouteProps = {

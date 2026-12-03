@@ -1,7 +1,6 @@
 import { z } from "zod";
 
-import type { Role } from "@/shared/types/roles";
-import type { Id } from "@/shared/types/id.types";
+import type { Role, Id } from "@/shared/domain";
 
 export const idSchema: z.ZodType<Id> = z.string().min(1);
 

@@ -1,4 +1,4 @@
-import type { Role } from "./roles";
+import type { Role } from "../domain";
 
 export type StoredUserData = {
   id: string;

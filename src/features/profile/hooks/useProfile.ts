@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useAuth } from "@/features/auth";
-import type { Role } from "@/shared/types/roles";
+import type { Role } from "@/shared/domain";
 
 import { profileService } from "../services/profile.service";
 import type { ProfileDraft } from "../types/profile.types";

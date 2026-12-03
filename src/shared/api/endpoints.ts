@@ -1,4 +1,4 @@
-import type { Id } from "@/shared/types/id.types";
+import type { Id } from "@/shared/domain";
 
 export const API_PREFIX = "/api/v1";
 

@@ -1,8 +1,10 @@
-import { type Role } from "@/shared/types/roles";
-import { type KarateLevel } from "@/shared/types/karate_level";
-import { type Gender } from "@/shared/types/gender.types";
-import { type SportsmanStatus } from "@/shared/types/sportsmanStatus.types";
-import type { Id } from "@/shared/types/id.types";
+import type {
+  Id,
+  Role,
+  KarateLevel,
+  Gender,
+  SportsmanStatus,
+} from "@/shared/domain";
 
 export type ProfileLocation = {
   id: Id;

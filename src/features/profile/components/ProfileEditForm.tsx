@@ -1,6 +1,10 @@
-import type { Id } from "@/shared/types/id.types";
-import { KarateLevel } from "@/shared/types/karate_level";
-import { karateLevelConvertor } from "@/shared/utils/sportsmen";
+import {
+  KARATE_LEVEL_OPTIONS,
+  SPORTSMAN_STATUS_OPTIONS,
+  karateLevelConvertor,
+  type Id,
+  type LocationOption,
+} from "@/shared/domain";
 import { userFormatter } from "@/shared/utils/profile";
 
 import type {
@@ -8,8 +12,6 @@ import type {
   ProfileDraft,
   ProfileLocation,
 } from "../types/profile.types";
-import type { LocationOption } from "../types/locations.type";
-import { STATUS_OPTIONS } from "../constants/profile.constants";
 import { useLocations } from "../hooks/useLocations";
 
 import FieldRow from "./FieldRow";
@@ -22,8 +24,6 @@ type ProfileEditFormProps = {
     value: string | ProfileLocation | null,
   ) => void;
 };
-
-const KARATE_LEVEL_OPTIONS = Object.values(KarateLevel);
 
 const fieldControlClassName =
   " w-full bg-transparent text-small-bold text-(--black) outline-none placeholder:text-[color:var(--dark-grey)]";
@@ -194,7 +194,7 @@ export default function ProfileEditForm({
               onChange={(event) => onFieldChange("status", event.target.value)}
             >
               <option value="">Оберіть статус</option>
-              {STATUS_OPTIONS.map((status) => (
+              {SPORTSMAN_STATUS_OPTIONS.map((status) => (
                 <option key={status.value} value={status.value}>
                   {status.label}
                 </option>

@@ -1,4 +1,4 @@
-import type { Role } from "@/shared/types/roles";
+import type { Role } from "@/shared/domain";
 import type { StoredUserData } from "@/shared/types/auth.types";
 
 export type LoginRequest = {

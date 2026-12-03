@@ -1,4 +1,4 @@
-import { type Role } from "../types/roles";
+import { type Role } from "../domain";
 import type { AppRoute, NavigationItem } from "../constants/routes";
 
 function isNavigationItem(route: AppRoute): route is NavigationItem {

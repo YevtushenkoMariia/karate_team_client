@@ -19,6 +19,26 @@ export default defineConfig({
     // Воркери перевикористовуються між файлами — старт на мережевій
     // теці інакше коштує ~9 с на кожен тестовий файл.
     isolate: false,
+    // Паралельний старт кількох воркерів на змонтованій теці не встигає
+    // в жорсткий 60-секундний ліміт vitest, тому файли йдуть послідовно.
+    fileParallelism: false,
+    // Prebundle тестових залежностей: інакше Vite трансформує
+    // testing-library і msw на кожному запуску (на цій машині це
+    // займало ~90% часу старту).
+    deps: {
+      optimizer: {
+        ssr: {
+          enabled: true,
+          include: [
+            "@testing-library/react",
+            "@testing-library/jest-dom",
+            "@testing-library/user-event",
+            "msw",
+            "msw/node",
+          ],
+        },
+      },
+    },
     setupFiles: ["./src/test/setup.ts"],
     css: false,
     // У тестах axios ходить на той самий origin, що й документ:

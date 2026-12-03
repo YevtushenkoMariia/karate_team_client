@@ -7,7 +7,7 @@ import { server } from "./msw/server";
 
 declare global {
   /** Прапорець React: без нього act(...) у тестах попереджає. */
-  // eslint-disable-next-line no-var
+
   var IS_REACT_ACT_ENVIRONMENT: boolean;
 }
 

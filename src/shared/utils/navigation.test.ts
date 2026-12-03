@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { APP_ROUTES } from "../constants/routes";
+
 import { getNavItems, getNavTitle } from "./navigation";
 
 describe("getNavItems", () => {

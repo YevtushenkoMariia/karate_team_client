@@ -1,11 +1,4 @@
-import type { Id } from "@/shared/types/id.types";
+import type { LocationOption } from "@/shared/domain";
 
-export type LocationOption = {
-  id: Id;
-  name: string;
-};
-
-export type LocationDto = {
-  id: Id;
-  name: string;
-};
+/** Запис довідника міст або клубів, як його віддає API. */
+export type LocationDto = LocationOption;

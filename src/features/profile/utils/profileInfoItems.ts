@@ -2,8 +2,8 @@ import { formatDateForView } from "@/shared/utils/dataFormatter";
 import { userFormatter } from "@/shared/utils/profile";
 import {
   karateLevelConvertor,
-  sportsmeStatusConvertor,
-} from "@/shared/utils/sportsmen";
+  sportsmanStatusConvertor,
+} from "@/shared/domain";
 
 import type { Profile } from "../types/profile.types";
 
@@ -39,7 +39,7 @@ export function getRoleSpecificItems(
     return [
       { label: "Рівень", value: karateLevelConvertor(profile.karate_level) },
       { label: "Клуб", value: profile.club?.name ?? EMPTY },
-      { label: "Статус", value: sportsmeStatusConvertor(profile.status) },
+      { label: "Статус", value: sportsmanStatusConvertor(profile.status) },
       {
         label: "Тренер",
         value: profile.coach

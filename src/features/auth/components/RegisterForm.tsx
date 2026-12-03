@@ -4,7 +4,7 @@ import { EyeIcon, EyeOffIcon, User, Mail, Lock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import FormField from "@/shared/components/FormField";
-import type { Role } from "@/shared/types/roles";
+import type { Role } from "@/shared/domain";
 import type { StoredUserData } from "@/shared/types/auth.types";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import { useToast } from "@/shared/hooks/useToast";

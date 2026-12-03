@@ -2,8 +2,10 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { createJwt } from "@/test/jwt";
+
 import { TOKEN_KEY, USER_KEY } from "../constants/auth.constants";
 import type { StoredUserData } from "../types/auth.types";
+
 import { authStorage } from "./authStorage";
 
 const USER: StoredUserData = {

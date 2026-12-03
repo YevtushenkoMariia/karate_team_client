@@ -1,5 +1,4 @@
-import { type Role } from "@/shared/types/roles";
-import type { Id } from "@/shared/types/id.types";
+import type { Id, Role } from "@/shared/domain";
 
 export type GroupsRequest = {
   userId: Id;

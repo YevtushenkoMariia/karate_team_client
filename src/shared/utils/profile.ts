@@ -1,14 +1,7 @@
 import { AVATAR_COLORS } from "../constants/colors";
-import type { Role } from "../types/roles";
+import { ROLE_LABELS, type Role } from "../domain";
 
 import { logger } from "./logger";
-
-/** Єдиний довідник підписів ролей. USER у типі Role немає — прибрано. */
-const ROLE_LABELS: Record<Role, string> = {
-  ADMIN: "Адміністратор",
-  COACH: "Тренер",
-  SPORTSMAN: "Спортсмен",
-};
 
 const UNKNOWN_USER_LABEL = "Користувач";
 
