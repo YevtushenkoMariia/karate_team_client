@@ -5,6 +5,7 @@ import AppLayout from "../layout/AppLayout";
 import PageLoader from "@/shared/components/PageLoader";
 
 import ProtectedRoute from "./ProtectedRoute";
+import PublicOnlyRoute from "./PublicOnlyRoute";
 import RoleRoute from "./RoleRoute";
 
 import { APP_ROUTES, type AppRouteId } from "@/shared/constants/routes";
@@ -44,8 +45,22 @@ export default function AppRouter() {
       <Routes>
         <Route path="/" element={<Navigate to="/home" replace />} />
 
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route
+          path="/login"
+          element={
+            <PublicOnlyRoute>
+              <Login />
+            </PublicOnlyRoute>
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <PublicOnlyRoute>
+              <Register />
+            </PublicOnlyRoute>
+          }
+        />
 
         <Route
           element={
