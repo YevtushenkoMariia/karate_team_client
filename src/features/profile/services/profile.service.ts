@@ -3,9 +3,10 @@ import type { IProfileApi } from "../api/api.interface";
 import { profileApiInstance } from "../api/profile.api";
 import type {
   Profile,
+  ProfileDraft,
   ProfileRequest,
-  ProfileUpdateRequest,
 } from "../types/profile.types";
+import { toProfileUpdateRequest } from "../utils/profile.mapper";
 
 export class ProfileService {
   private readonly profileApi: IProfileApi;
@@ -34,12 +35,12 @@ export class ProfileService {
     return response;
   }
 
-  public async updateProfile(
-    payload: ProfileUpdateRequest,
-  ): Promise<Profile> {
-    const response = await this.profileApi.updateProfile(payload);
-
-    return response;
+  /**
+   * Збереження профілю: сервіс сам перетворює чернетку форми
+   * у тіло запиту, тому компонент не знає про контракт API.
+   */
+  public async saveProfile(draft: ProfileDraft): Promise<Profile> {
+    return this.profileApi.updateProfile(toProfileUpdateRequest(draft));
   }
 }
 

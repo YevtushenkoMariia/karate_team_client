@@ -1,28 +1,24 @@
 import { Check, Undo2 } from "lucide-react";
 import { useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
 import ProfileCard from "./ProfileCard";
 import ProfileEditForm from "./ProfileEditForm";
 import ProfileInfoList from "./ProfileInfoList";
 import ProfileSkeleton from "./ProfileSkeleton";
-import type { ProfileUpdateRequest } from "../types/profile.types";
 import { toProfileFormValues } from "../utils/profile.mapper";
 import {
   getGeneralInfoItems,
   getRoleSpecificItems,
 } from "../utils/profileInfoItems";
-import { toApiDate } from "@/shared/utils/dataFormatter";
 import { useAuth } from "@/features/auth";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import { useToast } from "@/shared/hooks/useToast";
-import { profileKeys, useProfile, useUpdateProfile } from "../hooks/useProfile";
+import { useProfile, useSaveProfile } from "../hooks/useProfile";
 import { useProfileDraft } from "../hooks/useProfileDraft";
 
 export default function ProfileContent() {
-  const { user, updateUser } = useAuth();
+  const { user } = useAuth();
   const profileQuery = useProfile();
-  const updateProfileMutation = useUpdateProfile();
-  const queryClient = useQueryClient();
+  const saveProfileMutation = useSaveProfile();
   const [isEditing, setIsEditing] = useState(false);
   const { draft, setField, reset } = useProfileDraft();
   const { showError } = useToast();
@@ -69,37 +65,9 @@ export default function ProfileContent() {
     if (!userData) return;
 
     try {
-      const payload: ProfileUpdateRequest = {
-        name: draft.name,
-        surname: draft.surname,
-        email: draft.email,
-        gender: draft.gender ?? undefined,
-        phone_number: draft.phone_number ?? undefined,
-        birth_date: toApiDate(draft.birth_date),
-        // Сервер приймає назву (findOrCreateCity/Club); null — очистити поле.
-        city: draft.city === undefined ? undefined : (draft.city?.name ?? null),
-        club: draft.club === undefined ? undefined : (draft.club?.name ?? null),
-        karate_level: draft.karate_level ?? undefined,
-        position: draft.position ?? undefined,
-        specialization: draft.specialization ?? undefined,
-        status: draft.status ?? undefined,
-      };
+      const updatedProfile = await saveProfileMutation.mutateAsync(draft);
 
-      const updatedProfileData =
-        await updateProfileMutation.mutateAsync(payload);
-
-      updateUser({
-        id: updatedProfileData.id,
-        role: updatedProfileData.role,
-        name: updatedProfileData.name,
-        surname: updatedProfileData.surname,
-      });
-      queryClient.setQueryData(
-        profileKeys.detail(user.id, user.role),
-        updatedProfileData,
-      );
-
-      reset(toProfileFormValues(updatedProfileData));
+      reset(toProfileFormValues(updatedProfile));
       setIsEditing(false);
     } catch (error) {
       showError(
@@ -154,10 +122,10 @@ export default function ProfileContent() {
             onClick={() => {
               void handleSave();
             }}
-            disabled={updateProfileMutation.isPending}
+            disabled={saveProfileMutation.isPending}
           >
             <Check className="h-4 w-4" />
-            {updateProfileMutation.isPending ? "Збереження..." : "Зберегти"}
+            {saveProfileMutation.isPending ? "Збереження..." : "Зберегти"}
           </button>
         </div>
       )}
