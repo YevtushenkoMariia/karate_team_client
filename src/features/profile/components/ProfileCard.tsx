@@ -1,6 +1,8 @@
 import clsx from "clsx";
-import { Pencil, User } from "lucide-react";
+import { Pencil } from "lucide-react";
 
+import Avatar from "@/shared/components/Avatar";
+import Button from "@/shared/components/Button";
 import { userFormatter } from "@/shared/utils/profile";
 
 import type { ProfileDraft } from "../types/profile.types";
@@ -34,7 +36,6 @@ export default function ProfileCard({
   onFieldChange,
   onStartEdit,
 }: ProfileCardProps) {
-  const avatarLetter = userFormatter.GetAvatarLetter(name, surname);
   const displayName = userFormatter.GetDisplayName(name, surname);
   const roleLabel = userFormatter.GetRoleLabel(role);
 
@@ -47,23 +48,12 @@ export default function ProfileCard({
       )}
     >
       <div className="flex flex-col items-center md:items-start">
-        <div
-          className="flex h-28 w-28 items-center justify-center self-center rounded-full ring-1 ring-[color:var(--light-green)]/20"
-          style={{
-            backgroundColor: userFormatter.getAvatarColor(avatarLetter),
-          }}
-        >
-          {avatarLetter ? (
-            <span className="text-4xl font-bold text-(--white)">
-              {avatarLetter}
-            </span>
-          ) : (
-            <User
-              className="h-16 w-16 text-(--light-green)"
-              strokeWidth={1.5}
-            />
-          )}
-        </div>
+        <Avatar
+          name={name}
+          surname={surname}
+          size="xl"
+          className="self-center ring-1 ring-[color:var(--light-green)]/20"
+        />
       </div>
 
       <div>
@@ -76,18 +66,15 @@ export default function ProfileCard({
               <p className="text-small text-(--dark-grey)">{roleLabel}</p>
             </div>
 
-            <button
-              type="button"
-              className={clsx(
-                "inline-flex w-full items-center justify-center",
-                "gap-2 self-center rounded-full border-2 border-(--grey) px-4 py-2",
-                "text-button text-(--green) transition-colors hover:bg-(--avatar-bg)",
-              )}
+            <Button
+              variant="outline"
+              size="sm"
+              icon={<Pencil className="h-4 w-4" />}
+              className="w-full"
               onClick={onStartEdit}
             >
-              <Pencil className="h-4 w-4" />
               Редагувати профіль
-            </button>
+            </Button>
           </>
         ) : (
           <dl className="flex flex-col divide-y divide-[color:var(--grey)] py-2">

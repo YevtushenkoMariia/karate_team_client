@@ -3,6 +3,7 @@ import { Check, Copy, UserRound, Users } from "lucide-react";
 import clsx from "clsx";
 
 import { formatMembersCount } from "@/shared/utils/dataFormatter";
+import Avatar from "@/shared/components/Avatar";
 import { userFormatter } from "@/shared/utils/profile";
 
 import type { GroupData } from "../../types/groups.types";
@@ -15,11 +16,6 @@ export default function GroupInfoTab({ group }: GroupInfoTabProps) {
   const authorName = userFormatter.GetDisplayName(
     group?.author?.name,
     group?.author?.surname,
-  );
-
-  const avatarLetter = userFormatter.GetAvatarLetter(
-    group.name,
-    group.author?.surname,
   );
 
   const [copied, setCopied] = useState(false);
@@ -43,15 +39,13 @@ export default function GroupInfoTab({ group }: GroupInfoTabProps) {
         "flex min-w-0 flex-col gap-4 p-4 md:flex-row md:items-center md:gap-8",
       )}
     >
-      <div
-        className={clsx(
-          "flex h-20 w-20 shrink-0 items-center justify-center",
-          "self-center rounded-full font-heading text-[28px] text-section-title text-(--white)",
-        )}
-        style={{ backgroundColor: userFormatter.getAvatarColor(group.name) }}
-      >
-        {avatarLetter}
-      </div>
+      <Avatar
+        name={group.name}
+        surname={group.author?.surname}
+        colorSeed={group.name}
+        size="lg"
+        className="self-center"
+      />
 
       <div className="flex min-w-0 flex-col gap-2">
         <div className="flex items-center gap-2 text-(--dark-grey)">

@@ -2,6 +2,7 @@ import { Check, Undo2 } from "lucide-react";
 import { useState } from "react";
 
 import { useAuth } from "@/features/auth";
+import Button from "@/shared/components/Button";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import { useToast } from "@/shared/hooks/useToast";
 
@@ -114,25 +115,23 @@ export default function ProfileContent() {
 
       {isEditing && (
         <div className="flex justify-end gap-3 px-4 pb-4">
-          <button
-            type="button"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-(--pink) px-5 py-2 text-button text-white transition-opacity hover:opacity-90"
+          <Button
+            variant="primary"
+            icon={<Undo2 className="h-4 w-4" />}
             onClick={handleCancel}
           >
-            <Undo2 className="h-4 w-4" />
             Скасувати
-          </button>
-          <button
-            type="button"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-(--light-green) px-5 py-2 text-button text-white transition-opacity hover:opacity-90"
+          </Button>
+          <Button
+            variant="secondary"
+            icon={<Check className="h-4 w-4" />}
             onClick={() => {
               void handleSave();
             }}
             disabled={saveProfileMutation.isPending}
           >
-            <Check className="h-4 w-4" />
             {saveProfileMutation.isPending ? "Збереження..." : "Зберегти"}
-          </button>
+          </Button>
         </div>
       )}
     </div>

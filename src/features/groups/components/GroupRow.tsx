@@ -1,6 +1,7 @@
 import { UserRound, Users } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
+import Avatar from "@/shared/components/Avatar";
 import { userFormatter } from "@/shared/utils/profile";
 
 import type { GroupData } from "../types/groups.types";
@@ -43,19 +44,12 @@ export default function GroupRow({ groupData }: GroupRowProps) {
         {/* LEFT */}
         <div className="flex items-center gap-4 min-w-0 flex-1">
           {/* Avatar */}
-          <div
-            className="flex h-20 w-20 shrink-0 items-center
-            justify-center rounded-full text-[28px]
-            font-heading text-section-title text-(--white)"
-            style={{
-              backgroundColor: userFormatter.getAvatarColor(groupData.name),
-            }}
-          >
-            {userFormatter.GetAvatarLetter(
-              groupData.name,
-              groupData.author?.surname,
-            )}
-          </div>
+          <Avatar
+            name={groupData.name}
+            surname={groupData.author?.surname}
+            colorSeed={groupData.name}
+            size="lg"
+          />
 
           {/* Main info */}
           <div className="min-w-0 text-left">

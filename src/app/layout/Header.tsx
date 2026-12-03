@@ -2,6 +2,7 @@ import { Menu, Settings } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import logo from "@/assets/logoSvg.svg";
+import Avatar from "@/shared/components/Avatar";
 import { userFormatter } from "@/shared/utils/profile";
 import { useAuth } from "@/features/auth";
 
@@ -18,11 +19,6 @@ export default function Header({
   const { user } = useAuth();
 
   const displayName = userFormatter.GetDisplayName(user?.name, user?.surname);
-
-  const avatarLetter = userFormatter.GetAvatarLetter(
-    user?.name ?? "",
-    user?.surname ?? "",
-  );
 
   const handleGoToProfile = () => navigate("/profile");
   const handleGoToSettings = () => navigate("/settings");
@@ -60,15 +56,12 @@ export default function Header({
           onClick={handleGoToProfile}
           className="flex items-center gap-3 rounded-xl py-2 px-4 transition-colors hover:bg-(--hover-nav-bg)"
         >
-          <span
-            className="flex h-9 w-9 items-center justify-center rounded-full  
-            font-heading text-sm font-bold text-(--white)"
-            style={{
-              backgroundColor: userFormatter.getAvatarColor(displayName),
-            }}
-          >
-            {avatarLetter}
-          </span>
+          <Avatar
+            name={user?.name}
+            surname={user?.surname}
+            colorSeed={displayName}
+            size="sm"
+          />
           <span className="hidden font-body text-sm font-semibold text-(--black) sm:inline">
             {displayName}
           </span>

@@ -2,6 +2,7 @@ import { UserPlus } from "lucide-react";
 import { useState } from "react";
 
 import { useAuth } from "@/features/auth";
+import Button from "@/shared/components/Button";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 
 import { useGroups } from "../hooks/useGroups";
@@ -18,16 +19,12 @@ export default function GroupContent() {
   return (
     <>
       <div className="mb-4 flex justify-end">
-        <button
-          type="button"
+        <Button
+          icon={<UserPlus size={18} />}
           onClick={() => setIsJoinOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-(--red) px-4 py-2.5
-            text-button text-(--white) shadow-xs
-            transition hover:bg-(--middle-red)"
         >
-          <UserPlus size={18} />
           Приєднатися
-        </button>
+        </Button>
       </div>
 
       {isLoading ? (
