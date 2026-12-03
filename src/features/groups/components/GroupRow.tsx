@@ -7,7 +7,6 @@ import type { GroupData } from "../types/groups.types";
 
 interface GroupRowProps {
   groupData: GroupData;
-  id: string;
 }
 
 export default function GroupRow({ groupData }: GroupRowProps) {

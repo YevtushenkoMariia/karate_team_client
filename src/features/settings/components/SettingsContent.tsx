@@ -1,8 +1,8 @@
-import { useNavigate } from "react-router-dom";
 import clsx from "clsx";
+import { LogOut } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 import { useAuth } from "@/features/auth";
-// import { useMediaQuery } from "../../hooks/useMediaQuery";
 
 export default function SettingsContent() {
   const navigate = useNavigate();
@@ -14,27 +14,18 @@ export default function SettingsContent() {
   };
 
   return (
-    <div className="bg-green-200 w-full overflow-hidden">
+    <div className="w-full">
       <button
+        type="button"
         className={clsx(
-          "bg-(--red) hover:bg-(--middle-red) text-white text-sm font-bold py-2 px-8 rounded-full",
-          "  transition-opacity hover:opacity-90 items-center  font-medium",
+          "inline-flex items-center gap-2 rounded-full bg-(--red) px-8 py-2",
+          "text-button text-white transition hover:bg-(--middle-red)",
         )}
         onClick={handleLogout}
       >
+        <LogOut className="h-4 w-4" />
         Вийти
       </button>
-
-      <div>
-        <p className="text-page-title"> Text page title </p>
-        <p className="text-section-title"> Text section title </p>
-        <p className="text-body"> Text body </p>
-        <p className="text-body-bold"> Text body medium </p>
-        <p className="text-label"> Text label </p>
-        <p className="text-caption"> Text caption </p>
-        <p className="text-button"> Text button </p>
-        <p className="text-small"> Text small </p>
-      </div>
     </div>
   );
 }

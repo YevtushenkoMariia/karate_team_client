@@ -50,7 +50,7 @@ export default function GroupContent() {
       ) : groups.length > 0 ? (
         <div className="mx-auto grid w-full grid-cols-1 gap-4 pb-28 md:grid-cols-2">
           {groups.map((group) => (
-            <GroupRow key={group.id} id={group.id} groupData={group} />
+            <GroupRow key={group.id} groupData={group} />
           ))}
         </div>
       ) : (
