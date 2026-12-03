@@ -91,8 +91,9 @@ export default function ProfileCard({
           </>
         ) : (
           <dl className="flex flex-col divide-y divide-[color:var(--grey)] py-2">
-            <FieldRow label="Ім'я">
+            <FieldRow label="Ім'я" fieldId="profile-name">
               <input
+                id="profile-name"
                 className={inputClassName}
                 value={draft.name ?? ""}
                 onChange={(event) => onFieldChange("name", event.target.value)}
@@ -100,8 +101,9 @@ export default function ProfileCard({
               />
             </FieldRow>
 
-            <FieldRow label="Прізвище">
+            <FieldRow label="Прізвище" fieldId="profile-surname">
               <input
+                id="profile-surname"
                 className={inputClassName}
                 value={draft.surname ?? ""}
                 onChange={(event) =>

@@ -67,8 +67,9 @@ export default function ProfileEditForm({
     "flex h-full flex-col divide-y divide-[color:var(--grey)] rounded-[20px] bg-(--white) px-8 py-6 shadow-md";
 
   const clubField = (
-    <FieldRow label="Клуб">
+    <FieldRow label="Клуб" fieldId="profile-club">
       <select
+        id="profile-club"
         className={fieldControlClassName}
         value={draft.club?.id ?? ""}
         onChange={(event) =>
@@ -86,8 +87,9 @@ export default function ProfileEditForm({
   );
 
   const karateLevelField = (
-    <FieldRow label="Рівень">
+    <FieldRow label="Рівень" fieldId="profile-karate-level">
       <select
+        id="profile-karate-level"
         className={fieldControlClassName}
         value={draft.karate_level ?? ""}
         onChange={(event) => onFieldChange("karate_level", event.target.value)}
@@ -134,8 +136,9 @@ export default function ProfileEditForm({
         </div>
       )}
       <dl className={listClassName}>
-        <FieldRow label="Електронна пошта">
+        <FieldRow label="Електронна пошта" fieldId="profile-email">
           <input
+            id="profile-email"
             className={fieldControlClassName}
             type="email"
             value={draft.email ?? ""}
@@ -144,8 +147,9 @@ export default function ProfileEditForm({
           />
         </FieldRow>
 
-        <FieldRow label="Номер телефону">
+        <FieldRow label="Номер телефону" fieldId="profile-phone">
           <input
+            id="profile-phone"
             className={fieldControlClassName}
             type="tel"
             value={draft.phone_number ?? ""}
@@ -155,8 +159,9 @@ export default function ProfileEditForm({
             placeholder="Номер телефону"
           />
         </FieldRow>
-        <FieldRow label="Дата народження">
+        <FieldRow label="Дата народження" fieldId="profile-birth-date">
           <input
+            id="profile-birth-date"
             className={fieldControlClassName}
             type="date"
             value={draft.birth_date ?? ""}
@@ -165,8 +170,9 @@ export default function ProfileEditForm({
             }
           />
         </FieldRow>
-        <FieldRow label="Місто">
+        <FieldRow label="Місто" fieldId="profile-city">
           <select
+            id="profile-city"
             className={fieldControlClassName}
             value={draft.city?.id ?? ""}
             onChange={(event) =>
@@ -187,8 +193,9 @@ export default function ProfileEditForm({
         <dl className={listClassName}>
           {karateLevelField}
           {clubField}
-          <FieldRow label="Статус">
+          <FieldRow label="Статус" fieldId="profile-status">
             <select
+              id="profile-status"
               className={fieldControlClassName}
               value={draft.status ?? ""}
               onChange={(event) => onFieldChange("status", event.target.value)}
@@ -201,8 +208,9 @@ export default function ProfileEditForm({
               ))}
             </select>
           </FieldRow>
-          <FieldRow label="Тренер">
+          <FieldRow label="Тренер" fieldId="profile-coach">
             <input
+              id="profile-coach"
               className={fieldControlClassName}
               value={
                 draft.coach
@@ -222,8 +230,9 @@ export default function ProfileEditForm({
           {karateLevelField}
           {clubField}
 
-          <FieldRow label="Посада">
+          <FieldRow label="Посада" fieldId="profile-position">
             <input
+              id="profile-position"
               className={fieldControlClassName}
               value={draft.position ?? ""}
               onChange={(event) =>
@@ -233,8 +242,9 @@ export default function ProfileEditForm({
             />
           </FieldRow>
 
-          <FieldRow label="Спеціалізація">
+          <FieldRow label="Спеціалізація" fieldId="profile-specialization">
             <input
+              id="profile-specialization"
               className={fieldControlClassName}
               value={draft.specialization ?? ""}
               onChange={(event) =>
