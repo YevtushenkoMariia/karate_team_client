@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
+import ErrorBoundary from "@/shared/components/ErrorBoundary";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import Header from "./Header";
 import NavigationSideBar from "./NavigationSideBar";
 import { DESKTOP_SIZE } from "@/shared/constants/mediaQuery";
 
 export default function AppLayout() {
+  const { pathname } = useLocation();
   const isDesktop = useMediaQuery(DESKTOP_SIZE);
   const [desktopOpen, setDesktopOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -55,7 +57,10 @@ export default function AppLayout() {
         />
 
         <main className="flex-1 overflow-auto bg-(--white) px-4 py-6 sm:px-6 lg:px-8">
-          <Outlet />
+          {/* Падіння однієї сторінки не ламає навігацію та шапку. */}
+          <ErrorBoundary resetKey={pathname}>
+            <Outlet />
+          </ErrorBoundary>
         </main>
       </div>
     </div>
