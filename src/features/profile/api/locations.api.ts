@@ -2,7 +2,7 @@ import api from "@/shared/api/axios.api";
 import { ENDPOINTS } from "@/shared/api/endpoints";
 import { parseApiResponse } from "@/shared/api/apiContract";
 
-import type { LocationDto } from "../types/locations.type";
+import type { LocationDto } from "../types/locations.types";
 
 import { locationsSchema } from "./profile.schemas";
 

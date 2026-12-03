@@ -14,8 +14,8 @@ import type {
   GroupsRequest,
   JoinGroupRequest,
 } from "../types/groups.types";
-import type { IGroupApi } from "../api/group.interface";
-import { groupApiInstance } from "../api/groups";
+import type { IGroupApi } from "../api/groups.api.interface";
+import { groupApiInstance } from "../api/groups.api";
 
 function requireUserId(userId: Id | undefined): void {
   if (!userId) {

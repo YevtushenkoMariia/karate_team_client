@@ -10,7 +10,7 @@ import type {
   GroupMember,
 } from "../types/groups.types";
 
-import type { IGroupApi } from "./group.interface";
+import type { IGroupApi } from "./groups.api.interface";
 
 export class GroupsApi implements IGroupApi {
   public async getGroups(

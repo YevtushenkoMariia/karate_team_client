@@ -4,7 +4,7 @@ import { idSchema, placeSchema } from "@/shared/api/common.schemas";
 import { KarateLevel, Gender, SportsmanStatus } from "@/shared/domain";
 
 import type { Profile } from "../types/profile.types";
-import type { LocationDto } from "../types/locations.type";
+import type { LocationDto } from "../types/locations.types";
 
 const profileBaseSchema = z.object({
   id: idSchema,

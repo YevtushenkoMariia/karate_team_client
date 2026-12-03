@@ -9,7 +9,7 @@ import {
 } from "../types/profile.types";
 
 import { profileSchema } from "./profile.schemas";
-import type { IProfileApi } from "./api.interface";
+import type { IProfileApi } from "./profile.api.interface";
 
 export class ProfileApi implements IProfileApi {
   public async getProfile(

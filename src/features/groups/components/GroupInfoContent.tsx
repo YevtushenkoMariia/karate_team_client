@@ -9,9 +9,9 @@ import Skeleton, { SkeletonScreen } from "@/shared/components/Skeleton";
 import TABS, { type GroupTab } from "../constants/groupsTabs.constants";
 import { useGroup } from "../hooks/useGroups";
 
-import GroupInfoTab from "./groupTabs/groupInfoTab";
-import GroupMembersTab from "./groupTabs/groupMembersTab";
-import GroupPlansTab from "./groupTabs/groupPlansTab";
+import GroupInfoTab from "./groupTabs/GroupInfoTab";
+import GroupMembersTab from "./groupTabs/GroupMembersTab";
+import GroupPlansTab from "./groupTabs/GroupPlansTab";
 
 const CARD_CLASSNAME =
   "rounded-[20px] border-2 border-(--grey) bg-(--white) shadow-xs";

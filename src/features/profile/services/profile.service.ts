@@ -5,7 +5,7 @@ import {
   MissingContextError,
 } from "@/shared/utils/appErrors";
 
-import type { IProfileApi } from "../api/api.interface";
+import type { IProfileApi } from "../api/profile.api.interface";
 import { profileApiInstance } from "../api/profile.api";
 import type { Profile, ProfileDraft } from "../types/profile.types";
 import { toProfileUpdateRequest } from "../utils/profile.mapper";

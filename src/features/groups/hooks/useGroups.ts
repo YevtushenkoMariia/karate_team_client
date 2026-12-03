@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useAuth } from "@/features/auth";
 
-import { groupService } from "../services/groups.services";
+import { groupService } from "../services/groups.service";
 import type {
   GroupMembersRequest,
   GroupRequest,
