@@ -5,6 +5,7 @@ import {
   type Id,
   type LocationOption,
 } from "@/shared/domain";
+import { MESSAGES } from "@/shared/constants/messages";
 import { userFormatter } from "@/shared/utils/profile";
 
 import type {
@@ -108,30 +109,30 @@ export default function ProfileEditForm({
     <>
       {(citiesQuery.isLoading || clubsQuery.isLoading) && (
         <p className="col-span-full text-small text-(--dark-grey)">
-          Завантаження міст і клубів...
+          {MESSAGES.loading.locations}
         </p>
       )}
       {citiesQuery.isError && (
         <div className="col-span-full text-small text-(--red)">
-          Не вдалося завантажити список міст
+          {MESSAGES.errors.citiesLoad}
           <button
             type="button"
             className="ml-2 underline"
             onClick={() => void citiesQuery.refetch()}
           >
-            Спробувати ще раз
+            {MESSAGES.retry}
           </button>
         </div>
       )}
       {clubsQuery.isError && (
         <div className="col-span-full text-small text-(--red)">
-          Не вдалося завантажити список клубів
+          {MESSAGES.errors.clubsLoad}
           <button
             type="button"
             className="ml-2 underline"
             onClick={() => void clubsQuery.refetch()}
           >
-            Спробувати ще раз
+            {MESSAGES.retry}
           </button>
         </div>
       )}

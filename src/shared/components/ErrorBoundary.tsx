@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 
+import { MESSAGES } from "../constants/messages";
 import { logger } from "../utils/logger";
 
 type ErrorBoundaryProps = {
@@ -48,15 +49,13 @@ export default class ErrorBoundary extends Component<
     return (
       <div className="flex flex-col items-center gap-4 p-8 text-center">
         <h2 className="text-section-title text-(--black)">Щось пішло не так</h2>
-        <p className="text-body text-(--dark-grey)">
-          Сторінку не вдалося показати. Спробуйте ще раз або оновіть застосунок.
-        </p>
+        <p className="text-body text-(--dark-grey)">{MESSAGES.errors.render}</p>
         <button
           type="button"
           onClick={this.handleRetry}
           className="rounded-full bg-(--red) px-5 py-2.5 text-button text-white transition hover:bg-(--middle-red)"
         >
-          Спробувати ще раз
+          {MESSAGES.retry}
         </button>
       </div>
     );

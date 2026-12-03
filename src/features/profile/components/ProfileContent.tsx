@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { useAuth } from "@/features/auth";
 import Button from "@/shared/components/Button";
+import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import { useToast } from "@/shared/hooks/useToast";
 
@@ -34,7 +35,7 @@ export default function ProfileContent() {
   if (!user?.id || !user.role) {
     return (
       <p className="p-8 text-center text-body text-(--dark-grey)">
-        Не вдалося визначити користувача
+        {MESSAGES.errors.unknownUser}
       </p>
     );
   }
@@ -47,17 +48,14 @@ export default function ProfileContent() {
     return (
       <div className="flex flex-col items-center gap-3 p-8 text-center">
         <p className="text-body text-(--red)">
-          {getErrorMessage(
-            profileQuery.error,
-            "Не вдалося завантажити профіль",
-          )}
+          {getErrorMessage(profileQuery.error, MESSAGES.errors.profileLoad)}
         </p>
         <button
           type="button"
           className="text-button text-(--green) underline"
           onClick={() => void profileQuery.refetch()}
         >
-          Спробувати ще раз
+          {MESSAGES.retry}
         </button>
       </div>
     );
@@ -77,9 +75,7 @@ export default function ProfileContent() {
       reset(toProfileFormValues(updatedProfile));
       setIsEditing(false);
     } catch (error) {
-      showError(
-        getErrorMessage(error, "Не вдалося зберегти профіль. Спробуйте ще раз"),
-      );
+      showError(getErrorMessage(error, MESSAGES.errors.profileSave));
     }
   };
 

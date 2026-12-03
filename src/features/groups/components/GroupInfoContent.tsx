@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import clsx from "clsx";
 
+import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import Skeleton, { SkeletonScreen } from "@/shared/components/Skeleton";
 
@@ -24,11 +25,8 @@ export default function GroupInfoContent() {
   const group = groupQuery.data ?? null;
   const [activeTab, setActiveTab] = useState<GroupTab>("info");
   const errorMessage = groupQuery.error
-    ? getErrorMessage(
-        groupQuery.error,
-        "Не вдалося завантажити інформацію про групу",
-      )
-    : "Групу не знайдено";
+    ? getErrorMessage(groupQuery.error, MESSAGES.errors.groupLoad)
+    : MESSAGES.errors.groupNotFound;
 
   const pageTitle = group?.name ?? "Група";
 
@@ -63,7 +61,7 @@ export default function GroupInfoContent() {
                 className="mt-3 text-button text-(--green) underline"
                 onClick={() => void groupQuery.refetch()}
               >
-                Спробувати ще раз
+                {MESSAGES.retry}
               </button>
             )}
           </div>

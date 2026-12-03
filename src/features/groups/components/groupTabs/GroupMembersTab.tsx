@@ -1,5 +1,6 @@
 import clsx from "clsx";
 
+import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 
 import { useGroupMembers } from "../../hooks/useGroups";
@@ -22,23 +23,20 @@ export default function GroupMembersTab({ groupId }: GroupMembersTabProps) {
         ) : membersQuery.isError ? (
           <div className="py-6 text-center">
             <p className="text-small text-(--red)">
-              {getErrorMessage(
-                membersQuery.error,
-                "Не вдалося завантажити учасників групи",
-              )}
+              {getErrorMessage(membersQuery.error, MESSAGES.errors.membersLoad)}
             </p>
             <button
               type="button"
               className="mt-2 text-button text-(--green) underline"
               onClick={() => void membersQuery.refetch()}
             >
-              Спробувати ще раз
+              {MESSAGES.retry}
             </button>
           </div>
         ) : members.length === 0 ? (
           <div className="flex items-center justify-center py-6">
             <span className="text-small text-(--dark-grey)">
-              У групі поки немає учасників
+              {MESSAGES.empty.members}
             </span>
           </div>
         ) : (

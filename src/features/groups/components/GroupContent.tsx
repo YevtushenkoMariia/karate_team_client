@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { useAuth } from "@/features/auth";
 import Button from "@/shared/components/Button";
+import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 
 import { useGroups } from "../hooks/useGroups";
@@ -32,14 +33,14 @@ export default function GroupContent() {
       ) : error ? (
         <div className="flex flex-col items-center gap-3 p-8 text-center">
           <p className="text-body text-(--red)">
-            {getErrorMessage(error, "Не вдалося завантажити групи")}
+            {getErrorMessage(error, MESSAGES.errors.groupsLoad)}
           </p>
           <button
             type="button"
             className="text-button text-(--green) underline"
             onClick={() => void refetch()}
           >
-            Спробувати ще раз
+            {MESSAGES.retry}
           </button>
         </div>
       ) : groups.length > 0 ? (
@@ -51,8 +52,9 @@ export default function GroupContent() {
       ) : (
         <div className="flex flex-col items-center justify-center p-8">
           <p className="text-body text-(--dark-grey)">
-            У вас ще немає груп. Приєднайтесь до групи за кодом{" "}
-            {user?.role != "SPORTSMAN" ? "або створіть нову" : ""}
+            {user?.role === "SPORTSMAN"
+              ? MESSAGES.empty.groups
+              : MESSAGES.empty.groupsWithCreate}
           </p>
         </div>
       )}

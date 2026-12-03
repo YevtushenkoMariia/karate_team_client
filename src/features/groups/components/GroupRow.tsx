@@ -2,6 +2,7 @@ import { UserRound, Users } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import Avatar from "@/shared/components/Avatar";
+import { formatMembersCount } from "@/shared/utils/dataFormatter";
 import { userFormatter } from "@/shared/utils/profile";
 
 import type { GroupData } from "../types/groups.types";
@@ -75,7 +76,7 @@ export default function GroupRow({ groupData }: GroupRowProps) {
               >
                 <Users size={16} />
                 <span className="text-small">
-                  {groupData.membersCount} members
+                  {formatMembersCount(groupData.membersCount ?? 0)}
                 </span>
               </div>
             </div>
