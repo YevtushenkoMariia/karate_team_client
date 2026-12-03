@@ -1,7 +1,4 @@
-type ProfileInfoItem = {
-  label: string;
-  value: string;
-};
+import type { ProfileInfoItem } from "../utils/profileInfoItems";
 
 type ProfileInfoListProps = {
   items: ProfileInfoItem[];
