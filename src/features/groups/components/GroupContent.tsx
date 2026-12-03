@@ -1,4 +1,4 @@
-import { Plus, UserPlus } from "lucide-react";
+import { UserPlus } from "lucide-react";
 import { useState } from "react";
 
 import { useAuth } from "@/features/auth";
@@ -14,8 +14,6 @@ export default function GroupContent() {
   const { user } = useAuth();
   const { groups, isLoading, error, refetch } = useGroups();
   const [isJoinOpen, setIsJoinOpen] = useState(false);
-
-  const canCreateGroup = user?.role === "ADMIN" || user?.role === "COACH";
 
   return (
     <>
@@ -59,18 +57,6 @@ export default function GroupContent() {
             У вас ще немає груп. Приєднайтесь до групи за кодом{" "}
             {user?.role != "SPORTSMAN" ? "або створіть нову" : ""}
           </p>
-        </div>
-      )}
-
-      {canCreateGroup && (
-        <div className="fixed bottom-8 right-[24px] ">
-          <button
-            className="flex items-center gap-2 rounded-full
-            bg-(--red) px-4 py-4 shadow-xs 
-            text-(--white) text-button hover:bg-(--middle-red)"
-          >
-            <Plus size={20} />
-          </button>
         </div>
       )}
 

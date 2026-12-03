@@ -1,4 +1,4 @@
-import { Bell, Menu, Settings } from "lucide-react";
+import { Menu, Settings } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import logo from "@/assets/logoSvg.svg";
@@ -25,6 +25,7 @@ export default function Header({
   );
 
   const handleGoToProfile = () => navigate("/profile");
+  const handleGoToSettings = () => navigate("/settings");
   const handleGoHome = () => navigate("/home");
 
   return (
@@ -75,15 +76,8 @@ export default function Header({
 
         <button
           type="button"
-          aria-label="Сповіщення"
-          className="rounded-lg p-3 text-(--dark-grey) transition-colors hover:bg-(--hover-nav-bg) hover:text-(--black)"
-        >
-          <Bell className="h-5 w-5" />
-        </button>
-
-        <button
-          type="button"
-          aria-label="Settings"
+          aria-label="Налаштування"
+          onClick={handleGoToSettings}
           className="rounded-lg p-3 text-(--dark-grey) transition-colors hover:bg-(--hover-nav-bg) hover:text-(--black)"
         >
           <Settings className="h-5 w-5" />

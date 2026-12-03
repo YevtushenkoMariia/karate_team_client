@@ -139,15 +139,6 @@ export default function LoginForm({ onRegisterClick }: LoginFormProps) {
         }
       />
 
-      <div className="flex justify-end">
-        <button
-          type="button"
-          className="text-small font-bold text-(--red) hover:text-(--dark-red)"
-        >
-          Забули пароль?
-        </button>
-      </div>
-
       <button
         type="submit"
         className="h-12 w-full rounded-2xl bg-(--red) text-button text-white transition hover:bg-(--middle-red)"

@@ -1,4 +1,4 @@
-import { Users, UserRound, MoreVertical } from "lucide-react";
+import { UserRound, Users } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import { userFormatter } from "@/shared/utils/profile";
@@ -86,20 +86,6 @@ export default function GroupRow({ groupData }: GroupRowProps) {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* RIGHT */}
-        <div className="flex self-start">
-          <button
-            type="button"
-            className="rounded-lg p-2 transition
-            hover:bg-(--light-grey)"
-            onClick={(event) => {
-              event.stopPropagation();
-            }}
-          >
-            <MoreVertical size={20} />
-          </button>
         </div>
       </div>
     </div>
