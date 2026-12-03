@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { formatMembersCount } from "@/shared/utils/dataFormatter";
-import {  userFormatter } from "@/shared/utils/profile";
-import type { GroupData } from "../../types/groups.types";
 import { Check, Copy, UserRound, Users } from "lucide-react";
 import clsx from "clsx";
+
+import { formatMembersCount } from "@/shared/utils/dataFormatter";
+import {  userFormatter } from "@/shared/utils/profile";
+
+import type { GroupData } from "../../types/groups.types";
 
 type GroupInfoTabProps = {
   group: GroupData;

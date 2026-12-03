@@ -1,14 +1,16 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import FormField from "@/shared/components/FormField";
 import { EyeIcon, EyeOffIcon, User, Mail, Lock } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+
+import FormField from "@/shared/components/FormField";
 import type { Role } from "@/shared/types/roles";
 import type { StoredUserData } from "@/shared/types/auth.types";
-import { authService } from "../services/auth.service";
-import { useAuth } from "../hooks/useAuth";
-import { useNavigate } from "react-router-dom";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import { useToast } from "@/shared/hooks/useToast";
+
+import { authService } from "../services/auth.service";
+import { useAuth } from "../hooks/useAuth";
 import {
   getLocalizedAuthMessage,
   getAuthFieldErrors,

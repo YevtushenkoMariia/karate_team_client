@@ -2,13 +2,16 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import clsx from "clsx";
+
+import { getErrorMessage } from "@/shared/utils/errorMessage";
+import Skeleton, { SkeletonScreen } from "@/shared/components/Skeleton";
+
 import TABS, { type GroupTab } from "../constants/groupsTabs.constants";
+import { useGroup } from "../hooks/useGroups";
+
 import GroupInfoTab from "./groupTabs/groupInfoTab";
 import GroupMembersTab from "./groupTabs/groupMembersTab";
 import GroupPlansTab from "./groupTabs/groupPlansTab";
-import { useGroup } from "../hooks/useGroups";
-import { getErrorMessage } from "@/shared/utils/errorMessage";
-import Skeleton, { SkeletonScreen } from "@/shared/components/Skeleton";
 
 const CARD_CLASSNAME =
   "rounded-[20px] border-2 border-(--grey) bg-(--white) shadow-xs";

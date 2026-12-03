@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
+
 import ErrorBoundary from "@/shared/components/ErrorBoundary";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { DESKTOP_SIZE } from "@/shared/constants/mediaQuery";
+
 import Header from "./Header";
 import NavigationSideBar from "./NavigationSideBar";
-import { DESKTOP_SIZE } from "@/shared/constants/mediaQuery";
 
 export default function AppLayout() {
   const { pathname } = useLocation();

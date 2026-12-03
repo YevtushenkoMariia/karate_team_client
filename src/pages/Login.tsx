@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+
 import { AuthCard, AuthLayout, LoginForm } from '@/features/auth'
 
 export default function Login() {

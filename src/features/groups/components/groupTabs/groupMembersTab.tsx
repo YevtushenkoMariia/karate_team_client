@@ -1,8 +1,10 @@
 
 import clsx from "clsx";
+
+import { getErrorMessage } from "@/shared/utils/errorMessage";
+
 import { useGroupMembers } from "../../hooks/useGroups";
 import GroupMemberRow from "../GroupMemberRow";
-import { getErrorMessage } from "@/shared/utils/errorMessage";
 import GroupMembersSkeleton from "../GroupMembersSkeleton";
 
 type GroupMembersTabProps = {

@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { AlertCircle, X } from "lucide-react";
+
 import { ToastContext } from "../contexts/ToastContext";
 
 type ErrorToast = {

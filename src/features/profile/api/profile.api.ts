@@ -1,11 +1,13 @@
 import api from "@/shared/api/axios.api";
 import { ENDPOINTS } from "@/shared/api/endpoints";
 import { parseApiResponse } from "@/shared/api/apiContract";
+
 import {
   type Profile,
   type ProfileRequest,
   type ProfileUpdateRequest,
 } from "../types/profile.types";
+
 import { profileSchema } from "./profile.schemas";
 import type { IProfileApi } from "./api.interface";
 

@@ -1,5 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 
+import { logger } from "../utils/logger";
+
 type ErrorBoundaryProps = {
   children: ReactNode;
   /** Зміна цього значення (напр. маршруту) скидає помилку. */
@@ -34,7 +36,7 @@ export default class ErrorBoundary extends Component<
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error("Unhandled render error", error, errorInfo.componentStack);
+    logger.error("Unhandled render error", error, errorInfo.componentStack);
   }
 
   private handleRetry = () => {

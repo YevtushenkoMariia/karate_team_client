@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useLocation } from "react-router-dom";
+
 import { getNavTitle } from "../utils/navigation";
 import { APP_ROUTES } from "../constants/routes";
 

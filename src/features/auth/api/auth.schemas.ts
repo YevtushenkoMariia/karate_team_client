@@ -1,5 +1,7 @@
 import { z } from "zod";
+
 import { idSchema, roleSchema } from "@/shared/api/common.schemas";
+
 import type { LoginResponse, RegisterResponse } from "../types/auth.types";
 
 const authUserSchema = z.object({

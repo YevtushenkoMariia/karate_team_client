@@ -4,10 +4,11 @@ import { User, Lock, EyeIcon, EyeOffIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import FormField from "@/shared/components/FormField";
-import { authService } from "../services/auth.service";
-import { useAuth } from "../hooks/useAuth";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import { useToast } from "@/shared/hooks/useToast";
+
+import { authService } from "../services/auth.service";
+import { useAuth } from "../hooks/useAuth";
 import {
   getLocalizedAuthMessage,
   getAuthFieldErrors,

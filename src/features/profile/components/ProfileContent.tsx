@@ -1,19 +1,22 @@
 import { Check, Undo2 } from "lucide-react";
 import { useState } from "react";
-import ProfileCard from "./ProfileCard";
-import ProfileEditForm from "./ProfileEditForm";
-import ProfileInfoList from "./ProfileInfoList";
-import ProfileSkeleton from "./ProfileSkeleton";
-import { toProfileFormValues } from "../utils/profile.mapper";
+
+import { useAuth } from "@/features/auth";
+import { getErrorMessage } from "@/shared/utils/errorMessage";
+import { useToast } from "@/shared/hooks/useToast";
+
 import {
   getGeneralInfoItems,
   getRoleSpecificItems,
 } from "../utils/profileInfoItems";
-import { useAuth } from "@/features/auth";
-import { getErrorMessage } from "@/shared/utils/errorMessage";
-import { useToast } from "@/shared/hooks/useToast";
+import { toProfileFormValues } from "../utils/profile.mapper";
 import { useProfile, useSaveProfile } from "../hooks/useProfile";
 import { useProfileDraft } from "../hooks/useProfileDraft";
+
+import ProfileSkeleton from "./ProfileSkeleton";
+import ProfileInfoList from "./ProfileInfoList";
+import ProfileEditForm from "./ProfileEditForm";
+import ProfileCard from "./ProfileCard";
 
 export default function ProfileContent() {
   const { user } = useAuth();

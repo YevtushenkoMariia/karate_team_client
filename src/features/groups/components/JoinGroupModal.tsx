@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Hash, X } from "lucide-react";
-import FormField from "@/shared/components/FormField";
 import axios from "axios";
+
+import FormField from "@/shared/components/FormField";
 import { useAuth } from "@/features/auth";
 import { removeTrailingPeriod } from "@/shared/utils/errorMessage";
+
 import { useJoinGroup } from "../hooks/useGroups";
 
 type JoinGroupModalProps = {

@@ -1,12 +1,14 @@
 import api from "@/shared/api/axios.api";
 import { ENDPOINTS } from "@/shared/api/endpoints";
 import { parseApiResponse } from "@/shared/api/apiContract";
+
 import type {
   LoginRequest,
   LoginResponse,
   RegisterRequest,
   RegisterResponse,
 } from "../types/auth.types";
+
 import { loginResponseSchema, registerResponseSchema } from "./auth.schemas";
 
 export const login = async (

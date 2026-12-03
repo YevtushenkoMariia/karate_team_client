@@ -1,9 +1,12 @@
 import clsx from "clsx";
 import { Pencil, User } from "lucide-react";
+
 import { userFormatter } from "@/shared/utils/profile";
-import FieldRow from "./FieldRow";
+
 import type { ProfileDraft } from "../types/profile.types";
 import type { ProfileFieldValue } from "../hooks/useProfileDraft";
+
+import FieldRow from "./FieldRow";
 
 type ProfileCardProps = {
   name: string | undefined;

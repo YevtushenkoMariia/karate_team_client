@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+
 import type { ProfileDraft, ProfileLocation } from "../types/profile.types";
 
 export type ProfileFieldValue = string | ProfileLocation | null;

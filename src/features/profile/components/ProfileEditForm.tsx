@@ -1,16 +1,18 @@
 import type { Id } from "@/shared/types/id.types";
+import { KarateLevel } from "@/shared/types/karate_level";
+import { karateLevelConvertor } from "@/shared/utils/sportsmen";
+import { userFormatter } from "@/shared/utils/profile";
+
 import type {
   Profile,
   ProfileDraft,
   ProfileLocation,
 } from "../types/profile.types";
 import type { LocationOption } from "../types/locations.type";
-import { KarateLevel } from "@/shared/types/karate_level";
-import { karateLevelConvertor } from "@/shared/utils/sportsmen";
 import { STATUS_OPTIONS } from "../constants/profile.constants";
-import { userFormatter } from "@/shared/utils/profile";
-import FieldRow from "./FieldRow";
 import { useLocations } from "../hooks/useLocations";
+
+import FieldRow from "./FieldRow";
 
 type ProfileEditFormProps = {
   draft: ProfileDraft;

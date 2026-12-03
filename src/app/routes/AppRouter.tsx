@@ -1,15 +1,16 @@
 import { Suspense, lazy, type ReactNode } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
-import AppLayout from "../layout/AppLayout";
 import PageLoader from "@/shared/components/PageLoader";
+import { APP_ROUTES, type AppRouteId } from "@/shared/constants/routes";
+import { APP_ROLES } from "@/shared/constants/appRoles";
+
+import AppLayout from "../layout/AppLayout";
 
 import ProtectedRoute from "./ProtectedRoute";
 import PublicOnlyRoute from "./PublicOnlyRoute";
 import RoleRoute from "./RoleRoute";
 
-import { APP_ROUTES, type AppRouteId } from "@/shared/constants/routes";
-import { APP_ROLES } from "@/shared/constants/appRoles";
 
 // Кожна сторінка — окремий чанк: при першому вході завантажується
 // лише те, що справді відкривають.

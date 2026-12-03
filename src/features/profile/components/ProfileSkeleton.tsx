@@ -1,4 +1,5 @@
 import clsx from "clsx";
+
 import Skeleton, { SkeletonScreen } from "@/shared/components/Skeleton";
 
 const LIST_COUNT = 2;

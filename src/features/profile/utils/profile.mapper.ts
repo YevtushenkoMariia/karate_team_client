@@ -1,5 +1,6 @@
 import { toApiDate, toDateInputValue } from "@/shared/utils/dataFormatter";
 import type { StoredUserData } from "@/shared/types/auth.types";
+
 import type {
   Profile,
   ProfileDraft,

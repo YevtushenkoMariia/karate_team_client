@@ -2,10 +2,8 @@ import type {
   GroupData,
   GroupMember,
   GroupMembersRequest,
-} from "../types/groups.types";
-import type {
-  GroupsRequest,
   GroupRequest,
+  GroupsRequest,
   JoinGroupRequest,
 } from "../types/groups.types";
 

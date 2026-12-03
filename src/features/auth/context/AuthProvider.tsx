@@ -9,6 +9,7 @@ import {
 import type { StoredUserData } from "@/shared/types/auth.types";
 import { authStorage, type StoredSession } from "@/shared/services/authStorage";
 import { USER_UPDATED_EVENT } from "@/shared/constants/auth.constants";
+
 import { AuthContext, type AuthContextValue } from "./auth.context";
 
 interface AuthProviderProps {

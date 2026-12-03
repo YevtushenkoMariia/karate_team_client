@@ -1,3 +1,6 @@
+import api from "@/shared/api/axios.api";
+import { ENDPOINTS } from "@/shared/api/endpoints";
+
 import type {
   GroupData,
   GroupMembersRequest,
@@ -6,9 +9,8 @@ import type {
   JoinGroupRequest,
   GroupMember,
 } from "../types/groups.types";
-import api from "@/shared/api/axios.api";
+
 import type { IGroupApi } from "./group.interface";
-import { ENDPOINTS } from "@/shared/api/endpoints";
 
 export class GroupsApi implements IGroupApi {
   public async getGroups(

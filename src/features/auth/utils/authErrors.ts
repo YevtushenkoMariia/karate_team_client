@@ -1,4 +1,5 @@
 import axios from "axios";
+
 import { getRateLimitMessage } from "@/shared/utils/errorMessage";
 
 export type AuthField =

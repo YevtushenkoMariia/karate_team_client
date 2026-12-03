@@ -1,5 +1,7 @@
 import { AVATAR_COLORS } from "../constants/colors";
 
+import { logger } from "./logger";
+
 export class UserInfoFormatter {
 
   /**
@@ -30,7 +32,7 @@ export class UserInfoFormatter {
     surname: string | undefined,
   ) {
     if (name == null && surname == null) {
-      console.error("Both name and surname are null or undefined");
+      logger.warn("Both name and surname are null or undefined");
       return "Користувач";
     }
 
@@ -39,7 +41,7 @@ export class UserInfoFormatter {
 
   public  GetRoleLabel(role: string | undefined) {
     if (role == undefined) {
-      console.error("Role is undefined");
+      logger.warn("Role is undefined");
       return "Користувач";
     }
 

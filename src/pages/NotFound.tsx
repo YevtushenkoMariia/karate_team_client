@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+
 import { useAuth } from "@/features/auth";
 
 /** 404: раніше будь-який невідомий шлях кидав на /login навіть залогіненого. */

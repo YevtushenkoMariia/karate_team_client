@@ -1,6 +1,7 @@
 import { PanelLeftClose } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import clsx from "clsx";
+
 import logo from "@/assets/logoSvg.svg";
 import { APP_ROUTES } from "@/shared/constants/routes";
 import { useAuth } from "@/features/auth";

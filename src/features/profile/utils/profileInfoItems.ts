@@ -4,6 +4,7 @@ import {
   karateLevelConvertor,
   sportsmeStatusConvertor,
 } from "@/shared/utils/sportsmen";
+
 import type { Profile } from "../types/profile.types";
 
 export type ProfileInfoItem = {

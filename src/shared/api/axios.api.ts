@@ -1,4 +1,5 @@
 import axios from "axios";
+
 import { authStorage } from "@/shared/services/authStorage";
 import { USER_UPDATED_EVENT } from "@/shared/constants/auth.constants";
 import { isTokenExpired } from "@/shared/utils/jwt.utils";

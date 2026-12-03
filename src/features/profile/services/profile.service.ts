@@ -5,6 +5,7 @@ import {
   MISSING_USER,
   MissingContextError,
 } from "@/shared/utils/appErrors";
+
 import type { IProfileApi } from "../api/api.interface";
 import { profileApiInstance } from "../api/profile.api";
 import type { Profile, ProfileDraft } from "../types/profile.types";

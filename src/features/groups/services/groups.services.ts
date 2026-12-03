@@ -1,5 +1,12 @@
 import type { Id } from "@/shared/types/id.types";
 import type { Role } from "@/shared/types/roles";
+import {
+  MISSING_GROUP,
+  MISSING_ROLE,
+  MISSING_USER,
+  MissingContextError,
+} from "@/shared/utils/appErrors";
+
 import type {
   GroupData,
   GroupMember,
@@ -10,12 +17,6 @@ import type {
 } from "../types/groups.types";
 import type { IGroupApi } from "../api/group.interface";
 import { groupApiInstance } from "../api/groups";
-import {
-  MISSING_GROUP,
-  MISSING_ROLE,
-  MISSING_USER,
-  MissingContextError,
-} from "@/shared/utils/appErrors";
 
 function requireUserId(userId: Id | undefined): void {
   if (!userId) {

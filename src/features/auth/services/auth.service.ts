@@ -1,5 +1,4 @@
-import { register } from "../api/auth.api";
-import { login } from "../api/auth.api";
+import { login, register } from "../api/auth.api";
 import type {
   LoginRequest,
   LoginResponse,

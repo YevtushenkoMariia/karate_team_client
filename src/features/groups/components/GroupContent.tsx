@@ -1,10 +1,13 @@
-import GroupRow from "./GroupRow";
 import { Plus, UserPlus } from "lucide-react";
 import { useState } from "react";
-import JoinGroupModal from "./JoinGroupModal";
-import { useGroups } from "../hooks/useGroups";
+
 import { useAuth } from "@/features/auth";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
+
+import { useGroups } from "../hooks/useGroups";
+
+import JoinGroupModal from "./JoinGroupModal";
+import GroupRow from "./GroupRow";
 import GroupsSkeleton from "./GroupsSkeleton";
 
 export default function GroupContent() {

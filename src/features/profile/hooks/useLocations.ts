@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+
 import { getCities, getClubs } from "../api/locations.api";
 
 export const locationKeys = {

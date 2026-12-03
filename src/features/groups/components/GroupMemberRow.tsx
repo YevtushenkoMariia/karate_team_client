@@ -1,7 +1,9 @@
-import { type GroupMember } from "../types/groups.types";
 import clsx from "clsx";
 import { UserRound } from "lucide-react";
+
 import { userFormatter } from "@/shared/utils/profile";
+
+import { type GroupMember } from "../types/groups.types";
 
 type GroupMemberRowProps = {
   member: GroupMember;

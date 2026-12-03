@@ -1,4 +1,5 @@
 import { createContext } from "react";
+
 import type { StoredUserData } from "@/shared/types/auth.types";
 
 export interface AuthContextValue {

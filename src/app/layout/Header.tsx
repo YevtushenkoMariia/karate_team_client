@@ -1,5 +1,6 @@
 import { Bell, Menu, Settings } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+
 import logo from "@/assets/logoSvg.svg";
 import { userFormatter } from "@/shared/utils/profile";
 import { useAuth } from "@/features/auth";
