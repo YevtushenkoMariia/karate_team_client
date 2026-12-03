@@ -8,8 +8,14 @@ import type {
 } from "../types/groups.types";
 
 export interface IGroupApi {
-  getGroups(userData: GroupsRequest, signal?: AbortSignal): Promise<GroupData[]>;
-  getGroup(userdata: GroupRequest, signal?: AbortSignal): Promise<GroupData | null>;
+  getGroups(
+    userData: GroupsRequest,
+    signal?: AbortSignal,
+  ): Promise<GroupData[]>;
+  getGroup(
+    userdata: GroupRequest,
+    signal?: AbortSignal,
+  ): Promise<GroupData | null>;
   joinGroup(userdata: JoinGroupRequest): Promise<GroupData | null>;
   getGroupMembers(
     userdata: GroupMembersRequest,

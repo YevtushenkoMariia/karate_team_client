@@ -3,7 +3,7 @@ import { Check, Copy, UserRound, Users } from "lucide-react";
 import clsx from "clsx";
 
 import { formatMembersCount } from "@/shared/utils/dataFormatter";
-import {  userFormatter } from "@/shared/utils/profile";
+import { userFormatter } from "@/shared/utils/profile";
 
 import type { GroupData } from "../../types/groups.types";
 
@@ -17,8 +17,10 @@ export default function GroupInfoTab({ group }: GroupInfoTabProps) {
     group?.author?.surname,
   );
 
-  const avatarLetter = userFormatter.GetAvatarLetter(group.name, group.author?.surname)
- 
+  const avatarLetter = userFormatter.GetAvatarLetter(
+    group.name,
+    group.author?.surname,
+  );
 
   const [copied, setCopied] = useState(false);
 

@@ -3,12 +3,11 @@ import { AVATAR_COLORS } from "../constants/colors";
 import { logger } from "./logger";
 
 export class UserInfoFormatter {
-
   /**
-   * 
-   * @param name 
-   * @param surname 
-   * @returns 2 letter for the avatar 
+   *
+   * @param name
+   * @param surname
+   * @returns 2 letter for the avatar
    */
   public GetAvatarLetter(
     name?: string | null,
@@ -22,15 +21,12 @@ export class UserInfoFormatter {
   }
 
   /**
-   * 
-   * @param name 
-   * @param surname 
-   * @returns Join name and surname 
+   *
+   * @param name
+   * @param surname
+   * @returns Join name and surname
    */
-  public  GetDisplayName(
-    name: string | undefined,
-    surname: string | undefined,
-  ) {
+  public GetDisplayName(name: string | undefined, surname: string | undefined) {
     if (name == null && surname == null) {
       logger.warn("Both name and surname are null or undefined");
       return "Користувач";
@@ -39,7 +35,7 @@ export class UserInfoFormatter {
     return [name, surname].filter(Boolean).join(" ");
   }
 
-  public  GetRoleLabel(role: string | undefined) {
+  public GetRoleLabel(role: string | undefined) {
     if (role == undefined) {
       logger.warn("Role is undefined");
       return "Користувач";
@@ -54,12 +50,11 @@ export class UserInfoFormatter {
     return roleLabels[role as keyof typeof roleLabels] ?? "Користувач";
   }
 
-  public  getAvatarColor(name: string): string {
+  public getAvatarColor(name: string): string {
     const hash = [...name].reduce((acc, char) => acc + char.charCodeAt(0), 0);
 
     return AVATAR_COLORS[hash % AVATAR_COLORS.length];
   }
 }
-
 
 export const userFormatter = new UserInfoFormatter();

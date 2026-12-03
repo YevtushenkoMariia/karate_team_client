@@ -24,9 +24,7 @@ export class ProfileApi implements IProfileApi {
     return parseApiResponse(profileSchema, response.data, "профіль");
   }
 
-  public async updateProfile(
-    userData: ProfileUpdateRequest,
-  ): Promise<Profile> {
+  public async updateProfile(userData: ProfileUpdateRequest): Promise<Profile> {
     const response = await api.put(ENDPOINTS.user.profileUpdate, userData);
 
     return parseApiResponse(profileSchema, response.data, "профіль");

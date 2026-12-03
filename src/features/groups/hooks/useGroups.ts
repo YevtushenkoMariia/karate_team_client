@@ -93,7 +93,6 @@ export function useJoinGroup() {
 
   return useMutation({
     mutationFn: (request: JoinGroupRequest) => groupService.joinGroup(request),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: groupKeys.all }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: groupKeys.all }),
   });
 }

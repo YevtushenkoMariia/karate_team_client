@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 
-
 import type { Role } from "@/shared/types/roles";
 import { useAuth } from "@/features/auth";
 
@@ -10,10 +9,7 @@ type RoleRouteProps = {
   allowedRoles: Role[];
 };
 
-export default function RoleRoute({
-  children,
-  allowedRoles,
-}: RoleRouteProps) {
+export default function RoleRoute({ children, allowedRoles }: RoleRouteProps) {
   const { user } = useAuth();
 
   if (!user || !allowedRoles.includes(user.role)) {

@@ -1,4 +1,3 @@
-
 import clsx from "clsx";
 
 import { getErrorMessage } from "@/shared/utils/errorMessage";
@@ -16,11 +15,7 @@ export default function GroupMembersTab({ groupId }: GroupMembersTabProps) {
   const members = membersQuery.data ?? [];
 
   return (
-    <div
-      className={clsx(
-        "",
-      )}
-    >
+    <div className={clsx("")}>
       <div className="flex flex-col gap-4">
         {membersQuery.isLoading ? (
           <GroupMembersSkeleton />

@@ -95,9 +95,7 @@ export default function ProfileCard({
               <input
                 className={inputClassName}
                 value={draft.name ?? ""}
-                onChange={(event) =>
-                  onFieldChange("name", event.target.value)
-                }
+                onChange={(event) => onFieldChange("name", event.target.value)}
                 placeholder="Ім'я"
               />
             </FieldRow>

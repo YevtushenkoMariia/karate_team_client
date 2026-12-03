@@ -3,21 +3,14 @@ import axios from "axios";
 import { getRateLimitMessage } from "@/shared/utils/errorMessage";
 
 export type AuthField =
-  | "email"
-  | "name"
-  | "surname"
-  | "password"
-  | "confirmPassword";
+  "email" | "name" | "surname" | "password" | "confirmPassword";
 
 export type AuthFieldErrors = Partial<Record<AuthField, string>>;
 
 export class AuthValidationError extends Error {
   public readonly field: AuthField;
 
-  constructor(
-    field: AuthField,
-    message: string,
-  ) {
+  constructor(field: AuthField, message: string) {
     super(message);
     this.name = "AuthValidationError";
     this.field = field;
@@ -56,7 +49,11 @@ export function getLocalizedAuthMessage(
 
   const normalizedMessage = message.toLowerCase();
 
-  if (/invalid email or password|incorrect email or password|wrong email or password/.test(normalizedMessage)) {
+  if (
+    /invalid email or password|incorrect email or password|wrong email or password/.test(
+      normalizedMessage,
+    )
+  ) {
     return "Неправильна електронна пошта або пароль";
   }
 
@@ -83,19 +80,32 @@ export function getLocalizedAuthMessage(
     return field ? FIELD_FALLBACKS[field] : "Перевірте пароль";
   }
 
-  if (/email.*(already|exist|taken)|account.*(already|exist)/.test(normalizedMessage)) {
+  if (
+    /email.*(already|exist|taken)|account.*(already|exist)/.test(
+      normalizedMessage,
+    )
+  ) {
     return "Акаунт із такою електронною поштою вже існує";
   }
 
-  if (/email/.test(normalizedMessage) && /invalid|incorrect|not valid/.test(normalizedMessage)) {
+  if (
+    /email/.test(normalizedMessage) &&
+    /invalid|incorrect|not valid/.test(normalizedMessage)
+  ) {
     return "Неправильно вказана електронна пошта";
   }
 
-  if (/user not found|account not found|email not found|no such user|user does not exist|does not exist/.test(normalizedMessage)) {
+  if (
+    /user not found|account not found|email not found|no such user|user does not exist|does not exist/.test(
+      normalizedMessage,
+    )
+  ) {
     return "Користувача з такою електронною поштою не знайдено";
   }
 
-  if (/name not found|no such name|name does not exist/.test(normalizedMessage)) {
+  if (
+    /name not found|no such name|name does not exist/.test(normalizedMessage)
+  ) {
     return "Такого імені не знайдено";
   }
 
@@ -173,7 +183,8 @@ function getMessage(value: unknown): string | undefined {
 
   if (Array.isArray(value)) {
     return value.find(
-      (item): item is string => typeof item === "string" && Boolean(item.trim()),
+      (item): item is string =>
+        typeof item === "string" && Boolean(item.trim()),
     );
   }
 

@@ -15,11 +15,7 @@ export default function PageShell({ title, children }: PageShellProps) {
 
   return (
     <div>
-      <h1
-        className="text-page-title"
-      >
-        {pageTitle}
-      </h1>
+      <h1 className="text-page-title">{pageTitle}</h1>
       {children && <div className="mt-4">{children}</div>}
     </div>
   );

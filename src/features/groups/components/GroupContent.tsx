@@ -56,7 +56,8 @@ export default function GroupContent() {
       ) : (
         <div className="flex flex-col items-center justify-center p-8">
           <p className="text-body text-(--dark-grey)">
-            У вас ще немає груп. Приєднайтесь до групи за кодом { user?.role != "SPORTSMAN" ? "або створіть нову" : "" }
+            У вас ще немає груп. Приєднайтесь до групи за кодом{" "}
+            {user?.role != "SPORTSMAN" ? "або створіть нову" : ""}
           </p>
         </div>
       )}
@@ -73,10 +74,7 @@ export default function GroupContent() {
         </div>
       )}
 
-      <JoinGroupModal
-        open={isJoinOpen}
-        onClose={() => setIsJoinOpen(false)}
-      />
+      <JoinGroupModal open={isJoinOpen} onClose={() => setIsJoinOpen(false)} />
     </>
   );
 }

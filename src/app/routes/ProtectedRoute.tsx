@@ -7,9 +7,7 @@ type ProtectedRouteProps = {
   children: ReactNode;
 };
 
-export default function ProtectedRoute({
-  children,
-}: ProtectedRouteProps) {
+export default function ProtectedRoute({ children }: ProtectedRouteProps) {
   const { isAuthenticated } = useAuth();
 
   if (!isAuthenticated) {

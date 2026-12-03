@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthProvider } from "@/features/auth";
 import { ToastProvider } from "@/shared/components/ToastProvider";
 
-import AppRouter from './routes/AppRouter'
+import AppRouter from "./routes/AppRouter";
 
 function App() {
   const [queryClient] = useState(

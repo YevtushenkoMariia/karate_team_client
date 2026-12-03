@@ -46,7 +46,10 @@ export default function ProfileContent() {
     return (
       <div className="flex flex-col items-center gap-3 p-8 text-center">
         <p className="text-body text-(--red)">
-          {getErrorMessage(profileQuery.error, "Не вдалося завантажити профіль")}
+          {getErrorMessage(
+            profileQuery.error,
+            "Не вдалося завантажити профіль",
+          )}
         </p>
         <button
           type="button"

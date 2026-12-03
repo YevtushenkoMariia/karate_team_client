@@ -53,10 +53,7 @@ export default function AppLayout() {
           desktopOpen ? "lg:ml-64" : "lg:ml-20"
         }`}
       >
-        <Header
-          onMenuClick={toggleSidebar}
-          showMenuButton={!isDesktop}
-        />
+        <Header onMenuClick={toggleSidebar} showMenuButton={!isDesktop} />
 
         <main className="flex-1 overflow-auto bg-(--white) px-4 py-6 sm:px-6 lg:px-8">
           {/* Падіння однієї сторінки не ламає навігацію та шапку. */}

@@ -12,7 +12,10 @@ type GroupMemberRowProps = {
 export default function GroupMemberRow({ member }: GroupMemberRowProps) {
   const displayName = userFormatter.GetDisplayName(member.name, member.surname);
 
-const avatarLetter   = userFormatter.GetAvatarLetter(member.name, member.surname);
+  const avatarLetter = userFormatter.GetAvatarLetter(
+    member.name,
+    member.surname,
+  );
   return (
     <div
       className={clsx(

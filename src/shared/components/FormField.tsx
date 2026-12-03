@@ -1,23 +1,23 @@
-import type { ChangeEventHandler, InputHTMLAttributes, ReactNode } from 'react'
+import type { ChangeEventHandler, InputHTMLAttributes, ReactNode } from "react";
 
 type FormFieldProps = {
-  id: string
-  type?: string
-  placeholder?: string
-  value: string
-  onChange: ChangeEventHandler<HTMLInputElement>
-  icon?: ReactNode
-  trailing?: ReactNode
-  error?: string
+  id: string;
+  type?: string;
+  placeholder?: string;
+  value: string;
+  onChange: ChangeEventHandler<HTMLInputElement>;
+  icon?: ReactNode;
+  trailing?: ReactNode;
+  error?: string;
 } & Omit<
   InputHTMLAttributes<HTMLInputElement>,
-  'type' | 'value' | 'onChange' | 'id'
->
+  "type" | "value" | "onChange" | "id"
+>;
 
 export default function FormField({
   id,
-  type = 'text',
-  placeholder = '',
+  type = "text",
+  placeholder = "",
   value,
   onChange,
   icon,
@@ -42,8 +42,8 @@ export default function FormField({
           onChange={onChange}
           className={`w-full rounded-2xl border border-(--grey) bg-(--grey)/40 py-3.5 text-(--black) outline-none transition placeholder:text-(--dark-grey) focus:border-(--red) focus:border-[2px] text-placeholder
             focus:bg-white ${
-            icon ? 'pl-12' : 'pl-4'
-          } ${trailing ? 'pr-12' : 'pr-4'}`}
+              icon ? "pl-12" : "pl-4"
+            } ${trailing ? "pr-12" : "pr-4"}`}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
           {...rest}
@@ -64,5 +64,5 @@ export default function FormField({
         </p>
       )}
     </div>
-  )
+  );
 }

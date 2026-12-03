@@ -15,14 +15,14 @@ export default function SettingsContent() {
 
   return (
     <div className="bg-green-200 w-full overflow-hidden">
-       <button
+      <button
         className={clsx(
           "bg-(--red) hover:bg-(--middle-red) text-white text-sm font-bold py-2 px-8 rounded-full",
           "  transition-opacity hover:opacity-90 items-center  font-medium",
         )}
         onClick={handleLogout}
       >
-        Вийти 
+        Вийти
       </button>
 
       <div>
@@ -31,16 +31,10 @@ export default function SettingsContent() {
         <p className="text-body"> Text body </p>
         <p className="text-body-bold"> Text body medium </p>
         <p className="text-label"> Text label </p>
-         <p className="text-caption"> Text caption </p>
-          <p className="text-button"> Text button </p>
-           <p className="text-small"> Text small </p>
-        
-
-
- 
-
+        <p className="text-caption"> Text caption </p>
+        <p className="text-button"> Text button </p>
+        <p className="text-small"> Text small </p>
       </div>
-     
     </div>
   );
 }

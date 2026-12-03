@@ -21,7 +21,9 @@ function isValidISODate(date: string): boolean {
   }
 
   const [, year, month, day] = match;
-  const parsedDate = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+  const parsedDate = new Date(
+    Date.UTC(Number(year), Number(month) - 1, Number(day)),
+  );
 
   return (
     parsedDate.getUTCFullYear() === Number(year) &&

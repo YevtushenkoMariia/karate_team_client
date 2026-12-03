@@ -14,7 +14,7 @@ export default function Header({
   onMenuClick,
   showMenuButton = false,
 }: HeaderProps) {
-   const navigate = useNavigate();
+  const navigate = useNavigate();
   const { user } = useAuth();
 
   const displayName = userFormatter.GetDisplayName(user?.name, user?.surname);
@@ -47,9 +47,7 @@ export default function Header({
           className="flex items-center gap-2.5 lg:hidden"
         >
           <img src={logo} alt="Kata Team" className="h-8 w-8 rounded-full" />
-          <span
-            className="font-heading text-section-body font-bold text-(--black) uppercase"
-          >
+          <span className="font-heading text-section-body font-bold text-(--black) uppercase">
             Kata Team
           </span>
         </button>
@@ -64,14 +62,13 @@ export default function Header({
           <span
             className="flex h-9 w-9 items-center justify-center rounded-full  
             font-heading text-sm font-bold text-(--white)"
-            style={{ backgroundColor: userFormatter.getAvatarColor(displayName) }}
-             
+            style={{
+              backgroundColor: userFormatter.getAvatarColor(displayName),
+            }}
           >
             {avatarLetter}
           </span>
-          <span
-            className="hidden font-body text-sm font-semibold text-(--black) sm:inline"
-          >
+          <span className="hidden font-body text-sm font-semibold text-(--black) sm:inline">
             {displayName}
           </span>
         </button>

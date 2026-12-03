@@ -32,13 +32,10 @@ export class GroupsApi implements IGroupApi {
     signal?: AbortSignal,
   ): Promise<GroupData> {
     const { userId, groupId, role } = userData;
-    const response = await api.get(
-      ENDPOINTS.groups.detail(userId, groupId),
-      {
-        params: role ? { role } : undefined,
-        signal,
-      },
-    );
+    const response = await api.get(ENDPOINTS.groups.detail(userId, groupId), {
+      params: role ? { role } : undefined,
+      signal,
+    });
 
     return response.data;
   }
@@ -59,10 +56,9 @@ export class GroupsApi implements IGroupApi {
   ): Promise<GroupMember[]> {
     const { userId, groupId } = userData;
 
-    const response = await api.get(
-      ENDPOINTS.groups.members(userId, groupId),
-      { signal },
-    );
+    const response = await api.get(ENDPOINTS.groups.members(userId, groupId), {
+      signal,
+    });
 
     return response.data;
   }

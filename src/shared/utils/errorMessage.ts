@@ -66,10 +66,7 @@ export function getErrorMessage(
       return rateLimitMessage;
     }
 
-    if (
-      responseMessage &&
-      responseMessage.trim()
-    ) {
+    if (responseMessage && responseMessage.trim()) {
       return isCyrillicMessage(responseMessage)
         ? removeTrailingPeriod(responseMessage)
         : fallback;

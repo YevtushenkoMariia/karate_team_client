@@ -26,8 +26,7 @@ export function karateLevelConvertor(
 
   if (!rank || !type) return level;
 
-  const normalizedType =
-    type === "KYU" ? "Kyu" : type === "DAN" ? "Dan" : type;
+  const normalizedType = type === "KYU" ? "Kyu" : type === "DAN" ? "Dan" : type;
 
   return `${rank} ${normalizedType}`;
 }

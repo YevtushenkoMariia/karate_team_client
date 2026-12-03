@@ -13,10 +13,7 @@ type JoinGroupModalProps = {
   onClose: () => void;
 };
 
-export default function JoinGroupModal({
-  open,
-  onClose,
-}: JoinGroupModalProps) {
+export default function JoinGroupModal({ open, onClose }: JoinGroupModalProps) {
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const { user } = useAuth();
@@ -98,9 +95,7 @@ export default function JoinGroupModal({
       <div className="relative z-10 w-full max-w-md rounded-[24px] bg-(--white) p-6 shadow-xl">
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
-            <h2
-              className="text-modal-title text-(--black)"
-            >
+            <h2 className="text-modal-title text-(--black)">
               Приєднатися до групи
             </h2>
             <p className="text-small text-(--dark-grey)">

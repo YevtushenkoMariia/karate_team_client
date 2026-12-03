@@ -11,7 +11,6 @@ import ProtectedRoute from "./ProtectedRoute";
 import PublicOnlyRoute from "./PublicOnlyRoute";
 import RoleRoute from "./RoleRoute";
 
-
 // Кожна сторінка — окремий чанк: при першому вході завантажується
 // лише те, що справді відкривають.
 const Login = lazy(() => import("@/pages/Login"));

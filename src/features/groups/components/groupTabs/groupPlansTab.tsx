@@ -1,5 +1,3 @@
-
-
 type GroupPlansTabProps = {
   groupId: string;
 };

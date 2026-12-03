@@ -91,13 +91,9 @@ export default function GroupInfoContent() {
 
             {activeTab === "info" && <GroupInfoTab group={group} />}
 
-            {activeTab === "plans" && (
-              <GroupPlansTab groupId={group.id} />
-            )}
+            {activeTab === "plans" && <GroupPlansTab groupId={group.id} />}
 
-            {activeTab === "members" && (
-              <GroupMembersTab groupId={group.id} />
-            )}
+            {activeTab === "members" && <GroupMembersTab groupId={group.id} />}
           </div>
         )}
       </div>
@@ -112,7 +108,9 @@ function GroupInfoSkeleton() {
       className="flex flex-col gap-4"
     >
       <Skeleton className="h-11 w-full max-w-[320px] rounded-full" />
-      <div className={clsx(CARD_CLASSNAME, "flex items-center gap-4 p-5 sm:p-6")}>
+      <div
+        className={clsx(CARD_CLASSNAME, "flex items-center gap-4 p-5 sm:p-6")}
+      >
         <Skeleton className="h-20 w-20 shrink-0 rounded-full" />
         <div className="flex flex-col gap-3">
           <Skeleton className="h-4 w-40 rounded-full" />
@@ -122,4 +120,3 @@ function GroupInfoSkeleton() {
     </SkeletonScreen>
   );
 }
-

@@ -19,9 +19,7 @@ type LoginFormProps = {
   onRegisterClick?: () => void;
 };
 
-export default function LoginForm({
-  onRegisterClick,
-}: LoginFormProps) {
+export default function LoginForm({ onRegisterClick }: LoginFormProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -31,9 +29,7 @@ export default function LoginForm({
   const { login } = useAuth();
   const { showError } = useToast();
 
-  const handleSubmit = async (
-    event: FormEvent<HTMLFormElement>
-  ) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setFieldErrors({});
 
@@ -84,10 +80,7 @@ export default function LoginForm({
   };
 
   return (
-    <form
-      className="space-y-4"
-      onSubmit={handleSubmit}
-    >
+    <form className="space-y-4" onSubmit={handleSubmit}>
       <FormField
         id="email"
         type="email"
@@ -133,14 +126,8 @@ export default function LoginForm({
         trailing={
           <button
             type="button"
-            onClick={() =>
-              setShowPassword((prev) => !prev)
-            }
-            aria-label={
-              showPassword
-                ? "Приховати пароль"
-                : "Показати пароль"
-            }
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label={showPassword ? "Приховати пароль" : "Показати пароль"}
             className="flex items-center"
           >
             {showPassword ? (

@@ -27,10 +27,7 @@ export default class ErrorBoundary extends Component<
   }
 
   componentDidUpdate(previousProps: ErrorBoundaryProps) {
-    if (
-      this.state.error &&
-      previousProps.resetKey !== this.props.resetKey
-    ) {
+    if (this.state.error && previousProps.resetKey !== this.props.resetKey) {
       this.setState({ error: null });
     }
   }
@@ -50,9 +47,7 @@ export default class ErrorBoundary extends Component<
 
     return (
       <div className="flex flex-col items-center gap-4 p-8 text-center">
-        <h2 className="text-section-title text-(--black)">
-          Щось пішло не так
-        </h2>
+        <h2 className="text-section-title text-(--black)">Щось пішло не так</h2>
         <p className="text-body text-(--dark-grey)">
           Сторінку не вдалося показати. Спробуйте ще раз або оновіть застосунок.
         </p>

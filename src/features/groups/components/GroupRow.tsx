@@ -1,7 +1,7 @@
 import { Users, UserRound, MoreVertical } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-import {  userFormatter } from "@/shared/utils/profile";
+import { userFormatter } from "@/shared/utils/profile";
 
 import type { GroupData } from "../types/groups.types";
 
@@ -52,7 +52,10 @@ export default function GroupRow({ groupData }: GroupRowProps) {
               backgroundColor: userFormatter.getAvatarColor(groupData.name),
             }}
           >
-            {userFormatter.GetAvatarLetter(groupData.name, groupData.author?.surname)}
+            {userFormatter.GetAvatarLetter(
+              groupData.name,
+              groupData.author?.surname,
+            )}
           </div>
 
           {/* Main info */}

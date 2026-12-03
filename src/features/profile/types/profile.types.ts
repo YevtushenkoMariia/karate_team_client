@@ -81,9 +81,7 @@ export type ProfileAdminData = ProfileBase & {
  * тому кастинг між «response» і «data» типами більше не потрібен.
  */
 export type Profile =
-  | ProfileSportsmanData
-  | ProfileCoachData
-  | ProfileAdminData;
+  ProfileSportsmanData | ProfileCoachData | ProfileAdminData;
 
 /** Роль, у якої є спортивна частина профілю (місто, клуб, рівень). */
 export type MemberProfile = ProfileSportsmanData | ProfileCoachData;

@@ -23,8 +23,7 @@ export function getNavTitle(pathname: string, routes: AppRoute[]): string {
   const route = routes
     .filter(isNavigationItem)
     .find(
-      (item) =>
-        pathname === item.path || pathname.startsWith(`${item.path}/`),
+      (item) => pathname === item.path || pathname.startsWith(`${item.path}/`),
     );
 
   return route?.navLabel ?? "Головна";
