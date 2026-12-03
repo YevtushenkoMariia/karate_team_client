@@ -1,13 +1,20 @@
+import type { Id } from "@/shared/types/id.types";
 import type { Role } from "@/shared/types/roles";
+import {
+  MISSING_ROLE,
+  MISSING_USER,
+  MissingContextError,
+} from "@/shared/utils/appErrors";
 import type { IProfileApi } from "../api/api.interface";
 import { profileApiInstance } from "../api/profile.api";
-import type {
-  Profile,
-  ProfileDraft,
-  ProfileRequest,
-} from "../types/profile.types";
+import type { Profile, ProfileDraft } from "../types/profile.types";
 import { toProfileUpdateRequest } from "../utils/profile.mapper";
 
+/**
+ * Відповідальність сервісу: перевірити вхідні дані та перевести
+ * чернетку форми у контракт API. Помилки не ковтає — підіймає вище,
+ * щоб UI показав їх користувачу.
+ */
 export class ProfileService {
   private readonly profileApi: IProfileApi;
 
@@ -16,23 +23,19 @@ export class ProfileService {
   }
 
   public async getProfileData(
-    userId?: string,
-    role?: Role,
+    userId: Id | undefined,
+    role: Role | undefined,
     signal?: AbortSignal,
-  ): Promise<Profile | null> {
-    if (!userId || !role) {
-      console.error("User ID or role is missing. Cannot fetch profile data");
-      return null;
+  ): Promise<Profile> {
+    if (!userId) {
+      throw new MissingContextError(MISSING_USER);
     }
 
-    const requestData: ProfileRequest = {
-      userId,
-      role,
-    };
+    if (!role) {
+      throw new MissingContextError(MISSING_ROLE);
+    }
 
-    const response = await this.profileApi.getProfile(requestData, signal);
-
-    return response;
+    return this.profileApi.getProfile({ userId, role }, signal);
   }
 
   /**

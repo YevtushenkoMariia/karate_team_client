@@ -8,6 +8,11 @@ import type {
 } from "../types/auth.types";
 import { AuthValidationError } from "../utils/authErrors";
 
+/**
+ * Відповідальність сервісу — правила, яких немає в API:
+ * збіг паролів і мінімальна довжина імені та прізвища.
+ * Усе інше валідує сервер, а помилки доходять до UI без змін.
+ */
 export class AuthService {
   private IsNamesValid(name: string): boolean {
     return name !== null && name !== "" && name.length >= 2;
@@ -36,28 +41,11 @@ export class AuthService {
       );
     }
 
-    const requestData: RegisterRequest = {
-      role: data.role,
-      name: data.name,
-      surname: data.surname,
-      password: data.password,
-      confirmPassword: data.confirmPassword,
-      email: data.email,
-    };
-
-    const response = await register(requestData);
-
-    return response;
+    return register(data);
   }
 
   public async login(data: LoginRequest): Promise<LoginResponse> {
-    const requestData: LoginRequest = {
-      email: data.email,
-      password: data.password,
-    };
-
-    const response = await login(requestData);
-    return response;
+    return login(data);
   }
 }
 

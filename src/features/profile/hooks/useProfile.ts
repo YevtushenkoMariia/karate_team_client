@@ -18,13 +18,8 @@ export function useProfile() {
 
   const query = useQuery({
     queryKey: profileKeys.detail(userId, role),
-    queryFn: ({ signal }) => {
-      if (!userId || !role) {
-        throw new Error("Не вдалося визначити користувача");
-      }
-
-      return profileService.getProfileData(userId, role, signal);
-    },
+    queryFn: ({ signal }) =>
+      profileService.getProfileData(userId, role, signal),
     enabled: Boolean(userId && role),
   });
 

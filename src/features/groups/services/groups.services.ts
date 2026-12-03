@@ -10,23 +10,28 @@ import type {
 } from "../types/groups.types";
 import type { IGroupApi } from "../api/group.interface";
 import { groupApiInstance } from "../api/groups";
-import { MissingGroupContextError } from "../utils/groupsErrors";
+import {
+  MISSING_GROUP,
+  MISSING_ROLE,
+  MISSING_USER,
+  MissingContextError,
+} from "@/shared/utils/appErrors";
 
 function requireUserId(userId: Id | undefined): void {
   if (!userId) {
-    throw new MissingGroupContextError("Не вдалося визначити користувача");
+    throw new MissingContextError(MISSING_USER);
   }
 }
 
 function requireRole(role: Role | undefined): void {
   if (!role) {
-    throw new MissingGroupContextError("Не вдалося визначити роль користувача");
+    throw new MissingContextError(MISSING_ROLE);
   }
 }
 
 function requireGroupId(groupId: Id | undefined): void {
   if (!groupId) {
-    throw new MissingGroupContextError("Не вдалося визначити групу");
+    throw new MissingContextError(MISSING_GROUP);
   }
 }
 
