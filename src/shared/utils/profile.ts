@@ -1,14 +1,19 @@
 import { AVATAR_COLORS } from "../constants/colors";
+import type { Role } from "../types/roles";
 
 import { logger } from "./logger";
 
+/** Єдиний довідник підписів ролей. USER у типі Role немає — прибрано. */
+const ROLE_LABELS: Record<Role, string> = {
+  ADMIN: "Адміністратор",
+  COACH: "Тренер",
+  SPORTSMAN: "Спортсмен",
+};
+
+const UNKNOWN_USER_LABEL = "Користувач";
+
 export class UserInfoFormatter {
-  /**
-   *
-   * @param name
-   * @param surname
-   * @returns 2 letter for the avatar
-   */
+  /** Перші літери імені та прізвища для аватара. */
   public GetAvatarLetter(
     name?: string | null,
     surname?: string | null,
@@ -20,34 +25,23 @@ export class UserInfoFormatter {
       .toUpperCase();
   }
 
-  /**
-   *
-   * @param name
-   * @param surname
-   * @returns Join name and surname
-   */
+  /** Ім'я та прізвище одним рядком. */
   public GetDisplayName(name: string | undefined, surname: string | undefined) {
     if (name == null && surname == null) {
       logger.warn("Both name and surname are null or undefined");
-      return "Користувач";
+      return UNKNOWN_USER_LABEL;
     }
 
     return [name, surname].filter(Boolean).join(" ");
   }
 
-  public GetRoleLabel(role: string | undefined) {
-    if (role == undefined) {
+  public GetRoleLabel(role: Role | undefined) {
+    if (role === undefined) {
       logger.warn("Role is undefined");
-      return "Користувач";
+      return UNKNOWN_USER_LABEL;
     }
 
-    const roleLabels = {
-      SPORTSMAN: "Спортсмен",
-      COACH: "Тренер",
-      USER: "Користувач",
-      ADMIN: "Адміністратор",
-    };
-    return roleLabels[role as keyof typeof roleLabels] ?? "Користувач";
+    return ROLE_LABELS[role] ?? UNKNOWN_USER_LABEL;
   }
 
   public getAvatarColor(name: string): string {

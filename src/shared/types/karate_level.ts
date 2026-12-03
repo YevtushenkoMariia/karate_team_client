@@ -2,6 +2,7 @@
  * Відповідає enum karate_level_type на бекенді.
  * API віддає й приймає саме назви варіантів (KYU_9), а не значення
  * колонки в БД (9_KYU), тому тут використовуються назви варіантів.
+ * KYU_0 на бекенді існує: karate_level_type.KYU_0 @map("0_KYU").
  */
 export const KarateLevel = {
   KYU_0: "KYU_0",
