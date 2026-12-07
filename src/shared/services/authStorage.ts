@@ -7,6 +7,12 @@ export type StoredSession = {
   user: StoredUserData | null;
 };
 
+/**
+ * Сесія лежить у localStorage. Обмеження відоме й зафіксоване в README
+ * («Безпека: відомі обмеження»): будь-який XSS-скрипт може прочитати
+ * токен. Повне рішення — httpOnly + Secure + SameSite cookie з боку
+ * сервера; тут лишаємо компроміс поточної версії.
+ */
 export const authStorage = {
   getToken() {
     return localStorage.getItem(TOKEN_KEY);
