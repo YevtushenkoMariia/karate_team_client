@@ -52,9 +52,7 @@ export default function GroupInfoContent() {
           <GroupInfoSkeleton />
         ) : !group ? (
           <div className={clsx(CARD_CLASSNAME, "px-5 py-12 text-center")}>
-            <p className="font-family-desc text-body text-(--red)">
-              {errorMessage}
-            </p>
+            <p className="text-body text-(--red)">{errorMessage}</p>
             {groupQuery.isError && (
               <button
                 type="button"
@@ -75,10 +73,10 @@ export default function GroupInfoContent() {
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
                     className={clsx(
-                      "px-4 py-2 text-small bg-(--white) whitespace-nowrap transition-colors sm:px-6 border-b-3 border(--white)",
+                      "px-4 py-2 text-small bg-(--white) whitespace-nowrap transition-colors sm:px-6 border-b-3 border-(--white)",
                       activeTab === tab.id
                         ? " font-bold text-(--red) shadow-xs border-(--red) hover:bg-(--light-grey) hover:text-(--middle-red) hover:border-(--middle-red)"
-                        : " text-(--dark-grey) hover:bg-(--light-grey) hover:text-(--medium-black) border(--white)",
+                        : " text-(--dark-grey) hover:bg-(--light-grey) hover:text-(--medium-black) border-(--white)",
                     )}
                   >
                     {tab.label}

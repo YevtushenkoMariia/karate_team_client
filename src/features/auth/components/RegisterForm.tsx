@@ -260,7 +260,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
             aria-label={
               showConfirmPassword ? "Приховати пароль" : "Показати пароль"
             }
-            className="flex items-cente"
+            className="flex items-center"
           >
             {showConfirmPassword ? (
               <EyeOffIcon className="h-5 w-5 text-(--dark-grey)" />

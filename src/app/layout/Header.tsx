@@ -44,7 +44,7 @@ export default function Header({
           className="flex items-center gap-2.5 lg:hidden"
         >
           <img src={logo} alt="Kata Team" className="h-8 w-8 rounded-full" />
-          <span className="font-heading text-section-body font-bold text-(--black) uppercase">
+          <span className="font-heading text-small-bold text-(--black) uppercase">
             Kata Team
           </span>
         </button>
