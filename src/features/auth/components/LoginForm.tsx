@@ -9,11 +9,7 @@ import { useToast } from "@/shared/hooks/useToast";
 
 import { authService } from "../services/auth.service";
 import { useAuth } from "../hooks/useAuth";
-import {
-  getLocalizedAuthMessage,
-  getAuthFieldErrors,
-  type AuthFieldErrors,
-} from "../utils/authErrors";
+import { getAuthFieldErrors, type AuthFieldErrors } from "../utils/authErrors";
 
 type LoginFormProps = {
   onRegisterClick?: () => void;
@@ -34,35 +30,13 @@ export default function LoginForm({ onRegisterClick }: LoginFormProps) {
     setFieldErrors({});
 
     try {
-      const result = await authService.login({
+      const { token, user } = await authService.login({
         email,
         password,
       });
 
-      if (result.success) {
-        const user = {
-          id: result.user.id,
-          role: result.user.role,
-          name: result.user.name,
-          surname: result.user.surname,
-        };
-
-        login(result.token, user);
-
-        navigate("/home");
-      } else {
-        const errors = getAuthFieldErrors(result);
-        if (Object.keys(errors).length > 0) {
-          setFieldErrors(errors);
-        } else {
-          showError(
-            getLocalizedAuthMessage(
-              result.message,
-              "Не вдалося увійти. Перевірте дані",
-            ),
-          );
-        }
-      }
+      login(token, user);
+      navigate("/home");
     } catch (error) {
       const errors = getAuthFieldErrors(error);
       if (Object.keys(errors).length > 0) {

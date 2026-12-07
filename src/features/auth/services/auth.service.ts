@@ -1,9 +1,8 @@
 import { login, register } from "../api/auth.api";
 import type {
+  AuthResponse,
   LoginRequest,
-  LoginResponse,
   RegisterRequest,
-  RegisterResponse,
 } from "../types/auth.types";
 import { AuthValidationError } from "../utils/authErrors";
 
@@ -21,7 +20,7 @@ export class AuthService {
     return password === confirmPassword;
   }
 
-  public async register(data: RegisterRequest): Promise<RegisterResponse> {
+  public async register(data: RegisterRequest): Promise<AuthResponse> {
     if (!this.IsPasswordEqual(data.password, data.confirmPassword)) {
       throw new AuthValidationError("confirmPassword", "Паролі не збігаються");
     }
@@ -43,7 +42,7 @@ export class AuthService {
     return register(data);
   }
 
-  public async login(data: LoginRequest): Promise<LoginResponse> {
+  public async login(data: LoginRequest): Promise<AuthResponse> {
     return login(data);
   }
 }

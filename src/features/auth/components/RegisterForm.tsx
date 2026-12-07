@@ -5,14 +5,12 @@ import { useNavigate } from "react-router-dom";
 
 import FormField from "@/shared/components/FormField";
 import type { Role } from "@/shared/domain";
-import type { StoredUserData } from "@/shared/types/auth.types";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import { useToast } from "@/shared/hooks/useToast";
 
 import { authService } from "../services/auth.service";
 import { useAuth } from "../hooks/useAuth";
 import {
-  getLocalizedAuthMessage,
   getAuthFieldErrors,
   type AuthField,
   type AuthFieldErrors,
@@ -46,7 +44,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
     setFieldErrors({});
 
     try {
-      const result = await authService.register({
+      const { token, user } = await authService.register({
         role,
         name,
         surname,
@@ -55,29 +53,8 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
         email,
       });
 
-      if (result.success === true) {
-        const user: StoredUserData = {
-          id: result.user.id,
-          role: result.user.role,
-          name: result.user.name,
-          surname: result.user.surname,
-        };
-
-        login(result.token, user);
-        navigate("/home");
-      } else {
-        const errors = getAuthFieldErrors(result);
-        if (Object.keys(errors).length > 0) {
-          setFieldErrors(errors);
-        } else {
-          showError(
-            getLocalizedAuthMessage(
-              result.message,
-              "Не вдалося зареєструватися",
-            ),
-          );
-        }
-      }
+      login(token, user);
+      navigate("/home");
     } catch (error) {
       const errors = getAuthFieldErrors(error);
       if (Object.keys(errors).length > 0) {

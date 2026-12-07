@@ -1,5 +1,5 @@
-import type { Role } from "@/shared/domain";
 import type { StoredUserData } from "@/shared/types/auth.types";
+import type { Role } from "@/shared/domain";
 
 export type LoginRequest = {
   email: string;
@@ -15,28 +15,17 @@ export type RegisterRequest = {
   confirmPassword: string;
 };
 
+/** Користувач у відповіді auth (AuthUserDto на бекенді). */
 export type AuthUserDto = StoredUserData;
 
-export type LoginResponse =
-  | {
-      success: true;
-      token: string;
-      user: AuthUserDto;
-    }
-  | {
-      success: false;
-      message?: string;
-    };
-
-export type RegisterResponse =
-  | {
-      success: true;
-      token: string;
-      user: AuthUserDto;
-    }
-  | {
-      success: false;
-      message?: string;
-    };
+/**
+ * Єдиний формат відповіді auth: успіх позначає HTTP-статус,
+ * помилки приходять як { statusCode, error, message } і
+ * перетворюються в помилку axios.
+ */
+export type AuthResponse = {
+  user: AuthUserDto;
+  token: string;
+};
 
 export type { StoredUserData };
