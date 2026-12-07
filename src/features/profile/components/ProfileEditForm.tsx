@@ -50,11 +50,14 @@ export default function ProfileEditForm({
   role,
   onFieldChange,
 }: ProfileEditFormProps) {
-  const { citiesQuery, clubsQuery } = useLocations();
+  const locationsQuery = useLocations();
   // Жодних підставних значень: якщо довідник не завантажився,
   // показуємо помилку, а список лишається порожнім.
-  const cities = withCurrentOption(citiesQuery.data ?? [], draft.city);
-  const clubs = withCurrentOption(clubsQuery.data ?? [], draft.club);
+  const cities = withCurrentOption(
+    locationsQuery.data?.cities ?? [],
+    draft.city,
+  );
+  const clubs = withCurrentOption(locationsQuery.data?.clubs ?? [], draft.club);
 
   const handleLocationChange = (
     field: "city" | "club",
@@ -107,30 +110,18 @@ export default function ProfileEditForm({
 
   return (
     <>
-      {(citiesQuery.isLoading || clubsQuery.isLoading) && (
+      {locationsQuery.isLoading && (
         <p className="col-span-full text-small text-(--dark-grey)">
           {MESSAGES.loading.locations}
         </p>
       )}
-      {citiesQuery.isError && (
+      {locationsQuery.isError && (
         <div className="col-span-full text-small text-(--red)">
-          {MESSAGES.errors.citiesLoad}
+          {MESSAGES.errors.locationsLoad}
           <button
             type="button"
             className="ml-2 underline"
-            onClick={() => void citiesQuery.refetch()}
-          >
-            {MESSAGES.retry}
-          </button>
-        </div>
-      )}
-      {clubsQuery.isError && (
-        <div className="col-span-full text-small text-(--red)">
-          {MESSAGES.errors.clubsLoad}
-          <button
-            type="button"
-            className="ml-2 underline"
-            onClick={() => void clubsQuery.refetch()}
+            onClick={() => void locationsQuery.refetch()}
           >
             {MESSAGES.retry}
           </button>

@@ -18,6 +18,13 @@ export function toProfileFormValues(profile: Profile): Profile {
   };
 }
 
+/** Прибирає поля зі значенням undefined: їх не треба відправляти. */
+function omitUndefined<T extends object>(value: T): T {
+  return Object.fromEntries(
+    Object.entries(value).filter(([, fieldValue]) => fieldValue !== undefined),
+  ) as T;
+}
+
 /**
  * Чернетка форми → тіло запиту PUT /user/profile-update.
  * `undefined` означає «не змінювати», явний `null` у city/club — «очистити».
@@ -26,7 +33,8 @@ export function toProfileFormValues(profile: Profile): Profile {
 export function toProfileUpdateRequest(
   draft: ProfileDraft,
 ): ProfileUpdateRequest {
-  return {
+  // Явний null у city/club лишається — це «очистити поле».
+  return omitUndefined({
     name: draft.name,
     surname: draft.surname,
     email: draft.email,
@@ -39,7 +47,7 @@ export function toProfileUpdateRequest(
     position: draft.position ?? undefined,
     specialization: draft.specialization ?? undefined,
     status: draft.status ?? undefined,
-  };
+  });
 }
 
 /** Профіль → дані користувача, які тримає AuthContext. */
