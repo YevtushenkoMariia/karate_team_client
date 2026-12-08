@@ -25,6 +25,7 @@ const Messages = lazy(() => import("@/pages/Messages"));
 const Profile = lazy(() => import("@/pages/Profile"));
 const Settings = lazy(() => import("@/pages/Settings"));
 const Support = lazy(() => import("@/pages/Support"));
+const UiIdentity = lazy(() => import("@/pages/UiIdentity"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 /** Сторінка для кожного маршруту з APP_ROUTES. */
@@ -39,6 +40,7 @@ const ROUTE_ELEMENTS: Record<AppRouteId, ReactNode> = {
   profile: <Profile />,
   settings: <Settings />,
   support: <Support />,
+  uiIdentity: <UiIdentity />,
 };
 
 export default function AppRouter() {

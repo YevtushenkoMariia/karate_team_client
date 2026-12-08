@@ -22,6 +22,18 @@ describe("getNavItems", () => {
     expect(ids).toContain("sportsmens");
   });
 
+  it("показує UI Identity лише адміністратору", () => {
+    const adminIds = getNavItems("ADMIN", APP_ROUTES).map((item) => item.id);
+    const coachIds = getNavItems("COACH", APP_ROUTES).map((item) => item.id);
+    const sportsmanIds = getNavItems("SPORTSMAN", APP_ROUTES).map(
+      (item) => item.id,
+    );
+
+    expect(adminIds).toContain("uiIdentity");
+    expect(coachIds).not.toContain("uiIdentity");
+    expect(sportsmanIds).not.toContain("uiIdentity");
+  });
+
   it("не показує маршрути без підпису (деталі групи)", () => {
     const ids = getNavItems("ADMIN", APP_ROUTES).map((item) => item.id);
 

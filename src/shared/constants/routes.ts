@@ -7,6 +7,7 @@ import {
   MessageSquare,
   User,
   Settings,
+  Palette,
   type LucideIcon,
 } from "lucide-react";
 
@@ -23,7 +24,8 @@ export type AppRouteId =
   | "messages"
   | "profile"
   | "settings"
-  | "support";
+  | "support"
+  | "uiIdentity";
 
 /**
  * Єдине джерело правди про захищені маршрути: шлях, доступні ролі
@@ -107,6 +109,13 @@ export const APP_ROUTES: AppRoute[] = [
     id: "support",
     path: "/support",
     allowedRoles: APP_ROLES,
+  },
+  {
+    id: "uiIdentity",
+    path: "/ui-identity",
+    allowedRoles: ["ADMIN"],
+    navLabel: "UI Identity",
+    icon: Palette,
   },
 ];
 
