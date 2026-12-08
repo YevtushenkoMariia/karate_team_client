@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky || true",
+    "prepare": "husky || exit 0",
     "test": "vitest run",
     "test:watch": "vitest"
   },
