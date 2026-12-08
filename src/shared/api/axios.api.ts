@@ -5,6 +5,7 @@ import { isTokenExpired } from "@/shared/utils/jwt.utils";
 
 import { ENDPOINTS } from "./endpoints";
 import { endSession, refreshSession, SessionExpiredError } from "./authSession";
+import { trackRequestActivity } from "./requestActivity";
 
 export { SessionExpiredError } from "./authSession";
 
@@ -14,6 +15,10 @@ type RetriableConfig = InternalAxiosRequestConfig & { _retried?: boolean };
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
 });
+
+// Реєструється першим: запитові інтерсептори виконуються у зворотному
+// порядку, тому лічильник побачить лише ті запити, які справді пішли.
+trackRequestActivity(api);
 
 function withAuthHeader(config: InternalAxiosRequestConfig, token: string) {
   config.headers.Authorization = `Bearer ${token}`;

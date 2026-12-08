@@ -15,9 +15,27 @@
   animation: toast-slide-in 180ms ease-out;
 }
 
+@keyframes loading-bar-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(350%);
+  }
+}
+
+.loading-bar {
+  animation: loading-bar-slide 1.1s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .toast-slide-in {
     animation: none;
+  }
+
+  /* Рух лишаємо, але спокійніший: без нього смужка стає непомітною. */
+  .loading-bar {
+    animation-duration: 2.2s;
   }
 }
 

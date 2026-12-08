@@ -115,6 +115,7 @@ export default function ProfileContent() {
             variant="primary"
             icon={<Undo2 className="h-4 w-4" />}
             onClick={handleCancel}
+            disabled={saveProfileMutation.isPending}
           >
             Скасувати
           </Button>
@@ -124,9 +125,10 @@ export default function ProfileContent() {
             onClick={() => {
               void handleSave();
             }}
-            disabled={saveProfileMutation.isPending}
+            isLoading={saveProfileMutation.isPending}
+            loadingLabel="Збереження…"
           >
-            {saveProfileMutation.isPending ? "Збереження..." : "Зберегти"}
+            Зберегти
           </Button>
         </div>
       )}

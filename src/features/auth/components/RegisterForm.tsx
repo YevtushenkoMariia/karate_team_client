@@ -4,6 +4,7 @@ import { EyeIcon, EyeOffIcon, User, Mail, Lock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import FormField from "@/shared/components/FormField";
+import Spinner from "@/shared/components/Spinner";
 import type { Role } from "@/shared/domain";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import { useToast } from "@/shared/hooks/useToast";
@@ -30,6 +31,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<AuthFieldErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const navigate = useNavigate();
   const { login } = useAuth();
@@ -41,7 +43,13 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (isSubmitting) {
+      return;
+    }
+
     setFieldErrors({});
+    setIsSubmitting(true);
 
     try {
       const session = await authService.register({
@@ -68,203 +76,210 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           ),
         );
       }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
-    <form className="space-y-4" onSubmit={handleSubmit}>
-      <div className="flex rounded-2xl border border-(--grey) bg-(--grey)/30 p-1">
-        <button
-          type="button"
-          onClick={() => setRole("SPORTSMAN")}
-          className={`h-8 flex-1 rounded-xl text-small-bold transition ${
-            role === "SPORTSMAN"
-              ? "bg-(--red) text-white"
-              : "text-(--dark-grey) hover:text-(--red)"
-          }`}
-        >
-          Спортсмен
-        </button>
-        <button
-          type="button"
-          onClick={() => setRole("COACH")}
-          className={`h-8 flex-1 rounded-xl text-small-bold transition ${
-            role === "COACH"
-              ? "bg-(--red) text-white"
-              : "text-(--dark-grey) hover:text-(--red)"
-          }`}
-        >
-          Тренер
-        </button>
-      </div>
+    <form onSubmit={handleSubmit}>
+      {/* Поля на час запиту заблоковані: fieldset вимикає все, що в ньому. */}
+      <fieldset className="space-y-4" disabled={isSubmitting}>
+        <div className="flex rounded-2xl border border-(--grey) bg-(--grey)/30 p-1">
+          <button
+            type="button"
+            onClick={() => setRole("SPORTSMAN")}
+            className={`h-8 flex-1 rounded-xl text-small-bold transition ${
+              role === "SPORTSMAN"
+                ? "bg-(--red) text-white"
+                : "text-(--dark-grey) hover:text-(--red)"
+            }`}
+          >
+            Спортсмен
+          </button>
+          <button
+            type="button"
+            onClick={() => setRole("COACH")}
+            className={`h-8 flex-1 rounded-xl text-small-bold transition ${
+              role === "COACH"
+                ? "bg-(--red) text-white"
+                : "text-(--dark-grey) hover:text-(--red)"
+            }`}
+          >
+            Тренер
+          </button>
+        </div>
 
-      <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-4">
+          <FormField
+            id="lastName"
+            type="text"
+            placeholder="Прізвище"
+            required
+            minLength={2}
+            value={surname}
+            onChange={(event) => {
+              setLastName(event.target.value);
+              clearFieldError("surname");
+            }}
+            onInvalid={(event) => {
+              event.preventDefault();
+              setFieldErrors((previous) => ({
+                ...previous,
+                surname: event.currentTarget.validity.valueMissing
+                  ? "Введіть прізвище"
+                  : "Прізвище має містити щонайменше 2 символи",
+              }));
+            }}
+            icon={<User className="h-5 w-5" />}
+            error={fieldErrors.surname}
+          />
+          <FormField
+            id="firstName"
+            type="text"
+            placeholder="Ім’я"
+            required
+            minLength={2}
+            value={name}
+            onChange={(event) => {
+              setFirstName(event.target.value);
+              clearFieldError("name");
+            }}
+            onInvalid={(event) => {
+              event.preventDefault();
+              setFieldErrors((previous) => ({
+                ...previous,
+                name: event.currentTarget.validity.valueMissing
+                  ? "Введіть ім’я"
+                  : "Ім’я має містити щонайменше 2 символи",
+              }));
+            }}
+            icon={<User className="h-5 w-5" />}
+            error={fieldErrors.name}
+          />
+        </div>
+
         <FormField
-          id="lastName"
-          type="text"
-          placeholder="Прізвище"
+          id="email"
+          type="email"
+          placeholder="Електронна пошта"
           required
-          minLength={2}
-          value={surname}
+          value={email}
           onChange={(event) => {
-            setLastName(event.target.value);
-            clearFieldError("surname");
+            setEmail(event.target.value);
+            clearFieldError("email");
           }}
           onInvalid={(event) => {
             event.preventDefault();
             setFieldErrors((previous) => ({
               ...previous,
-              surname: event.currentTarget.validity.valueMissing
-                ? "Введіть прізвище"
-                : "Прізвище має містити щонайменше 2 символи",
+              email: event.currentTarget.validity.valueMissing
+                ? "Введіть електронну пошту"
+                : "Введіть коректну електронну пошту",
             }));
           }}
-          icon={<User className="h-5 w-5" />}
-          error={fieldErrors.surname}
+          icon={<Mail className="h-5 w-5" />}
+          error={fieldErrors.email}
         />
+
         <FormField
-          id="firstName"
-          type="text"
-          placeholder="Ім’я"
+          id="password"
+          type={showPassword ? "text" : "password"}
+          placeholder="Пароль"
           required
-          minLength={2}
-          value={name}
+          minLength={8}
+          value={password}
           onChange={(event) => {
-            setFirstName(event.target.value);
-            clearFieldError("name");
+            setPassword(event.target.value);
+            clearFieldError("password");
           }}
           onInvalid={(event) => {
             event.preventDefault();
             setFieldErrors((previous) => ({
               ...previous,
-              name: event.currentTarget.validity.valueMissing
-                ? "Введіть ім’я"
-                : "Ім’я має містити щонайменше 2 символи",
+              password: event.currentTarget.validity.valueMissing
+                ? "Введіть пароль"
+                : "Пароль має містити щонайменше 8 символів",
             }));
           }}
-          icon={<User className="h-5 w-5" />}
-          error={fieldErrors.name}
+          icon={<Lock className="h-5 w-5" />}
+          error={fieldErrors.password}
+          trailing={
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? "Приховати пароль" : "Показати пароль"}
+              className="flex items-center"
+            >
+              {showPassword ? (
+                <EyeOffIcon className="h-5 w-5 text-(--dark-grey)" />
+              ) : (
+                <EyeIcon className="h-5 w-5 text-(--dark-grey)" />
+              )}
+            </button>
+          }
         />
-      </div>
 
-      <FormField
-        id="email"
-        type="email"
-        placeholder="Електронна пошта"
-        required
-        value={email}
-        onChange={(event) => {
-          setEmail(event.target.value);
-          clearFieldError("email");
-        }}
-        onInvalid={(event) => {
-          event.preventDefault();
-          setFieldErrors((previous) => ({
-            ...previous,
-            email: event.currentTarget.validity.valueMissing
-              ? "Введіть електронну пошту"
-              : "Введіть коректну електронну пошту",
-          }));
-        }}
-        icon={<Mail className="h-5 w-5" />}
-        error={fieldErrors.email}
-      />
+        <FormField
+          id="confirmPassword"
+          type={showConfirmPassword ? "text" : "password"}
+          placeholder="Підтвердіть пароль"
+          required
+          minLength={8}
+          value={confirmPassword}
+          onChange={(event) => {
+            setConfirmPassword(event.target.value);
+            clearFieldError("confirmPassword");
+          }}
+          onInvalid={(event) => {
+            event.preventDefault();
+            setFieldErrors((previous) => ({
+              ...previous,
+              confirmPassword: event.currentTarget.validity.valueMissing
+                ? "Підтвердіть пароль"
+                : "Пароль має містити щонайменше 8 символів",
+            }));
+          }}
+          icon={<Lock className="h-5 w-5" />}
+          error={fieldErrors.confirmPassword}
+          trailing={
+            <button
+              type="button"
+              onClick={() => setShowConfirmPassword((prev) => !prev)}
+              aria-label={
+                showConfirmPassword ? "Приховати пароль" : "Показати пароль"
+              }
+              className="flex items-center"
+            >
+              {showConfirmPassword ? (
+                <EyeOffIcon className="h-5 w-5 text-(--dark-grey)" />
+              ) : (
+                <EyeIcon className="h-5 w-5 text-(--dark-grey)" />
+              )}
+            </button>
+          }
+        />
 
-      <FormField
-        id="password"
-        type={showPassword ? "text" : "password"}
-        placeholder="Пароль"
-        required
-        minLength={8}
-        value={password}
-        onChange={(event) => {
-          setPassword(event.target.value);
-          clearFieldError("password");
-        }}
-        onInvalid={(event) => {
-          event.preventDefault();
-          setFieldErrors((previous) => ({
-            ...previous,
-            password: event.currentTarget.validity.valueMissing
-              ? "Введіть пароль"
-              : "Пароль має містити щонайменше 8 символів",
-          }));
-        }}
-        icon={<Lock className="h-5 w-5" />}
-        error={fieldErrors.password}
-        trailing={
-          <button
-            type="button"
-            onClick={() => setShowPassword((prev) => !prev)}
-            aria-label={showPassword ? "Приховати пароль" : "Показати пароль"}
-            className="flex items-center"
-          >
-            {showPassword ? (
-              <EyeOffIcon className="h-5 w-5 text-(--dark-grey)" />
-            ) : (
-              <EyeIcon className="h-5 w-5 text-(--dark-grey)" />
-            )}
-          </button>
-        }
-      />
-
-      <FormField
-        id="confirmPassword"
-        type={showConfirmPassword ? "text" : "password"}
-        placeholder="Підтвердіть пароль"
-        required
-        minLength={8}
-        value={confirmPassword}
-        onChange={(event) => {
-          setConfirmPassword(event.target.value);
-          clearFieldError("confirmPassword");
-        }}
-        onInvalid={(event) => {
-          event.preventDefault();
-          setFieldErrors((previous) => ({
-            ...previous,
-            confirmPassword: event.currentTarget.validity.valueMissing
-              ? "Підтвердіть пароль"
-              : "Пароль має містити щонайменше 8 символів",
-          }));
-        }}
-        icon={<Lock className="h-5 w-5" />}
-        error={fieldErrors.confirmPassword}
-        trailing={
-          <button
-            type="button"
-            onClick={() => setShowConfirmPassword((prev) => !prev)}
-            aria-label={
-              showConfirmPassword ? "Приховати пароль" : "Показати пароль"
-            }
-            className="flex items-center"
-          >
-            {showConfirmPassword ? (
-              <EyeOffIcon className="h-5 w-5 text-(--dark-grey)" />
-            ) : (
-              <EyeIcon className="h-5 w-5 text-(--dark-grey)" />
-            )}
-          </button>
-        }
-      />
-
-      <button
-        type="submit"
-        className="h-12 w-full rounded-2xl bg-(--red) text-button text-white transition hover:bg-(--middle-red)"
-      >
-        Зареєструватися
-      </button>
-
-      <p className="text-center text-small text-(--dark-grey)">
-        Вже маєш акаунт?{" "}
         <button
-          type="button"
-          onClick={onLoginClick}
-          className="font-bold text-(--red) hover:text-(--dark-red)"
+          type="submit"
+          aria-busy={isSubmitting || undefined}
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-(--red) text-button text-white transition hover:bg-(--middle-red) disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:bg-(--red)"
         >
-          Увійти
+          {isSubmitting && <Spinner />}
+          {isSubmitting ? "Створюємо профіль…" : "Зареєструватися"}
         </button>
-      </p>
+
+        <p className="text-center text-small text-(--dark-grey)">
+          Вже маєш акаунт?{" "}
+          <button
+            type="button"
+            onClick={onLoginClick}
+            className="font-bold text-(--red) hover:text-(--dark-red)"
+          >
+            Увійти
+          </button>
+        </p>
+      </fieldset>
     </form>
   );
 }

@@ -8,6 +8,7 @@ import { server } from "@/test/msw/server";
 
 import api from "./axios.api";
 import { resetRefreshState, SessionExpiredError } from "./authSession";
+import { requestActivity } from "./requestActivity";
 
 const PROFILE_URL = "/api/v1/me/profile";
 const REFRESH_URL = "/api/v1/auth/refresh";
@@ -165,5 +166,46 @@ describe("api interceptors", () => {
     });
     expect(counters.profile).toBe(2);
     expect(authStorage.getToken()).toBeNull();
+  });
+
+  describe("лічильник активних запитів", () => {
+    it("рахує запит у повітрі й обнуляється після відповіді", async () => {
+      authStorage.setTokens({ token: createJwt(3600), refreshToken: "r" });
+      mockApi({ validRefreshToken: "r" });
+
+      let countDuringRequest = 0;
+
+      server.use(
+        http.get(PROFILE_URL, () => {
+          // Поки сервер «думає», лічильник має бачити цей запит.
+          countDuringRequest = requestActivity.getPendingCount();
+
+          return HttpResponse.json({ authorization: "ok" });
+        }),
+      );
+
+      expect(requestActivity.getPendingCount()).toBe(0);
+
+      await api.get(PROFILE_URL);
+
+      expect(countDuringRequest).toBe(1);
+      expect(requestActivity.getPendingCount()).toBe(0);
+    });
+
+    it("обнуляється і після помилки", async () => {
+      authStorage.setTokens({ token: createJwt(3600), refreshToken: "r" });
+      mockApi({ validRefreshToken: "r" });
+
+      server.use(
+        http.get(PROFILE_URL, () =>
+          HttpResponse.json({ message: "Boom" }, { status: 500 }),
+        ),
+      );
+
+      await expect(api.get(PROFILE_URL)).rejects.toMatchObject({
+        response: { status: 500 },
+      });
+      expect(requestActivity.getPendingCount()).toBe(0);
+    });
   });
 });

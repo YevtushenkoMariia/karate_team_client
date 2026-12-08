@@ -5,6 +5,7 @@ import { USER_UPDATED_EVENT } from "@/shared/constants/auth.constants";
 import { authStorage } from "@/shared/services/authStorage";
 
 import { ENDPOINTS } from "./endpoints";
+import { trackRequestActivity } from "./requestActivity";
 
 /** Токен помер, а поновити сесію нічим — просити сервер немає сенсу. */
 export class SessionExpiredError extends Error {
@@ -26,6 +27,10 @@ const refreshResponseSchema = z.object({
 const refreshClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
 });
+
+// Поновлення пари токенів — теж запит: користувач має бачити, що
+// застосунок працює, а не завис.
+trackRequestActivity(refreshClient);
 
 /** Поновлення в процесі: паралельні запити чекають на один обмін. */
 let pendingRefresh: Promise<string | null> | null = null;
