@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.toast-slide-in {
+  animation: toast-slide-in 180ms ease-out;
+}
+
+@keyframes loading-bar-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(350%);
+  }
+}
+
+.loading-bar {
+  animation: loading-bar-slide 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-slide-in {
+    animation: none;
+  }
+
+  /* Рух лишаємо, але спокійніший: без нього смужка стає непомітною. */
+  .loading-bar {
+    animation-duration: 2.2s;
+  }
+}
+
 @theme {
   /* =========================
      FONTS
      ========================= */
 
-  --font-heading: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
-
+  --font-heading: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Montserrat", ui-sans-serif, system-ui, sans-serif;
 
   /* =========================
      TYPOGRAPHY
      ========================= */
 
-  --text-xs: 0.75rem;       /* 12px */
-  --text-sm: 0.875rem;      /* 14px */
-  --text-base: 1rem;        /* 16px */
-  --text-lg: 1.125rem;      /* 18px */
-  --text-xl: 1.25rem;       /* 20px */
-  --text-2xl: 1.5rem;       /* 24px */
-  --text-3xl: 1.875rem;     /* 30px */
-
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.25rem; /* 20px */
+  --text-2xl: 1.5rem; /* 24px */
+  --text-3xl: 1.875rem; /* 30px */
 
   /* =========================
      COLORS
@@ -44,40 +81,23 @@
   --black: #051228;
 
   --medium-black: #596169;
-    --dark-grey: #7f868b;
+  --dark-grey: #7f868b;
 
   --super-light-green: #f0f5f0;
   --light-green: #819638;
   --green: #4d6323;
 
-
   /* =========================
      UI
      ========================= */
 
-  --active-nav-bg: color-mix(
-    in srgb,
-    var(--light-pink) 70%,
-    var(--white)
-  );
+  --active-nav-bg: color-mix(in srgb, var(--light-pink) 70%, var(--white));
 
-  --hover-nav-bg: color-mix(
-    in srgb,
-    var(--grey) 40%,
-    var(--white)
-  );
+  --hover-nav-bg: color-mix(in srgb, var(--grey) 40%, var(--white));
 
-  --border-soft: color-mix(
-    in srgb,
-    var(--light-grey) 80%,
-    var(--dark-grey) 5%
-  );
+  --border-soft: color-mix(in srgb, var(--light-grey) 80%, var(--dark-grey) 5%);
 
-  --avatar-bg: color-mix(
-    in srgb,
-    var(--light-green) 30%,
-    var(--white)
-  );
+  --avatar-bg: color-mix(in srgb, var(--light-green) 30%, var(--white));
 }
 
 @layer components {
@@ -85,7 +105,7 @@
     @apply font-heading text-2xl font-bold text-(--black) sm:text-3xl;
   }
 
-   .text-modal-title {
+  .text-modal-title {
     @apply font-heading text-2xl font-bold text-(--black);
   }
 
@@ -114,23 +134,18 @@
   }
 
   .text-small {
-  @apply  text-sm;
-}
-
-.text-small-bold {
-  @apply text-sm font-semibold;
-}
-
-  .text-placeholder{
-     @apply text-base text-(--dark-grey);
- 
+    @apply text-sm;
   }
 
-  .text-nav{
-    
+  .text-small-bold {
+    @apply text-sm font-semibold;
+  }
+
+  .text-placeholder {
+    @apply text-base text-(--dark-grey);
+  }
+
+  .text-nav {
     @apply font-bold text-base text-(--dark-grey);
-  
   }
-
-
 }

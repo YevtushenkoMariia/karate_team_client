@@ -1,4 +1,4 @@
-export { AuthProvider } from "./context/AuthContext";
+export { AuthProvider } from "./context/AuthProvider";
 export { useAuth } from "./hooks/useAuth";
 export { default as AuthCard } from "./components/AuthCard";
 export { default as AuthLayout } from "./components/AuthLayout";

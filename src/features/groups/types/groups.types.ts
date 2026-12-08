@@ -1,44 +1,28 @@
-
-import { type Role } from "@/shared/types/roles";
-
-export type GroupsRequest = {
-  userId: string;
-  role: Role;
-};
-
-export type GroupRequest = {
-  userId: string;
-  groupId: string | number;
-  role?: Role;
-};
+import { type Id, type Role } from "@/shared/domain";
 
 export type GroupAuthor = {
-  id?: string;
+  id?: Id;
   name: string;
   surname: string;
 };
 
 export type GroupData = {
-  id: string;
+  id: Id;
   name: string;
   code: string;
   membersCount: number;
-  author: GroupAuthor;
+  /** null, якщо автора групи видалили. */
+  author: GroupAuthor | null;
 };
 
+/** Приєднання до групи: користувача сервер бере з токена. */
 export type JoinGroupRequest = {
-  userId: string;
   groupCode: string;
 };
 
-export type GroupMembersRequest = {
-  userId: string;
-  groupId: string | number;
-};
-
 export type GroupMember = {
-  id: string;
+  id: Id;
   name: string;
   surname: string;
   role: Role;
-}
+};

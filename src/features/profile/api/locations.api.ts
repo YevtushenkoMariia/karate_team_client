@@ -1,19 +1,23 @@
 import api from "@/shared/api/axios.api";
+import { ENDPOINTS } from "@/shared/api/endpoints";
+import { parseApiResponse } from "@/shared/api/apiContract";
 
+import type { LocationDto } from "../types/locations.types";
 
+import { locationsSchema } from "./profile.schemas";
 
-export const getCities = async() => {
+export const getCities = async (
+  signal?: AbortSignal,
+): Promise<LocationDto[]> => {
+  const response = await api.get(ENDPOINTS.location.cities, { signal });
 
-    const response = await   api.get("/api/location/cities");
-
-    return response.data;
+  return parseApiResponse(locationsSchema, response.data, "список міст");
 };
 
-export const getClubs = async() => {
+export const getClubs = async (
+  signal?: AbortSignal,
+): Promise<LocationDto[]> => {
+  const response = await api.get(ENDPOINTS.location.clubs, { signal });
 
-    const response = await  api.get("/api/location/clubs");
-
-    return response.data;
+  return parseApiResponse(locationsSchema, response.data, "список клубів");
 };
-
-

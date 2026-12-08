@@ -1,66 +1,47 @@
 import { AVATAR_COLORS } from "../constants/colors";
+import { ROLE_LABELS, type Role } from "../domain";
+
+import { logger } from "./logger";
+
+const UNKNOWN_USER_LABEL = "Користувач";
 
 export class UserInfoFormatter {
-
-  /**
-   * 
-   * @param name 
-   * @param surname 
-   * @returns 2 letter for the avatar 
-   */
-  public  GetAvatarLetter(name: string, surname: string) {
-    if (
-      (name == null && surname == null) ||
-      (name == undefined && surname == undefined)
-    ) {
-      console.error("Both name and surname are null or undefined.");
-      return "";
-    }
-
-    const letter = (name?.charAt(0) + surname?.charAt(0)).toUpperCase();
-
-    return letter ?? "";
+  /** Перші літери імені та прізвища для аватара. */
+  public GetAvatarLetter(
+    name?: string | null,
+    surname?: string | null,
+  ): string {
+    return [name, surname]
+      .map((part) => part?.trim().charAt(0) ?? "")
+      .filter(Boolean)
+      .join("")
+      .toUpperCase();
   }
 
-  /**
-   * 
-   * @param name 
-   * @param surname 
-   * @returns Join name and surname 
-   */
-  public  GetDisplayName(
-    name: string | undefined,
-    surname: string | undefined,
-  ) {
+  /** Ім'я та прізвище одним рядком. */
+  public GetDisplayName(name: string | undefined, surname: string | undefined) {
     if (name == null && surname == null) {
-      console.error("Both name and surname are null or undefined.");
-      return "Користувач";
+      logger.warn("Both name and surname are null or undefined");
+      return UNKNOWN_USER_LABEL;
     }
 
     return [name, surname].filter(Boolean).join(" ");
   }
 
-  public  GetRoleLabel(role: string | undefined) {
-    if (role == undefined) {
-      console.error("Role is undefined.");
-      return "Користувач";
+  public GetRoleLabel(role: Role | undefined) {
+    if (role === undefined) {
+      logger.warn("Role is undefined");
+      return UNKNOWN_USER_LABEL;
     }
 
-    const roleLabels = {
-      SPORTSMAN: "Спортсмен",
-      COACH: "Тренер",
-      USER: "Користувач",
-      ADMIN: "Адміністратор",
-    };
-    return roleLabels[role as keyof typeof roleLabels] ?? "Користувач";
+    return ROLE_LABELS[role] ?? UNKNOWN_USER_LABEL;
   }
 
-  public  getAvatarColor(name: string): string {
+  public getAvatarColor(name: string): string {
     const hash = [...name].reduce((acc, char) => acc + char.charCodeAt(0), 0);
 
     return AVATAR_COLORS[hash % AVATAR_COLORS.length];
   }
 }
-
 
 export const userFormatter = new UserInfoFormatter();

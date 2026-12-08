@@ -1,44 +1,59 @@
-import { useNavigate } from "react-router-dom";
 import clsx from "clsx";
-// import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { LifeBuoy, LogOut } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+
+import { useAuth } from "@/features/auth";
+import { ROUTE_PATHS } from "@/shared/constants/routes";
 
 export default function SettingsContent() {
   const navigate = useNavigate();
+  const { logout } = useAuth();
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    logout();
     navigate("/login");
   };
 
   return (
-    <div className="bg-green-200 w-full overflow-hidden">
-       <button
-        className={clsx(
-          "bg-(--red) hover:bg-(--middle-red) text-white text-sm font-bold py-2 px-8 rounded-full",
-          "  transition-opacity hover:opacity-90 items-center  font-medium",
-        )}
-        onClick={handleLogout}
-      >
-        Вийти 
-      </button>
+    <div className="w-full space-y-8">
+      <section className="space-y-3">
+        <h2 className="text-section-title text-(--black)">Допомога</h2>
+        <Link
+          to={ROUTE_PATHS.support}
+          className={clsx(
+            "flex aspect-square w-full max-w-[200px] flex-col items-start justify-between",
+            "rounded-[20px] border-2 border-(--grey) bg-(--white) p-5 shadow-xs",
+            "transition hover:border-(--red) hover:shadow-md",
+          )}
+        >
+          <span className="rounded-full bg-(--avatar-bg) p-3 text-(--red)">
+            <LifeBuoy aria-hidden="true" className="h-6 w-6" />
+          </span>
+          <span>
+            <span className="block text-button text-(--black)">
+              Написати в підтримку
+            </span>
+            <span className="block text-small text-(--dark-grey)">
+              Помилка, питання або пропозиція
+            </span>
+          </span>
+        </Link>
+      </section>
 
-      <div>
-        <p className="text-page-title"> Text page title </p>
-        <p className="text-section-title"> Text section title </p>
-        <p className="text-body"> Text body </p>
-        <p className="text-body-bold"> Text body medium </p>
-        <p className="text-label"> Text label </p>
-         <p className="text-caption"> Text caption </p>
-          <p className="text-button"> Text button </p>
-           <p className="text-small"> Text small </p>
-        
-
-
- 
-
-      </div>
-     
+      <section className="space-y-3">
+        <h2 className="text-section-title text-(--black)">Акаунт</h2>
+        <button
+          type="button"
+          className={clsx(
+            "inline-flex items-center gap-2 rounded-full bg-(--red) px-8 py-2",
+            "text-button text-white transition hover:bg-(--middle-red)",
+          )}
+          onClick={handleLogout}
+        >
+          <LogOut className="h-4 w-4" />
+          Вийти
+        </button>
+      </section>
     </div>
   );
 }

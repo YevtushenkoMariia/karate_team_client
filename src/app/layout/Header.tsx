@@ -1,6 +1,8 @@
-import { Bell, Menu, Settings } from "lucide-react";
+import { Menu, Settings } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+
 import logo from "@/assets/logoSvg.svg";
+import Avatar from "@/shared/components/Avatar";
 import { userFormatter } from "@/shared/utils/profile";
 import { useAuth } from "@/features/auth";
 
@@ -13,17 +15,13 @@ export default function Header({
   onMenuClick,
   showMenuButton = false,
 }: HeaderProps) {
-   const navigate = useNavigate();
+  const navigate = useNavigate();
   const { user } = useAuth();
 
   const displayName = userFormatter.GetDisplayName(user?.name, user?.surname);
 
-  const avatarLetter = userFormatter.GetAvatarLetter(
-    user?.name ?? "",
-    user?.surname ?? "",
-  );
-
   const handleGoToProfile = () => navigate("/profile");
+  const handleGoToSettings = () => navigate("/settings");
   const handleGoHome = () => navigate("/home");
 
   return (
@@ -46,10 +44,7 @@ export default function Header({
           className="flex items-center gap-2.5 lg:hidden"
         >
           <img src={logo} alt="Kata Team" className="h-8 w-8 rounded-full" />
-          <span
-            className="text-section-body font-bold text-(--black) uppercase"
-            style={{ fontFamily: "var(--font-family-header)" }}
-          >
+          <span className="font-heading text-small-bold text-(--black) uppercase">
             Kata Team
           </span>
         </button>
@@ -61,34 +56,21 @@ export default function Header({
           onClick={handleGoToProfile}
           className="flex items-center gap-3 rounded-xl py-2 px-4 transition-colors hover:bg-(--hover-nav-bg)"
         >
-          <span
-            className="flex h-9 w-9 items-center justify-center rounded-full  
-            text-sm font-bold text-(--white)"
-            style={{ fontFamily: "var(--font-family-header)", 
-              backgroundColor: userFormatter.getAvatarColor(displayName), }}
-             
-          >
-            {avatarLetter}
-          </span>
-          <span
-            className="hidden text-sm font-semibold text-(--black) sm:inline"
-            style={{ fontFamily: "var(--font-family-main)" }}
-          >
+          <Avatar
+            name={user?.name}
+            surname={user?.surname}
+            colorSeed={displayName}
+            size="sm"
+          />
+          <span className="hidden font-body text-sm font-semibold text-(--black) sm:inline">
             {displayName}
           </span>
         </button>
 
         <button
           type="button"
-          aria-label="Сповіщення"
-          className="rounded-lg p-3 text-(--dark-grey) transition-colors hover:bg-(--hover-nav-bg) hover:text-(--black)"
-        >
-          <Bell className="h-5 w-5" />
-        </button>
-
-        <button
-          type="button"
-          aria-label="Settings"
+          aria-label="Налаштування"
+          onClick={handleGoToSettings}
           className="rounded-lg p-3 text-(--dark-grey) transition-colors hover:bg-(--hover-nav-bg) hover:text-(--black)"
         >
           <Settings className="h-5 w-5" />

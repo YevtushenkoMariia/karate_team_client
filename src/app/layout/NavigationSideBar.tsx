@@ -1,8 +1,9 @@
 import { PanelLeftClose } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import clsx from "clsx";
+
 import logo from "@/assets/logoSvg.svg";
-import { NAV_ITEMS } from "@/shared/constants/navigation";
+import { APP_ROUTES } from "@/shared/constants/routes";
 import { useAuth } from "@/features/auth";
 import { getNavItems } from "@/shared/utils/navigation";
 
@@ -22,9 +23,9 @@ export default function NavigationSideBar({
   const { pathname } = useLocation();
   const collapsed = isDesktop && !open;
   const isHome = pathname === "/home";
-  const {user} = useAuth();
+  const { user } = useAuth();
 
-  const navigationList = getNavItems(user?.role, NAV_ITEMS);
+  const navigationList = getNavItems(user?.role, APP_ROUTES);
 
   return (
     <aside
@@ -53,7 +54,11 @@ export default function NavigationSideBar({
             aria-label="Розгорнути меню"
             className="rounded-xl p-1 transition-colors hover:bg-(--hover-nav-bg)"
           >
-            <img src={logo} alt="Kata Team" className="h-10 w-10 rounded-full" />
+            <img
+              src={logo}
+              alt="Kata Team"
+              className="h-10 w-10 rounded-full"
+            />
           </button>
         ) : (
           <Link
@@ -71,10 +76,7 @@ export default function NavigationSideBar({
               alt="Kata Team"
               className="h-10 w-10 shrink-0 rounded-full"
             />
-            <span
-              className="truncate text-sm font-bold tracking-wide text-(--black) uppercase"
-              style={{ fontFamily: "var(--font-family-header)" }}
-            >
+            <span className="truncate font-heading text-sm font-bold tracking-wide text-(--black) uppercase">
               Kata Team
             </span>
           </Link>
@@ -107,7 +109,7 @@ export default function NavigationSideBar({
                 <NavLink
                   to={item.path}
                   onClick={onClose}
-                  title={collapsed ? item.name : undefined}
+                  title={collapsed ? item.navLabel : undefined}
                   className={({ isActive }) =>
                     clsx(
                       "flex items-center rounded-xl transition-colors duration-200 text-nav",
@@ -132,12 +134,11 @@ export default function NavigationSideBar({
                       {!collapsed && (
                         <span
                           className={clsx(
-                            "text-sm transition-colors",
+                            "font-body text-sm transition-colors",
                             isActive ? "font-bold" : "",
                           )}
-                          style={{ fontFamily: "var(--font-family-main)" }}
                         >
-                          {item.name}
+                          {item.navLabel}
                         </span>
                       )}
                     </>

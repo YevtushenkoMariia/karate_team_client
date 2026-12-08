@@ -1,60 +1,95 @@
+import { Suspense, lazy, type ReactNode } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
-import Login from "@/pages/Login";
-import Register from "@/pages/Register";
-import Home from "@/pages/Home";
-import Plans from "@/pages/Plans";
-import Groups from "@/pages/Groups";
-import GroupInfo from "@/pages/GroupInfo";
-import Sportsmens from "@/pages/Sportsmens";
-import Statistics from "@/pages/Statistics";
-import Messages from "@/pages/Messages";
-import Profile from "@/pages/Profile";
-import Settings from "@/pages/Settings";
+import PageLoader from "@/shared/components/PageLoader";
+import { APP_ROUTES, type AppRouteId } from "@/shared/constants/routes";
+import { APP_ROLES } from "@/shared/domain";
+
 import AppLayout from "../layout/AppLayout";
 
 import ProtectedRoute from "./ProtectedRoute";
+import PublicOnlyRoute from "./PublicOnlyRoute";
 import RoleRoute from "./RoleRoute";
 
-import { APP_ROLES } from "@/shared/constants/appRoles";
+// Кожна сторінка — окремий чанк: при першому вході завантажується
+// лише те, що справді відкривають.
+const Login = lazy(() => import("@/pages/Login"));
+const Register = lazy(() => import("@/pages/Register"));
+const Home = lazy(() => import("@/pages/Home"));
+const Plans = lazy(() => import("@/pages/Plans"));
+const Groups = lazy(() => import("@/pages/Groups"));
+const GroupInfo = lazy(() => import("@/pages/GroupInfo"));
+const Sportsmens = lazy(() => import("@/pages/Sportsmens"));
+const Statistics = lazy(() => import("@/pages/Statistics"));
+const Messages = lazy(() => import("@/pages/Messages"));
+const Profile = lazy(() => import("@/pages/Profile"));
+const Settings = lazy(() => import("@/pages/Settings"));
+const Support = lazy(() => import("@/pages/Support"));
+const UiIdentity = lazy(() => import("@/pages/UiIdentity"));
+const NotFound = lazy(() => import("@/pages/NotFound"));
+
+/** Сторінка для кожного маршруту з APP_ROUTES. */
+const ROUTE_ELEMENTS: Record<AppRouteId, ReactNode> = {
+  home: <Home />,
+  plans: <Plans />,
+  groups: <Groups />,
+  groupInfo: <GroupInfo />,
+  sportsmens: <Sportsmens />,
+  statistics: <Statistics />,
+  messages: <Messages />,
+  profile: <Profile />,
+  settings: <Settings />,
+  support: <Support />,
+  uiIdentity: <UiIdentity />,
+};
 
 export default function AppRouter() {
   return (
-    <Routes>
-      <Route path="/" element={<Navigate to="/home" replace />} />
-
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-
-      <Route
-        element={
-          <ProtectedRoute>
-            <RoleRoute allowedRoles={APP_ROLES}>
-              <AppLayout />
-            </RoleRoute>
-          </ProtectedRoute>
-        }
-      >
-        <Route path="/home" element={<Home />} />
-        <Route path="/plans" element={<Plans />} />
-        <Route path="/groups" element={<Groups />} />
-        <Route path="/groups/:groupId" element={<GroupInfo />} />
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
+        <Route path="/" element={<Navigate to="/home" replace />} />
 
         <Route
-          path="/sportsmens"
+          path="/login"
           element={
-            <RoleRoute allowedRoles={["ADMIN", "COACH"]}>
-              <Sportsmens />
-            </RoleRoute>
+            <PublicOnlyRoute>
+              <Login />
+            </PublicOnlyRoute>
           }
         />
-        <Route path="/statistics" element={<Statistics />} />
-        <Route path="/messages" element={<Messages />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/settings" element={<Settings />} />
-      </Route>
+        <Route
+          path="/register"
+          element={
+            <PublicOnlyRoute>
+              <Register />
+            </PublicOnlyRoute>
+          }
+        />
 
-      <Route path="*" element={<Navigate to="/login" replace />} />
-    </Routes>
+        <Route
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowedRoles={APP_ROLES}>
+                <AppLayout />
+              </RoleRoute>
+            </ProtectedRoute>
+          }
+        >
+          {APP_ROUTES.map((route) => (
+            <Route
+              key={route.id}
+              path={route.path}
+              element={
+                <RoleRoute allowedRoles={route.allowedRoles}>
+                  {ROUTE_ELEMENTS[route.id]}
+                </RoleRoute>
+              }
+            />
+          ))}
+        </Route>
+
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Suspense>
   );
 }

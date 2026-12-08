@@ -1,12 +1,14 @@
-import { Users, UserRound, MoreVertical } from "lucide-react";
+import { UserRound, Users } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
+import Avatar from "@/shared/components/Avatar";
+import { formatMembersCount } from "@/shared/utils/dataFormatter";
+import { userFormatter } from "@/shared/utils/profile";
+
 import type { GroupData } from "../types/groups.types";
-import {  userFormatter } from "@/shared/utils/profile";
 
 interface GroupRowProps {
   groupData: GroupData;
-  id: string;
 }
 
 export default function GroupRow({ groupData }: GroupRowProps) {
@@ -43,16 +45,12 @@ export default function GroupRow({ groupData }: GroupRowProps) {
         {/* LEFT */}
         <div className="flex items-center gap-4 min-w-0 flex-1">
           {/* Avatar */}
-          <div
-            className="flex h-20 w-20 shrink-0 items-center
-            justify-center rounded-full text-[28px]
-            font-family-header text-section-title text-(--white)"
-            style={{
-              backgroundColor: userFormatter.getAvatarColor(groupData.name),
-            }}
-          >
-            {userFormatter.GetAvatarLetter(groupData.name, groupData.author?.surname)}
-          </div>
+          <Avatar
+            name={groupData.name}
+            surname={groupData.author?.surname}
+            colorSeed={groupData.name}
+            size="lg"
+          />
 
           {/* Main info */}
           <div className="min-w-0 text-left">
@@ -78,25 +76,11 @@ export default function GroupRow({ groupData }: GroupRowProps) {
               >
                 <Users size={16} />
                 <span className="text-small">
-                  {groupData.membersCount} members
+                  {formatMembersCount(groupData.membersCount ?? 0)}
                 </span>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* RIGHT */}
-        <div className="flex self-start">
-          <button
-            type="button"
-            className="rounded-lg p-2 transition
-            hover:bg-(--light-grey)"
-            onClick={(event) => {
-              event.stopPropagation();
-            }}
-          >
-            <MoreVertical size={20} />
-          </button>
         </div>
       </div>
     </div>

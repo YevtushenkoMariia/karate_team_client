@@ -1,54 +1,31 @@
-import type { Role } from "@/shared/types/roles";
-import type { IAuthApi } from "../api/api.interface";
-import { authApiInstance } from "../api/profile.api";
-import type {
-  ProfileRequest,
-  ProfileUpdateRequest
-} from "../types/profile.types";
-import type { ProfileResponse } from "../types/response.type";
+import type { IProfileApi } from "../api/profile.api.interface";
+import { profileApiInstance } from "../api/profile.api";
+import type { Profile, ProfileDraft } from "../types/profile.types";
+import { toProfileUpdateRequest } from "../utils/profile.mapper";
 
-export class UserService {
-  private auth: IAuthApi;
+/**
+ * Відповідальність сервісу: перевести чернетку форми у контракт API.
+ * Помилки не ковтає — підіймає вище, щоб UI показав їх користувачу.
+ * Ідентифікатор користувача не передається: сервер бере його з токена.
+ */
+export class ProfileService {
+  private readonly profileApi: IProfileApi;
 
-  constructor(authApi: IAuthApi) {
-    this.auth = authApi;
+  constructor(profileApi: IProfileApi) {
+    this.profileApi = profileApi;
   }
 
-  public async getProfileData(
-    userId?: string,
-    role?: Role,
-  ): Promise<ProfileResponse | null> {
-    if (!userId || !role) {
-      console.error("User ID or role is missing. Cannot fetch profile data.");
-      return null;
-    }
-
-    const requestData: ProfileRequest = {
-      userId,
-      role,
-    };
-
-    const response = await this.auth.getProfile(requestData);
-
-    response.birth_date = new Date(response.birth_date).toLocaleDateString(
-      "uk-UA",
-    );
-
-    return response;
+  public async getProfileData(signal?: AbortSignal): Promise<Profile> {
+    return this.profileApi.getProfile(signal);
   }
 
-  public async updateProfile(
-    payload: ProfileUpdateRequest,
-  ): Promise<ProfileResponse> {
-    console.log("Updating profile with payload:", payload);
-
-    const response = await this.auth.updateProfile(payload);
-    response.birth_date = new Date(response.birth_date).toLocaleDateString(
-      "uk-UA",
-    );
-
-    return response;
+  /**
+   * Збереження профілю: сервіс сам перетворює чернетку форми
+   * у тіло запиту, тому компонент не знає про контракт API.
+   */
+  public async saveProfile(draft: ProfileDraft): Promise<Profile> {
+    return this.profileApi.updateProfile(toProfileUpdateRequest(draft));
   }
 }
 
-export const userService = new UserService(authApiInstance);
+export const profileService = new ProfileService(profileApiInstance);

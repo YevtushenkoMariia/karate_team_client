@@ -1,67 +1,89 @@
-import { type Role } from "@/shared/types/roles";
-import { type KarateLevel } from "@/shared/types/karate_level";
+import type { Gender, Id, KarateLevel, SportsmanStatus } from "@/shared/domain";
 
 export type ProfileLocation = {
-  id: string | number;
+  id: Id;
   name: string;
 };
 
 export type ProfileCoachRef = {
-  id: string | number;
+  id: Id;
   name: string;
   surname: string;
 };
 
-export type ProfileRequest = {
-  userId: string;
-  role: Role;
-};
-
-/** Body for PUT /api/user/profile-update — matches server UpdateUserProfileSchema */
+/**
+ * Body for PATCH /api/v1/me/profile — matches server UpdateProfileBody.
+ * `undefined` означає «не змінювати», явний `null` у city/club — «очистити».
+ * Місто й клуб сервер приймає за назвою (findOrCreateCity/Club),
+ * тому в UI вибір робиться за id, а на запит іде назва вибраного варіанта.
+ */
 export type ProfileUpdateRequest = {
   name?: string;
   surname?: string;
   email?: string;
-  gender?: string;
+  gender?: Gender;
   phone_number?: string;
   birth_date?: string;
-  city?: string;
-  club?: string;
-  karate_level?: string;
+  city?: string | null;
+  club?: string | null;
+  karate_level?: KarateLevel;
   position?: string;
   specialization?: string;
-  status?: string;
+  status?: SportsmanStatus;
 };
 
-export interface ProfileData {
-  id: string | number;
+/** Поля, спільні для всіх ролей (ProfileIdentityDto на бекенді). */
+type ProfileBase = {
+  id: Id;
   name: string;
   surname: string;
-  role: Role;
   email: string;
-  gender: string;
-  phone_number: string;
-  birth_date: string;
+  gender: Gender | null;
+  phone_number: string | null;
+  birth_date: string | null;
+};
+
+/** Поля, які є лише в ролей із «спортивним» профілем. */
+type MemberProfileBase = ProfileBase & {
+  karate_level: KarateLevel | null;
   city: ProfileLocation | null;
-}
+  club: ProfileLocation | null;
+};
 
-export type ProfileSportsmanData = Omit<ProfileData, "role"> & {
+export type ProfileSportsmanData = MemberProfileBase & {
   role: "SPORTSMAN";
-  karate_level: KarateLevel;
-  club: ProfileLocation | null;
-  status: string;
-  coach: ProfileCoachRef | null;
+  status: SportsmanStatus | null;
+  /** Спортсмен може мати кількох тренерів. */
+  coaches: ProfileCoachRef[];
 };
 
-export type ProfileCoachData = Omit<ProfileData, "role"> & {
+export type ProfileCoachData = MemberProfileBase & {
   role: "COACH";
-  karate_level: KarateLevel;
-  club: ProfileLocation | null;
-  position: string;
-  specialization: string;
+  position: string | null;
+  specialization: string | null;
 };
 
-export type ProfileUpdateResponse =
-  | ProfileSportsmanData
-  | ProfileCoachData
-  | ProfileData;
+export type ProfileAdminData = ProfileBase & {
+  role: "ADMIN";
+};
+
+/**
+ * Єдиний тип профілю — discriminated union за полем `role`.
+ * Використовується і як відповідь API, і як модель для UI,
+ * тому кастинг між «response» і «data» типами більше не потрібен.
+ */
+export type Profile =
+  ProfileSportsmanData | ProfileCoachData | ProfileAdminData;
+
+/** Роль, у якої є спортивна частина профілю (місто, клуб, рівень). */
+export type MemberProfile = ProfileSportsmanData | ProfileCoachData;
+
+/**
+ * Профіль у стані редагування: усі поля опційні, бо форма заповнюється
+ * поступово, а роль визначає, які поля взагалі показуються.
+ */
+export type ProfileDraft = Partial<
+  Omit<ProfileSportsmanData, "role"> & Omit<ProfileCoachData, "role">
+> & {
+  role?: Profile["role"];
+};

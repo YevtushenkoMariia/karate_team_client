@@ -1,16 +1,36 @@
 import api from "@/shared/api/axios.api";
-import { type LoginRequest } from "../types/auth.types";
-import { type RegisterRequest } from "../types/auth.types";
+import { parseApiResponse } from "@/shared/api/apiContract";
+import { ENDPOINTS } from "@/shared/api/endpoints";
 
-export const login = async (credentials: LoginRequest) => {
-  const response = await api.post("/api/auth/login", credentials);
-  
-  console.log(response);
-  
-  return response.data;
+import type {
+  AuthResponse,
+  LoginRequest,
+  RegisterRequest,
+} from "../types/auth.types";
+
+import { authResponseSchema } from "./auth.schemas";
+
+export const login = async (
+  credentials: LoginRequest,
+): Promise<AuthResponse> => {
+  const response = await api.post(ENDPOINTS.auth.login, credentials);
+
+  return parseApiResponse(authResponseSchema, response.data, "вхід");
 };
 
-export const register = async (requestData: RegisterRequest) => {
-  const response = await api.post("/api/auth/register", requestData);
-  return response.data;
+/**
+ * Вихід: сервер відкликає refresh-токен, тому вкрадена копія стає
+ * непотрібною. Локальне сховище чистить AuthProvider — навіть якщо
+ * запит не дійшов.
+ */
+export const logout = async (refreshToken: string): Promise<void> => {
+  await api.post(ENDPOINTS.auth.logout, { refreshToken });
+};
+
+export const register = async (
+  requestData: RegisterRequest,
+): Promise<AuthResponse> => {
+  const response = await api.post(ENDPOINTS.auth.register, requestData);
+
+  return parseApiResponse(authResponseSchema, response.data, "реєстрація");
 };
