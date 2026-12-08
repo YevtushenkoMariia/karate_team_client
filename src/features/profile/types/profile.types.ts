@@ -12,7 +12,7 @@ export type ProfileCoachRef = {
 };
 
 /**
- * Body for PUT /api/v1/user/profile-update — matches server UpdateProfileBody.
+ * Body for PATCH /api/v1/me/profile — matches server UpdateProfileBody.
  * `undefined` означає «не змінювати», явний `null` у city/club — «очистити».
  * Місто й клуб сервер приймає за назвою (findOrCreateCity/Club),
  * тому в UI вибір робиться за id, а на запит іде назва вибраного варіанта.
