@@ -1,10 +1,9 @@
-import { useNavigate } from 'react-router-dom'
-import AuthCard from '../components/AuthCard'
-import AuthLayout from '../components/AuthLayout'
-import RegisterForm from '../components/RegisterForm'
+import { useNavigate } from "react-router-dom";
+
+import { AuthCard, AuthLayout, RegisterForm } from "@/features/auth";
 
 export default function Register() {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   return (
     <AuthLayout>
@@ -12,8 +11,8 @@ export default function Register() {
         title="Створення акаунту"
         subtitle="Зареєструйтеся, щоб отримати доступ"
       >
-        <RegisterForm onLoginClick={() => navigate('/login')} />
+        <RegisterForm onLoginClick={() => navigate("/login")} />
       </AuthCard>
     </AuthLayout>
-  )
+  );
 }

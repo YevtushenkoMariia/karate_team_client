@@ -1,0 +1,118 @@
+import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+import clsx from "clsx";
+
+import { MESSAGES } from "@/shared/constants/messages";
+import { getErrorMessage } from "@/shared/utils/errorMessage";
+import Skeleton, { SkeletonScreen } from "@/shared/components/Skeleton";
+
+import TABS, { type GroupTab } from "../constants/groupsTabs.constants";
+import { useGroup } from "../hooks/useGroups";
+
+import GroupInfoTab from "./groupTabs/GroupInfoTab";
+import GroupMembersTab from "./groupTabs/GroupMembersTab";
+import GroupPlansTab from "./groupTabs/GroupPlansTab";
+
+const CARD_CLASSNAME =
+  "rounded-[20px] border-2 border-(--grey) bg-(--white) shadow-xs";
+
+export default function GroupInfoContent() {
+  const { groupId } = useParams();
+  const navigate = useNavigate();
+
+  const groupQuery = useGroup(groupId);
+  const group = groupQuery.data ?? null;
+  const [activeTab, setActiveTab] = useState<GroupTab>("info");
+  const errorMessage = groupQuery.error
+    ? getErrorMessage(groupQuery.error, MESSAGES.errors.groupLoad)
+    : MESSAGES.errors.groupNotFound;
+
+  const pageTitle = group?.name ?? "Група";
+
+  return (
+    <div>
+      <h1 className="mt-3 font-heading text-2xl font-bold text-(--black) sm:text-3xl">
+        {groupQuery.isLoading ? "Завантаження..." : pageTitle}
+      </h1>
+
+      <button
+        type="button"
+        onClick={() => navigate("/groups")}
+        className="inline-flex items-center gap-2 rounded-xl pl-2 pr-4 py-2 
+          text-small text-(--dark-grey) transition-colors
+          hover:bg-(--hover-nav-bg) hover:text-(--black)"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        До груп
+      </button>
+
+      <div className="mt-2 pb-8">
+        {groupQuery.isLoading ? (
+          <GroupInfoSkeleton />
+        ) : !group ? (
+          <div className={clsx(CARD_CLASSNAME, "px-5 py-12 text-center")}>
+            <p className="text-body text-(--red)">{errorMessage}</p>
+            {groupQuery.isError && (
+              <button
+                type="button"
+                className="mt-3 text-button text-(--green) underline"
+                onClick={() => void groupQuery.refetch()}
+              >
+                {MESSAGES.retry}
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="flex flex-col gap-4">
+            <div className="-mx-1 overflow-x-auto ">
+              <div className="inline-flex w-full ">
+                {TABS.map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={clsx(
+                      "px-4 py-2 text-small bg-(--white) whitespace-nowrap transition-colors sm:px-6 border-b-3 border-(--white)",
+                      activeTab === tab.id
+                        ? " font-bold text-(--red) shadow-xs border-(--red) hover:bg-(--light-grey) hover:text-(--middle-red) hover:border-(--middle-red)"
+                        : " text-(--dark-grey) hover:bg-(--light-grey) hover:text-(--medium-black) border-(--white)",
+                    )}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {activeTab === "info" && <GroupInfoTab group={group} />}
+
+            {activeTab === "plans" && <GroupPlansTab groupId={group.id} />}
+
+            {activeTab === "members" && <GroupMembersTab groupId={group.id} />}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function GroupInfoSkeleton() {
+  return (
+    <SkeletonScreen
+      label="Завантаження інформації про групу"
+      className="flex flex-col gap-4"
+    >
+      <Skeleton className="h-11 w-full max-w-[320px] rounded-full" />
+      <div
+        className={clsx(CARD_CLASSNAME, "flex items-center gap-4 p-5 sm:p-6")}
+      >
+        <Skeleton className="h-20 w-20 shrink-0 rounded-full" />
+        <div className="flex flex-col gap-3">
+          <Skeleton className="h-4 w-40 rounded-full" />
+          <Skeleton className="h-4 w-28 rounded-full" />
+        </div>
+      </div>
+    </SkeletonScreen>
+  );
+}
