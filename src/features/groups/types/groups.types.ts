@@ -11,7 +11,8 @@ export type GroupData = {
   name: string;
   code: string;
   membersCount: number;
-  author: GroupAuthor;
+  /** null, якщо автора групи видалили. */
+  author: GroupAuthor | null;
 };
 
 /** Приєднання до групи: користувача сервер бере з токена. */
