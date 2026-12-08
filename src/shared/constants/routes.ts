@@ -22,7 +22,8 @@ export type AppRouteId =
   | "statistics"
   | "messages"
   | "profile"
-  | "settings";
+  | "settings"
+  | "support";
 
 /**
  * Єдине джерело правди про захищені маршрути: шлях, доступні ролі
@@ -101,7 +102,18 @@ export const APP_ROUTES: AppRoute[] = [
     navLabel: "Налаштування",
     icon: Settings,
   },
+  {
+    // Відкривається з «Налаштувань», тому в сайдбарі не дублюється.
+    id: "support",
+    path: "/support",
+    allowedRoles: APP_ROLES,
+  },
 ];
+
+/** Шляхи за id: щоб посилання в коді не писалися рядком. */
+export const ROUTE_PATHS = Object.fromEntries(
+  APP_ROUTES.map((route) => [route.id, route.path]),
+) as Record<AppRouteId, string>;
 
 /** Пункт сайдбару — маршрут, у якого є підпис і іконка. */
 export type NavigationItem = AppRoute & {
