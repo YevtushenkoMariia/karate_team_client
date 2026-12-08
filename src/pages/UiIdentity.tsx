@@ -211,8 +211,8 @@ export default function UiIdentity() {
               </div>
             </div>
             <p className="pt-4 text-xs text-(--dark-grey)">
-              Inter підключено у HTML, але активні font tokens проєкту
-              призначають Montserrat і для заголовків, і для основного тексту.
+              Montserrat — єдиний шрифт проєкту: заголовки й основний текст,
+              товщини 400, 500, 600 і 700.
             </p>
           </Card>
         </Section>
