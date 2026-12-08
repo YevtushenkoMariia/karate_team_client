@@ -1,19 +1,12 @@
-import type { Id, Role } from "@/shared/domain";
-import {
-  MISSING_ROLE,
-  MISSING_USER,
-  MissingContextError,
-} from "@/shared/utils/appErrors";
-
 import type { IProfileApi } from "../api/profile.api.interface";
 import { profileApiInstance } from "../api/profile.api";
 import type { Profile, ProfileDraft } from "../types/profile.types";
 import { toProfileUpdateRequest } from "../utils/profile.mapper";
 
 /**
- * Відповідальність сервісу: перевірити вхідні дані та перевести
- * чернетку форми у контракт API. Помилки не ковтає — підіймає вище,
- * щоб UI показав їх користувачу.
+ * Відповідальність сервісу: перевести чернетку форми у контракт API.
+ * Помилки не ковтає — підіймає вище, щоб UI показав їх користувачу.
+ * Ідентифікатор користувача не передається: сервер бере його з токена.
  */
 export class ProfileService {
   private readonly profileApi: IProfileApi;
@@ -22,20 +15,8 @@ export class ProfileService {
     this.profileApi = profileApi;
   }
 
-  public async getProfileData(
-    userId: Id | undefined,
-    role: Role | undefined,
-    signal?: AbortSignal,
-  ): Promise<Profile> {
-    if (!userId) {
-      throw new MissingContextError(MISSING_USER);
-    }
-
-    if (!role) {
-      throw new MissingContextError(MISSING_ROLE);
-    }
-
-    return this.profileApi.getProfile({ userId, role }, signal);
+  public async getProfileData(signal?: AbortSignal): Promise<Profile> {
+    return this.profileApi.getProfile(signal);
   }
 
   /**

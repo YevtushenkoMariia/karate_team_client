@@ -1,31 +1,25 @@
+import { parseApiResponse } from "@/shared/api/apiContract";
 import api from "@/shared/api/axios.api";
 import { ENDPOINTS } from "@/shared/api/endpoints";
-import { parseApiResponse } from "@/shared/api/apiContract";
 
 import {
   type Profile,
-  type ProfileRequest,
   type ProfileUpdateRequest,
 } from "../types/profile.types";
 
-import { profileSchema } from "./profile.schemas";
 import type { IProfileApi } from "./profile.api.interface";
+import { profileSchema } from "./profile.schemas";
 
 export class ProfileApi implements IProfileApi {
-  public async getProfile(
-    userData: ProfileRequest,
-    signal?: AbortSignal,
-  ): Promise<Profile> {
-    const response = await api.get(ENDPOINTS.user.profile, {
-      params: userData,
-      signal,
-    });
+  public async getProfile(signal?: AbortSignal): Promise<Profile> {
+    const response = await api.get(ENDPOINTS.profile.me, { signal });
 
     return parseApiResponse(profileSchema, response.data, "профіль");
   }
 
   public async updateProfile(userData: ProfileUpdateRequest): Promise<Profile> {
-    const response = await api.put(ENDPOINTS.user.profileUpdate, userData);
+    // PATCH, бо тіло містить лише змінені поля.
+    const response = await api.patch(ENDPOINTS.profile.me, userData);
 
     return parseApiResponse(profileSchema, response.data, "профіль");
   }

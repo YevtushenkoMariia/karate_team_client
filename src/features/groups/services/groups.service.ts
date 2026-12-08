@@ -1,33 +1,13 @@
-import type { Id, Role } from "@/shared/domain";
-import {
-  MISSING_GROUP,
-  MISSING_ROLE,
-  MISSING_USER,
-  MissingContextError,
-} from "@/shared/utils/appErrors";
+import type { Id } from "@/shared/domain";
+import { MISSING_GROUP, MissingContextError } from "@/shared/utils/appErrors";
 
+import type { IGroupApi } from "../api/groups.api.interface";
+import { groupApiInstance } from "../api/groups.api";
 import type {
   GroupData,
   GroupMember,
-  GroupMembersRequest,
-  GroupRequest,
-  GroupsRequest,
   JoinGroupRequest,
 } from "../types/groups.types";
-import type { IGroupApi } from "../api/groups.api.interface";
-import { groupApiInstance } from "../api/groups.api";
-
-function requireUserId(userId: Id | undefined): void {
-  if (!userId) {
-    throw new MissingContextError(MISSING_USER);
-  }
-}
-
-function requireRole(role: Role | undefined): void {
-  if (!role) {
-    throw new MissingContextError(MISSING_ROLE);
-  }
-}
 
 function requireGroupId(groupId: Id | undefined): void {
   if (!groupId) {
@@ -42,47 +22,34 @@ export class GroupsService {
     this.groupsApi = groupsApi;
   }
 
-  public async getGroups(
-    userData: GroupsRequest,
-    signal?: AbortSignal,
-  ): Promise<GroupData[]> {
-    requireUserId(userData.userId);
-    requireRole(userData.role);
-
+  public async getGroups(signal?: AbortSignal): Promise<GroupData[]> {
     // Порожній масив тут означає саме «груп немає»:
     // будь-яка помилка запиту підіймається вище.
-    return this.groupsApi.getGroups(userData, signal);
+    return this.groupsApi.getGroups(signal);
   }
 
   public async getGroup(
-    userData: GroupRequest,
+    groupId: Id | undefined,
     signal?: AbortSignal,
   ): Promise<GroupData | null> {
-    requireUserId(userData.userId);
-    requireGroupId(userData.groupId);
+    requireGroupId(groupId);
 
-    return this.groupsApi.getGroup(userData, signal);
+    return this.groupsApi.getGroup(groupId as Id, signal);
   }
 
-  public async joinGroup(
-    userData: JoinGroupRequest,
-  ): Promise<GroupData | null> {
-    requireUserId(userData.userId);
-
+  public async joinGroup(request: JoinGroupRequest): Promise<GroupData | null> {
     return this.groupsApi.joinGroup({
-      userId: userData.userId,
-      groupCode: userData.groupCode.trim(),
+      groupCode: request.groupCode.trim(),
     });
   }
 
   public async getGroupMembers(
-    userData: GroupMembersRequest,
+    groupId: Id | undefined,
     signal?: AbortSignal,
   ): Promise<GroupMember[]> {
-    requireUserId(userData.userId);
-    requireGroupId(userData.groupId);
+    requireGroupId(groupId);
 
-    return this.groupsApi.getGroupMembers(userData, signal);
+    return this.groupsApi.getGroupMembers(groupId as Id, signal);
   }
 }
 

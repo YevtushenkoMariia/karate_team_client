@@ -1,24 +1,18 @@
+import type { Id } from "@/shared/domain";
+
 import type {
   GroupData,
   GroupMember,
-  GroupMembersRequest,
-  GroupRequest,
-  GroupsRequest,
   JoinGroupRequest,
 } from "../types/groups.types";
 
+/**
+ * Жоден метод не приймає id користувача: сервер визначає його
+ * за токеном і віддає саме його групи.
+ */
 export interface IGroupApi {
-  getGroups(
-    userData: GroupsRequest,
-    signal?: AbortSignal,
-  ): Promise<GroupData[]>;
-  getGroup(
-    userdata: GroupRequest,
-    signal?: AbortSignal,
-  ): Promise<GroupData | null>;
-  joinGroup(userdata: JoinGroupRequest): Promise<GroupData | null>;
-  getGroupMembers(
-    userdata: GroupMembersRequest,
-    signal?: AbortSignal,
-  ): Promise<GroupMember[]>;
+  getGroups(signal?: AbortSignal): Promise<GroupData[]>;
+  getGroup(groupId: Id, signal?: AbortSignal): Promise<GroupData | null>;
+  joinGroup(request: JoinGroupRequest): Promise<GroupData | null>;
+  getGroupMembers(groupId: Id, signal?: AbortSignal): Promise<GroupMember[]>;
 }

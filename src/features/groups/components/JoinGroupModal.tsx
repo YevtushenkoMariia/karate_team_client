@@ -70,10 +70,7 @@ export default function JoinGroupModal({ open, onClose }: JoinGroupModalProps) {
     }
 
     try {
-      await joinGroupMutation.mutateAsync({
-        userId: user.id,
-        groupCode: trimmedCode,
-      });
+      await joinGroupMutation.mutateAsync({ groupCode: trimmedCode });
 
       closeModal();
     } catch (joinError) {

@@ -1,62 +1,41 @@
 import api from "@/shared/api/axios.api";
 import { ENDPOINTS } from "@/shared/api/endpoints";
+import type { Id } from "@/shared/domain";
 
 import type {
   GroupData,
-  GroupMembersRequest,
-  GroupRequest,
-  GroupsRequest,
-  JoinGroupRequest,
   GroupMember,
+  JoinGroupRequest,
 } from "../types/groups.types";
 
 import type { IGroupApi } from "./groups.api.interface";
 
 export class GroupsApi implements IGroupApi {
-  public async getGroups(
-    userData: GroupsRequest,
-    signal?: AbortSignal,
-  ): Promise<GroupData[]> {
-    const { userId, role } = userData;
+  public async getGroups(signal?: AbortSignal): Promise<GroupData[]> {
+    const response = await api.get(ENDPOINTS.groups.list, { signal });
 
-    const response = await api.get(ENDPOINTS.groups.list(userId), {
-      params: { role },
+    return response.data;
+  }
+
+  public async getGroup(groupId: Id, signal?: AbortSignal): Promise<GroupData> {
+    const response = await api.get(ENDPOINTS.groups.detail(groupId), {
       signal,
     });
 
     return response.data;
   }
 
-  public async getGroup(
-    userData: GroupRequest,
-    signal?: AbortSignal,
-  ): Promise<GroupData> {
-    const { userId, groupId, role } = userData;
-    const response = await api.get(ENDPOINTS.groups.detail(userId, groupId), {
-      params: role ? { role } : undefined,
-      signal,
-    });
+  public async joinGroup(request: JoinGroupRequest): Promise<GroupData | null> {
+    const response = await api.post(ENDPOINTS.groups.join, request);
 
-    return response.data;
-  }
-
-  public async joinGroup(
-    userData: JoinGroupRequest,
-  ): Promise<GroupData | null> {
-    const { userId, groupCode } = userData;
-    const response = await api.post(ENDPOINTS.groups.join(userId), {
-      groupCode,
-    });
     return response.data;
   }
 
   public async getGroupMembers(
-    userData: GroupMembersRequest,
+    groupId: Id,
     signal?: AbortSignal,
   ): Promise<GroupMember[]> {
-    const { userId, groupId } = userData;
-
-    const response = await api.get(ENDPOINTS.groups.members(userId, groupId), {
+    const response = await api.get(ENDPOINTS.groups.members(groupId), {
       signal,
     });
 

@@ -1,10 +1,4 @@
-import type {
-  Id,
-  Role,
-  KarateLevel,
-  Gender,
-  SportsmanStatus,
-} from "@/shared/domain";
+import type { Gender, Id, KarateLevel, SportsmanStatus } from "@/shared/domain";
 
 export type ProfileLocation = {
   id: Id;
@@ -15,11 +9,6 @@ export type ProfileCoachRef = {
   id: Id;
   name: string;
   surname: string;
-};
-
-export type ProfileRequest = {
-  userId: Id;
-  role: Role;
 };
 
 /**

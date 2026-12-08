@@ -20,8 +20,7 @@ export function useProfile() {
 
   const query = useQuery({
     queryKey: profileKeys.detail(userId, role),
-    queryFn: ({ signal }) =>
-      profileService.getProfileData(userId, role, signal),
+    queryFn: ({ signal }) => profileService.getProfileData(signal),
     enabled: Boolean(userId && role),
   });
 

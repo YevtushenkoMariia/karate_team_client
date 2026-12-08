@@ -1,15 +1,4 @@
-import type { Id, Role } from "@/shared/domain";
-
-export type GroupsRequest = {
-  userId: Id;
-  role: Role;
-};
-
-export type GroupRequest = {
-  userId: Id;
-  groupId: Id;
-  role?: Role;
-};
+import { type Id, type Role } from "@/shared/domain";
 
 export type GroupAuthor = {
   id?: Id;
@@ -25,14 +14,9 @@ export type GroupData = {
   author: GroupAuthor;
 };
 
+/** Приєднання до групи: користувача сервер бере з токена. */
 export type JoinGroupRequest = {
-  userId: Id;
   groupCode: string;
-};
-
-export type GroupMembersRequest = {
-  userId: Id;
-  groupId: Id;
 };
 
 export type GroupMember = {
