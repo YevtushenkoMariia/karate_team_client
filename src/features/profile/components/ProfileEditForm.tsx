@@ -6,7 +6,6 @@ import {
   type LocationOption,
 } from "@/shared/domain";
 import { MESSAGES } from "@/shared/constants/messages";
-import { userFormatter } from "@/shared/utils/profile";
 
 import type {
   Profile,
@@ -14,6 +13,7 @@ import type {
   ProfileLocation,
 } from "../types/profile.types";
 import { useLocations } from "../hooks/useLocations";
+import { formatCoaches } from "../utils/profileInfoItems";
 
 import FieldRow from "./FieldRow";
 
@@ -200,18 +200,14 @@ export default function ProfileEditForm({
               ))}
             </select>
           </FieldRow>
-          <FieldRow label="Тренер" fieldId="profile-coach">
+          <FieldRow
+            label={(draft.coaches?.length ?? 0) > 1 ? "Тренери" : "Тренер"}
+            fieldId="profile-coach"
+          >
             <input
               id="profile-coach"
               className={fieldControlClassName}
-              value={
-                draft.coach
-                  ? userFormatter.GetDisplayName(
-                      draft.coach.name,
-                      draft.coach.surname,
-                    )
-                  : ""
-              }
+              value={formatCoaches(draft.coaches ?? [])}
               placeholder="Тренер"
               disabled
             />

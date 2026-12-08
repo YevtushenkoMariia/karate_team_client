@@ -33,9 +33,9 @@ export const profileSchema: z.ZodType<Profile> = z.discriminatedUnion("role", [
   memberProfileSchema.extend({
     role: z.literal("SPORTSMAN"),
     status: z.enum(SportsmanStatus).nullable(),
-    coach: z
-      .object({ id: idSchema, name: z.string(), surname: z.string() })
-      .nullable(),
+    coaches: z.array(
+      z.object({ id: idSchema, name: z.string(), surname: z.string() }),
+    ),
   }),
 ]);
 

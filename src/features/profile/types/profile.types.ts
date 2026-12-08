@@ -53,7 +53,8 @@ type MemberProfileBase = ProfileBase & {
 export type ProfileSportsmanData = MemberProfileBase & {
   role: "SPORTSMAN";
   status: SportsmanStatus | null;
-  coach: ProfileCoachRef | null;
+  /** Спортсмен може мати кількох тренерів. */
+  coaches: ProfileCoachRef[];
 };
 
 export type ProfileCoachData = MemberProfileBase & {

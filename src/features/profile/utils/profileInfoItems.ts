@@ -5,7 +5,20 @@ import {
   sportsmanStatusConvertor,
 } from "@/shared/domain";
 
-import type { Profile } from "../types/profile.types";
+import type { Profile, ProfileCoachRef } from "../types/profile.types";
+
+const EMPTY_PLACEHOLDER = "—";
+
+/** Імена тренерів одним рядком; порожній список — прочерк. */
+export function formatCoaches(coaches: ProfileCoachRef[]): string {
+  if (coaches.length === 0) {
+    return EMPTY_PLACEHOLDER;
+  }
+
+  return coaches
+    .map((coach) => userFormatter.GetDisplayName(coach.name, coach.surname))
+    .join(", ");
+}
 
 export type ProfileInfoItem = {
   label: string;
@@ -41,13 +54,8 @@ export function getRoleSpecificItems(
       { label: "Клуб", value: profile.club?.name ?? EMPTY },
       { label: "Статус", value: sportsmanStatusConvertor(profile.status) },
       {
-        label: "Тренер",
-        value: profile.coach
-          ? userFormatter.GetDisplayName(
-              profile.coach.name,
-              profile.coach.surname,
-            )
-          : EMPTY,
+        label: profile.coaches.length > 1 ? "Тренери" : "Тренер",
+        value: formatCoaches(profile.coaches),
       },
     ];
   }
