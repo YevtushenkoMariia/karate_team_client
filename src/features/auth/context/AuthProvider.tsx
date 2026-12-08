@@ -10,7 +10,13 @@ import type { StoredUserData } from "@/shared/types/auth.types";
 import { authStorage, type StoredSession } from "@/shared/services/authStorage";
 import { USER_UPDATED_EVENT } from "@/shared/constants/auth.constants";
 
-import { AuthContext, type AuthContextValue } from "./auth.context";
+import { logout as revokeSession } from "../api/auth.api";
+
+import {
+  AuthContext,
+  type AuthContextValue,
+  type AuthSessionData,
+} from "./auth.context";
 
 interface AuthProviderProps {
   children: ReactNode;
@@ -33,17 +39,30 @@ export function AuthProvider({ children }: AuthProviderProps) {
     return () => window.removeEventListener(USER_UPDATED_EVENT, syncAuthState);
   }, []);
 
-  const login = useCallback((newToken: string, newUser: StoredUserData) => {
-    authStorage.setToken(newToken);
-    authStorage.setUser(newUser);
+  const login = useCallback(
+    ({ token: newToken, refreshToken, user: newUser }: AuthSessionData) => {
+      authStorage.setTokens({ token: newToken, refreshToken });
+      authStorage.setUser(newUser);
 
-    setSession({ token: newToken, user: newUser });
-  }, []);
+      setSession({ token: newToken, user: newUser });
+    },
+    [],
+  );
 
+  /**
+   * Локальна сесія завершується одразу, а відкликання refresh-токена
+   * летить окремо: якщо сервер недоступний, користувач усе одно має
+   * вийти з застосунку.
+   */
   const logout = useCallback(() => {
-    authStorage.clear();
+    const refreshToken = authStorage.getRefreshToken();
 
+    authStorage.clear();
     setSession({ token: null, user: null });
+
+    if (refreshToken) {
+      void revokeSession(refreshToken).catch(() => undefined);
+    }
   }, []);
 
   const updateUser = useCallback((newUser: StoredUserData) => {

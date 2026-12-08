@@ -27,7 +27,16 @@ function AuthProbe() {
     <div>
       <p data-testid="state">{isAuthenticated ? "увійшла" : "вийшла"}</p>
       <p data-testid="name">{user?.name ?? "—"}</p>
-      <button type="button" onClick={() => login("new-token", USER)}>
+      <button
+        type="button"
+        onClick={() =>
+          login({
+            token: "new-token",
+            refreshToken: "new-refresh-token",
+            user: USER,
+          })
+        }
+      >
         Увійти
       </button>
       <button type="button" onClick={logout}>
@@ -72,7 +81,7 @@ describe("AuthProvider", () => {
     expect(screen.getByTestId("name")).toHaveTextContent("Марія");
   });
 
-  it("не пускає з протермінованим токеном і чистить сховище", () => {
+  it("не пускає з протермінованим токеном без refresh і чистить сховище", () => {
     authStorage.setToken(createJwt(-10));
     authStorage.setUser(USER);
 
@@ -82,18 +91,33 @@ describe("AuthProvider", () => {
     expect(authStorage.getToken()).toBeNull();
   });
 
-  it("login зберігає токен і користувача", async () => {
+  it("тримає сесію з протермінованим access-токеном, поки є refresh", () => {
+    authStorage.setTokens({
+      token: createJwt(-10),
+      refreshToken: "refresh-token",
+    });
+    authStorage.setUser(USER);
+
+    renderProvider();
+
+    // Пару токенів обміняє перший же запит, тому вигонити користувача
+    // з застосунку тут нема за що.
+    expect(screen.getByTestId("state")).toHaveTextContent("увійшла");
+  });
+
+  it("login зберігає обидва токени і користувача", async () => {
     renderProvider();
 
     await userEvent.click(screen.getByRole("button", { name: "Увійти" }));
 
     expect(screen.getByTestId("state")).toHaveTextContent("увійшла");
     expect(authStorage.getToken()).toBe("new-token");
+    expect(authStorage.getRefreshToken()).toBe("new-refresh-token");
     expect(authStorage.getUser()).toEqual(USER);
   });
 
   it("logout прибирає сесію", async () => {
-    authStorage.setToken(createJwt(3600));
+    authStorage.setTokens({ token: createJwt(3600), refreshToken: "r" });
     authStorage.setUser(USER);
     renderProvider();
 

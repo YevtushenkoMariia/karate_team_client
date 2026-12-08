@@ -1,10 +1,20 @@
-import { TOKEN_KEY, USER_KEY } from "../constants/auth.constants";
+import {
+  REFRESH_TOKEN_KEY,
+  TOKEN_KEY,
+  USER_KEY,
+} from "../constants/auth.constants";
 import type { StoredUserData } from "../types/auth.types";
 import { isTokenExpired } from "../utils/jwt.utils";
 
 export type StoredSession = {
   token: string | null;
   user: StoredUserData | null;
+};
+
+/** Пара токенів, яку віддає сервер на /login, /register і /refresh. */
+export type StoredTokens = {
+  token: string;
+  refreshToken: string;
 };
 
 /**
@@ -16,6 +26,15 @@ export type StoredSession = {
 export const authStorage = {
   getToken() {
     return localStorage.getItem(TOKEN_KEY);
+  },
+
+  /**
+   * Refresh-токен живе довше за access і не має exp, який читає клієнт:
+   * його термін знає лише сервер, тому перевіряємо не час, а відповідь
+   * ендпоінта /auth/refresh.
+   */
+  getRefreshToken() {
+    return localStorage.getItem(REFRESH_TOKEN_KEY);
   },
 
   getUser(): StoredUserData | null {
@@ -36,26 +55,35 @@ export const authStorage = {
     localStorage.setItem(TOKEN_KEY, token);
   },
 
+  setTokens({ token, refreshToken }: StoredTokens) {
+    localStorage.setItem(TOKEN_KEY, token);
+    localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
+  },
+
   setUser(user: StoredUserData) {
     localStorage.setItem(USER_KEY, JSON.stringify(user));
   },
 
   clear() {
     localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(REFRESH_TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
   },
 
   /**
-   * Сесія зі сховища. Протермінований токен одразу прибирається,
-   * щоб застосунок не стартував у стані «залогінений».
+   * Сесія зі сховища. Протермінований access-токен сам по собі вже не
+   * означає кінець сесії: якщо є refresh-токен, перший же запит обміняє
+   * пару (див. axios.api). Сесію чистимо лише коли відновити її нічим.
    */
   getSession(): StoredSession {
     const token = this.getToken();
 
-    if (!token || isTokenExpired(token)) {
-      if (token) {
-        this.clear();
-      }
+    if (!token) {
+      return { token: null, user: null };
+    }
+
+    if (isTokenExpired(token) && !this.getRefreshToken()) {
+      this.clear();
 
       return { token: null, user: null };
     }

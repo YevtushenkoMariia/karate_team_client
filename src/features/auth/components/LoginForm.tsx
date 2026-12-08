@@ -30,12 +30,12 @@ export default function LoginForm({ onRegisterClick }: LoginFormProps) {
     setFieldErrors({});
 
     try {
-      const { token, user } = await authService.login({
+      const session = await authService.login({
         email,
         password,
       });
 
-      login(token, user);
+      login(session);
       navigate("/home");
     } catch (error) {
       const errors = getAuthFieldErrors(error);

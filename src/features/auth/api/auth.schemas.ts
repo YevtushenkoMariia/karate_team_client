@@ -13,5 +13,6 @@ const authUserSchema = z.object({
 
 export const authResponseSchema: z.ZodType<AuthResponse> = z.object({
   token: z.string().min(1),
+  refreshToken: z.string().min(1),
   user: authUserSchema,
 });

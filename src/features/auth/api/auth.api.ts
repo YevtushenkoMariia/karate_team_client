@@ -18,6 +18,15 @@ export const login = async (
   return parseApiResponse(authResponseSchema, response.data, "вхід");
 };
 
+/**
+ * Вихід: сервер відкликає refresh-токен, тому вкрадена копія стає
+ * непотрібною. Локальне сховище чистить AuthProvider — навіть якщо
+ * запит не дійшов.
+ */
+export const logout = async (refreshToken: string): Promise<void> => {
+  await api.post(ENDPOINTS.auth.logout, { refreshToken });
+};
+
 export const register = async (
   requestData: RegisterRequest,
 ): Promise<AuthResponse> => {

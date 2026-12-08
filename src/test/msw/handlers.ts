@@ -28,6 +28,7 @@ export const handlers = [
       message: "User logged in successfully",
       code: 200,
       token: "test-token",
+      refreshToken: "test-refresh-token",
       // Сервер віддає більше полів — схема має їх відсікти.
       user: {
         ...LOGGED_IN_USER,
@@ -36,4 +37,9 @@ export const handlers = [
       },
     });
   }),
+  // Вихід: сервер відкликає refresh-токен і нічого не повертає.
+  http.post(
+    `${API_URL}/api/v1/auth/logout`,
+    () => new HttpResponse(null, { status: 204 }),
+  ),
 ];

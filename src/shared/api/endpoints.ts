@@ -11,6 +11,8 @@ export const ENDPOINTS = {
   auth: {
     login: `${API_PREFIX}/auth/login`,
     register: `${API_PREFIX}/auth/register`,
+    refresh: `${API_PREFIX}/auth/refresh`,
+    logout: `${API_PREFIX}/auth/logout`,
   },
   profile: {
     me: `${API_PREFIX}/me/profile`,

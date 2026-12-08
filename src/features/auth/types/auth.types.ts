@@ -25,7 +25,10 @@ export type AuthUserDto = StoredUserData;
  */
 export type AuthResponse = {
   user: AuthUserDto;
+  /** Короткоживучий access-токен (15 хвилин на бекенді). */
   token: string;
+  /** Довгоживучий refresh-токен: лежить у БД і може бути відкликаний. */
+  refreshToken: string;
 };
 
 export type { StoredUserData };

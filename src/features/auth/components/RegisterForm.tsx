@@ -44,7 +44,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
     setFieldErrors({});
 
     try {
-      const { token, user } = await authService.register({
+      const session = await authService.register({
         role,
         name,
         surname,
@@ -53,7 +53,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
         email,
       });
 
-      login(token, user);
+      login(session);
       navigate("/home");
     } catch (error) {
       const errors = getAuthFieldErrors(error);
