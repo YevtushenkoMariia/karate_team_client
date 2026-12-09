@@ -34,25 +34,27 @@ export default function GroupInfoTab({ group }: GroupInfoTabProps) {
 
   return (
     <Card className="flex min-w-0 flex-col gap-4 p-4 md:flex-row md:items-center md:gap-8">
-      <Avatar
-        name={group.name}
-        surname={group.author?.surname}
-        colorSeed={group.name}
-        size="lg"
-        className="self-center"
-      />
+      <div className="flex min-w-0 items-center gap-4 md:gap-8">
+        <Avatar
+          name={group.name}
+          surname={group.author?.surname}
+          colorSeed={group.name}
+          size="lg"
+          className="shrink-0"
+        />
 
-      <div className="flex min-w-0 flex-col gap-2">
-        <div className="flex items-center gap-2 text-(--dark-grey)">
-          <UserRound size={16} className="shrink-0" />
-          <span className="truncate text-small">Тренер: {authorName}</span>
-        </div>
+        <div className="flex min-w-0 flex-col gap-2">
+          <div className="flex items-center gap-2 text-(--dark-grey)">
+            <UserRound size={16} className="shrink-0" />
+            <span className="truncate text-small">Тренер: {authorName}</span>
+          </div>
 
-        <div className="flex items-center gap-2 text-(--dark-grey)">
-          <Users size={16} className="shrink-0" />
-          <span className="text-small">
-            {formatMembersCount(group.membersCount ?? 0)}
-          </span>
+          <div className="flex items-center gap-2 text-(--dark-grey)">
+            <Users size={16} className="shrink-0" />
+            <span className="text-small">
+              {formatMembersCount(group.membersCount ?? 0)}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -60,18 +62,19 @@ export default function GroupInfoTab({ group }: GroupInfoTabProps) {
         <span className="truncate text-small text-(--dark-grey)">
           Код групи
         </span>
-        <div className="inline-flex gap-2 rounded-full px-4 py-1">
+        <div className="inline-flex items-center gap-2">
           <span className="text-small-bold tracking-wide text-(--black)">
             {group.code || "—"}
           </span>
           <button
             type="button"
-            aria-label={copied ? "Скопійовано" : "Копіювати код"}
+            aria-label="Копіювати код"
             onClick={() => {
               void handleCopyCode();
             }}
-            className="rounded-sm p-1 text-(--dark-grey) transition-colors
-                        hover:bg-(--grey) hover:text-(--medium-black)"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full
+              text-(--dark-grey) transition-colors
+              hover:bg-(--grey) hover:text-(--medium-black)"
           >
             {copied ? (
               <Check className="h-4 w-4 text-(--green)" />
@@ -79,6 +82,13 @@ export default function GroupInfoTab({ group }: GroupInfoTabProps) {
               <Copy className="h-4 w-4" />
             )}
           </button>
+          <span
+            role="status"
+            aria-live="polite"
+            className="text-small text-(--green)"
+          >
+            {copied ? "Скопійовано" : ""}
+          </span>
         </div>
       </div>
     </Card>

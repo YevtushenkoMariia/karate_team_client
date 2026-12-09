@@ -87,11 +87,16 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
     <form onSubmit={handleSubmit}>
       {/* Поля на час запиту заблоковані: fieldset вимикає все, що в ньому. */}
       <fieldset className="space-y-4" disabled={isSubmitting}>
-        <div className="flex rounded-2xl border border-(--grey) bg-(--grey)/30 p-1">
+        <div
+          role="group"
+          aria-label="Роль"
+          className="flex rounded-2xl border border-(--grey) bg-(--grey)/30 p-1"
+        >
           <button
             type="button"
             onClick={() => setRole("SPORTSMAN")}
-            className={`h-8 flex-1 rounded-xl text-small-bold transition ${
+            aria-pressed={role === "SPORTSMAN"}
+            className={`h-11 flex-1 rounded-xl text-small-bold transition ${
               role === "SPORTSMAN"
                 ? "bg-(--red) text-(--white)"
                 : "text-(--dark-grey) hover:text-(--red)"
@@ -102,7 +107,8 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           <button
             type="button"
             onClick={() => setRole("COACH")}
-            className={`h-8 flex-1 rounded-xl text-small-bold transition ${
+            aria-pressed={role === "COACH"}
+            className={`h-11 flex-1 rounded-xl text-small-bold transition ${
               role === "COACH"
                 ? "bg-(--red) text-(--white)"
                 : "text-(--dark-grey) hover:text-(--red)"
@@ -112,9 +118,10 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField
             id="lastName"
+            label="Прізвище"
             type="text"
             placeholder="Прізвище"
             required
@@ -138,6 +145,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           />
           <FormField
             id="firstName"
+            label="Ім’я"
             type="text"
             placeholder="Ім’я"
             required
@@ -163,6 +171,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
 
         <FormField
           id="email"
+          label="Електронна пошта"
           type="email"
           placeholder="Електронна пошта"
           required
@@ -186,6 +195,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
 
         <FormField
           id="password"
+          label="Пароль"
           type={showPassword ? "text" : "password"}
           placeholder="Пароль"
           required
@@ -224,6 +234,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
 
         <FormField
           id="confirmPassword"
+          label="Підтвердження пароля"
           type={showConfirmPassword ? "text" : "password"}
           placeholder="Підтвердіть пароль"
           required

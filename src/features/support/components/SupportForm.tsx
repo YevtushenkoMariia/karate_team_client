@@ -96,7 +96,7 @@ export default function SupportForm({ errorMessage }: SupportFormProps) {
               type="button"
               onClick={() => setCategory(value)}
               aria-pressed={category === value}
-              className={`rounded-full px-4 py-2 text-small-bold transition ${
+              className={`min-h-11 rounded-full px-4 py-2 text-small-bold transition ${
                 category === value
                   ? "bg-(--red) text-(--white)"
                   : "bg-(--grey)/40 text-(--dark-grey) hover:text-(--red)"
@@ -109,6 +109,7 @@ export default function SupportForm({ errorMessage }: SupportFormProps) {
 
         <FormField
           id="supportSubject"
+          label="Тема"
           placeholder="Коротко: що сталося"
           value={subject}
           onChange={(event) => setSubject(event.target.value)}

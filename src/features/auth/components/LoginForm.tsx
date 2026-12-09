@@ -71,6 +71,7 @@ export default function LoginForm({ onRegisterClick }: LoginFormProps) {
       <fieldset className="space-y-4" disabled={isSubmitting}>
         <FormField
           id="email"
+          label="Електронна пошта"
           type="email"
           placeholder="Електронна пошта"
           required
@@ -94,6 +95,7 @@ export default function LoginForm({ onRegisterClick }: LoginFormProps) {
 
         <FormField
           id="password"
+          label="Пароль"
           type={showPassword ? "text" : "password"}
           placeholder="Пароль"
           required

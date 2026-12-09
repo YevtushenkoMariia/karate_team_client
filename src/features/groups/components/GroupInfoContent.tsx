@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { KeyboardEvent } from "react";
 import { useParams } from "react-router-dom";
 import clsx from "clsx";
 
@@ -28,6 +29,32 @@ export default function GroupInfoContent() {
 
   const pageTitle = group?.name ?? "Група";
 
+  /**
+   * Клавіатура в tablist: стрілки переходять між вкладками по колу,
+   * Home і End — на першу й останню. Фокус іде за активною вкладкою.
+   */
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    const step =
+      event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+
+    let nextIndex: number | null = null;
+
+    if (step !== 0) {
+      const current = TABS.findIndex((tab) => tab.id === activeTab);
+      nextIndex = (current + step + TABS.length) % TABS.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = TABS.length - 1;
+    }
+
+    if (nextIndex === null) return;
+
+    event.preventDefault();
+    setActiveTab(TABS[nextIndex].id);
+    document.getElementById(`group-tab-${TABS[nextIndex].id}`)?.focus();
+  };
+
   return (
     <PageShell
       title={pageTitle}
@@ -49,36 +76,58 @@ export default function GroupInfoContent() {
           </Card>
         ) : (
           <div className="flex flex-col gap-4">
-            <div className="-mx-1 overflow-x-auto ">
-              <div className="inline-flex w-full ">
-                {TABS.map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    className={clsx(
-                      "px-4 py-2 bg-(--white) whitespace-nowrap transition-colors sm:px-6 border-b-3 border-(--white)",
-                      activeTab === tab.id
-                        ? "text-small-bold text-(--red) shadow-xs border-(--red) hover:bg-(--light-grey) hover:text-(--middle-red) hover:border-(--middle-red)"
-                        : "text-small text-(--dark-grey) hover:bg-(--light-grey) hover:text-(--medium-black) border-(--white)",
-                    )}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
+            <div className="-mx-1 overflow-x-auto">
+              <div
+                role="tablist"
+                aria-label="Розділи групи"
+                className="inline-flex w-full"
+              >
+                {TABS.map((tab) => {
+                  const isActive = activeTab === tab.id;
+
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      id={`group-tab-${tab.id}`}
+                      aria-selected={isActive}
+                      aria-controls={`group-panel-${tab.id}`}
+                      /* У tablist по вкладках ходять стрілками, тому
+                         Tab веде одразу до вмісту активної вкладки. */
+                      tabIndex={isActive ? 0 : -1}
+                      onClick={() => setActiveTab(tab.id)}
+                      onKeyDown={handleTabKeyDown}
+                      className={clsx(
+                        "min-h-11 border-b-3 bg-(--white) px-4 whitespace-nowrap transition-colors sm:px-6",
+                        isActive
+                          ? "border-(--red) text-small-bold text-(--red) hover:border-(--middle-red) hover:bg-(--light-grey) hover:text-(--middle-red)"
+                          : "border-(--white) text-small text-(--dark-grey) hover:bg-(--light-grey) hover:text-(--medium-black)",
+                      )}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {activeTab === "info" && <GroupInfoTab group={group} />}
+            <div
+              role="tabpanel"
+              id={`group-panel-${activeTab}`}
+              aria-labelledby={`group-tab-${activeTab}`}
+            >
+              {activeTab === "info" && <GroupInfoTab group={group} />}
 
-            {activeTab === "plans" && <GroupPlansTab />}
+              {activeTab === "plans" && <GroupPlansTab />}
 
-            {activeTab === "members" && (
-              <GroupMembersTab
-                groupId={group.id}
-                onShowCode={() => setActiveTab("info")}
-              />
-            )}
+              {activeTab === "members" && (
+                <GroupMembersTab
+                  groupId={group.id}
+                  onShowCode={() => setActiveTab("info")}
+                />
+              )}
+            </div>
           </div>
         )}
       </div>

@@ -24,15 +24,15 @@ export default function SettingsContent() {
           to={ROUTE_PATHS.support}
           className={getCardClassName(
             clsx(
-              "flex aspect-square w-full max-w-[200px] flex-col items-start justify-between p-5",
+              "flex w-full items-center gap-4 p-4 sm:max-w-md sm:p-5",
               "transition hover:border-(--red) hover:shadow-md",
             ),
           )}
         >
-          <span className="rounded-full bg-(--avatar-bg) p-3 text-(--red)">
+          <span className="shrink-0 rounded-full bg-(--avatar-bg) p-3 text-(--red)">
             <LifeBuoy aria-hidden="true" className="h-6 w-6" />
           </span>
-          <span>
+          <span className="min-w-0">
             <span className="block text-button text-(--black)">
               Написати в підтримку
             </span>
