@@ -84,7 +84,12 @@ export default function GroupInfoContent() {
 
             {activeTab === "plans" && <GroupPlansTab />}
 
-            {activeTab === "members" && <GroupMembersTab groupId={group.id} />}
+            {activeTab === "members" && (
+              <GroupMembersTab
+                groupId={group.id}
+                onShowCode={() => setActiveTab("info")}
+              />
+            )}
           </div>
         )}
       </div>

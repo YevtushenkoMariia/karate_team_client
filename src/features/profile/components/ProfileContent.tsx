@@ -104,7 +104,7 @@ export default function ProfileContent() {
       {isEditing && (
         <div className="flex justify-end gap-3 px-4 pb-4">
           <Button
-            variant="primary"
+            variant="ghost"
             icon={<Undo2 className="h-4 w-4" />}
             onClick={handleCancel}
             disabled={saveProfileMutation.isPending}
@@ -112,7 +112,7 @@ export default function ProfileContent() {
             Скасувати
           </Button>
           <Button
-            variant="secondary"
+            variant="primary"
             icon={<Check className="h-4 w-4" />}
             onClick={() => {
               void handleSave();

@@ -138,7 +138,7 @@ export default function LoginForm({ onRegisterClick }: LoginFormProps) {
         </Button>
 
         <p className="text-center text-(--dark-grey) text-small">
-          Не маєш профілю?{" "}
+          Не маєте профілю?{" "}
           <button
             type="button"
             onClick={onRegisterClick}

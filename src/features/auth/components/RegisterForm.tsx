@@ -270,7 +270,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
         </Button>
 
         <p className="text-center text-small text-(--dark-grey)">
-          Вже маєш акаунт?{" "}
+          Вже маєте акаунт?{" "}
           <button
             type="button"
             onClick={onLoginClick}

@@ -1,8 +1,9 @@
-import { UserPlus } from "lucide-react";
+import { UserPlus, Users } from "lucide-react";
 import { useState } from "react";
 
 import { useAuth } from "@/features/auth";
 import Button from "@/shared/components/Button";
+import EmptyState from "@/shared/components/EmptyState";
 import ErrorState from "@/shared/components/ErrorState";
 import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
@@ -43,13 +44,22 @@ export default function GroupContent() {
           ))}
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center p-8">
-          <p className="text-body text-(--dark-grey)">
-            {user?.role === "SPORTSMAN"
-              ? MESSAGES.empty.groups
-              : MESSAGES.empty.groupsWithCreate}
-          </p>
-        </div>
+        <EmptyState
+          icon={Users}
+          message={MESSAGES.empty.groups}
+          hint={
+            user?.role === "SPORTSMAN"
+              ? MESSAGES.empty.groupsHintSportsman
+              : MESSAGES.empty.groupsHintCoach
+          }
+        >
+          <Button
+            icon={<UserPlus size={18} />}
+            onClick={() => setIsJoinOpen(true)}
+          >
+            {MESSAGES.empty.joinByCode}
+          </Button>
+        </EmptyState>
       )}
 
       <JoinGroupModal open={isJoinOpen} onClose={() => setIsJoinOpen(false)} />
