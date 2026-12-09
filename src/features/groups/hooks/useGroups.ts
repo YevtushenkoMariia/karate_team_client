@@ -4,7 +4,7 @@ import { useAuth } from "@/features/auth";
 import type { Id } from "@/shared/domain";
 
 import { groupService } from "../services/groups.service";
-import type { JoinGroupRequest } from "../types/groups.types";
+import type { GroupData, JoinGroupRequest } from "../types/groups.types";
 
 /**
  * У ключах кешу лишається id користувача: сервер віддає групи
@@ -44,11 +44,21 @@ export function useGroups() {
 export function useGroup(groupId: Id | undefined) {
   const { user } = useAuth();
   const userId = user?.id;
+  const queryClient = useQueryClient();
 
-  return useQuery({
+  return useQuery<GroupData | null>({
     queryKey: groupKeys.detail(userId, groupId),
     queryFn: ({ signal }) => groupService.getGroup(groupId, signal),
     enabled: Boolean(userId && groupId),
+    /**
+     * Перехід зі списку груп показує назву одразу: вона вже є в кеші
+     * списку. Запит усе одно йде — список не знає всіх полів групи, —
+     * тому `isPlaceholderData` відрізняє назву з кешу від повних даних.
+     */
+    placeholderData: () =>
+      queryClient
+        .getQueryData<GroupData[]>(groupKeys.list(userId))
+        ?.find((group) => group.id === groupId),
   });
 }
 

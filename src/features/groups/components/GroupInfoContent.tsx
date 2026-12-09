@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { useParams } from "react-router-dom";
 import clsx from "clsx";
 
 import Card from "@/shared/components/Card";
 import ErrorState from "@/shared/components/ErrorState";
+import PageShell from "@/shared/components/PageShell";
 import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import Skeleton, { SkeletonScreen } from "@/shared/components/Skeleton";
@@ -18,7 +18,6 @@ import GroupPlansTab from "./groupTabs/GroupPlansTab";
 
 export default function GroupInfoContent() {
   const { groupId } = useParams();
-  const navigate = useNavigate();
 
   const groupQuery = useGroup(groupId);
   const group = groupQuery.data ?? null;
@@ -30,23 +29,13 @@ export default function GroupInfoContent() {
   const pageTitle = group?.name ?? "Група";
 
   return (
-    <div>
-      <h1 className="mt-3 text-page-title">
-        {groupQuery.isLoading ? "Завантаження..." : pageTitle}
-      </h1>
-
-      <button
-        type="button"
-        onClick={() => navigate("/groups")}
-        className="inline-flex items-center gap-2 rounded-xl pl-2 pr-4 py-2 
-          text-small text-(--dark-grey) transition-colors
-          hover:bg-(--hover-nav-bg) hover:text-(--black)"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        До груп
-      </button>
-
-      <div className="mt-2 pb-8">
+    <PageShell
+      title={pageTitle}
+      backTo="/groups"
+      backLabel="До груп"
+      isTitleLoading={groupQuery.isLoading}
+    >
+      <div className="pb-8">
         {groupQuery.isLoading ? (
           <GroupInfoSkeleton />
         ) : !group ? (
@@ -93,7 +82,7 @@ export default function GroupInfoContent() {
           </div>
         )}
       </div>
-    </div>
+    </PageShell>
   );
 }
 
