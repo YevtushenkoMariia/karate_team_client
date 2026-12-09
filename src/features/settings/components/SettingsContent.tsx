@@ -3,6 +3,7 @@ import { LifeBuoy, LogOut } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "@/features/auth";
+import Button from "@/shared/components/Button";
 import { getCardClassName } from "@/shared/components/cardStyles";
 import { ROUTE_PATHS } from "@/shared/constants/routes";
 
@@ -44,17 +45,12 @@ export default function SettingsContent() {
 
       <section className="space-y-3">
         <h2 className="text-section-title text-(--black)">Акаунт</h2>
-        <button
-          type="button"
-          className={clsx(
-            "inline-flex items-center gap-2 rounded-full bg-(--red) px-8 py-2",
-            "text-button text-(--white) transition hover:bg-(--middle-red)",
-          )}
+        <Button
+          icon={<LogOut aria-hidden="true" className="h-4 w-4" />}
           onClick={handleLogout}
         >
-          <LogOut className="h-4 w-4" />
           Вийти
-        </button>
+        </Button>
       </section>
     </div>
   );

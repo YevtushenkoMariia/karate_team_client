@@ -1,10 +1,11 @@
-import clsx from "clsx";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 import Spinner from "./Spinner";
-
-type ButtonVariant = "primary" | "secondary" | "ghost" | "outline";
-type ButtonSize = "md" | "sm";
+import {
+  getButtonClassName,
+  type ButtonSize,
+  type ButtonVariant,
+} from "./buttonStyles";
 
 type ButtonProps = {
   variant?: ButtonVariant;
@@ -16,18 +17,6 @@ type ButtonProps = {
   loadingLabel?: ReactNode;
   children: ReactNode;
 } & ButtonHTMLAttributes<HTMLButtonElement>;
-
-const VARIANT_CLASSNAMES: Record<ButtonVariant, string> = {
-  primary: "bg-(--red) text-(--white) hover:bg-(--middle-red)",
-  secondary: "bg-(--green) text-(--white) hover:opacity-90",
-  ghost: "text-(--dark-grey) hover:bg-(--hover-nav-bg) hover:text-(--black)",
-  outline: "border-2 border-(--grey) text-(--green) hover:bg-(--avatar-bg)",
-};
-
-const SIZE_CLASSNAMES: Record<ButtonSize, string> = {
-  md: "px-5 py-2.5",
-  sm: "px-4 py-2",
-};
 
 /** Кнопка зі спільними стилями проєкту. */
 export default function Button({
@@ -45,15 +34,9 @@ export default function Button({
   return (
     <button
       type={type}
-      disabled={disabled ?? isLoading}
+      disabled={disabled || isLoading}
       aria-busy={isLoading || undefined}
-      className={clsx(
-        "inline-flex items-center justify-center gap-2 rounded-full text-button",
-        "transition disabled:cursor-not-allowed disabled:opacity-60",
-        VARIANT_CLASSNAMES[variant],
-        SIZE_CLASSNAMES[size],
-        className,
-      )}
+      className={getButtonClassName({ variant, size, className })}
       {...rest}
     >
       {isLoading ? <Spinner /> : icon}

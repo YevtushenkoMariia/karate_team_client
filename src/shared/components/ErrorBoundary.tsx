@@ -9,6 +9,9 @@ import {
   collectDiagnostics,
 } from "../utils/support";
 
+import Button from "./Button";
+import { getButtonClassName } from "./buttonStyles";
+
 type ErrorBoundaryProps = {
   children: ReactNode;
   /** Зміна цього значення (напр. маршруту) скидає помилку. */
@@ -83,17 +86,11 @@ export default class ErrorBoundary extends Component<
         <h2 className="text-section-title text-(--black)">Щось пішло не так</h2>
         <p className="text-body text-(--dark-grey)">{MESSAGES.errors.render}</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={this.handleRetry}
-            className="rounded-full bg-(--red) px-5 py-2.5 text-button text-(--white) transition hover:bg-(--middle-red)"
-          >
-            {MESSAGES.retry}
-          </button>
+          <Button onClick={this.handleRetry}>{MESSAGES.retry}</Button>
           {this.supportMailto && (
             <a
               href={this.supportMailto}
-              className="rounded-full border-2 border-(--grey) px-5 py-2.5 text-button text-(--green) transition hover:bg-(--avatar-bg)"
+              className={getButtonClassName({ variant: "outline" })}
             >
               Написати в підтримку
             </a>

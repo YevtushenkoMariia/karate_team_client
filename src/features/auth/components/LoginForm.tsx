@@ -4,7 +4,7 @@ import { User, Lock, EyeIcon, EyeOffIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import FormField from "@/shared/components/FormField";
-import Spinner from "@/shared/components/Spinner";
+import Button from "@/shared/components/Button";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import { useToast } from "@/shared/hooks/useToast";
 
@@ -128,14 +128,14 @@ export default function LoginForm({ onRegisterClick }: LoginFormProps) {
           }
         />
 
-        <button
+        <Button
           type="submit"
-          aria-busy={isSubmitting || undefined}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-(--red) text-button text-(--white) transition hover:bg-(--middle-red) disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:bg-(--red)"
+          className="h-12 w-full"
+          isLoading={isSubmitting}
+          loadingLabel="Входимо…"
         >
-          {isSubmitting && <Spinner />}
-          {isSubmitting ? "Входимо…" : "Увійти"}
-        </button>
+          Увійти
+        </Button>
 
         <p className="text-center text-(--dark-grey) text-small">
           Не маєш профілю?{" "}

@@ -9,8 +9,8 @@ import {
 } from "react";
 
 import { useAuth } from "@/features/auth";
+import Button from "@/shared/components/Button";
 import FormField from "@/shared/components/FormField";
-import Spinner from "@/shared/components/Spinner";
 import { removeTrailingPeriod } from "@/shared/utils/errorMessage";
 
 import { useJoinGroup } from "../hooks/useGroups";
@@ -146,23 +146,20 @@ export default function JoinGroupModal({ open, onClose }: JoinGroupModalProps) {
         {error && <p className="text-small-bold text-(--red)">{error}</p>}
 
         <div className="flex justify-end gap-3 pt-2">
-          <button
-            type="button"
+          <Button
+            variant="ghost"
             onClick={closeModal}
             disabled={joinGroupMutation.isPending}
-            className="rounded-full px-5 py-2.5 text-button text-(--dark-grey) transition-colors hover:bg-(--hover-nav-bg) hover:text-(--black)"
           >
             Скасувати
-          </button>
-          <button
+          </Button>
+          <Button
             type="submit"
-            disabled={joinGroupMutation.isPending}
-            aria-busy={joinGroupMutation.isPending || undefined}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-(--red) px-5 py-2.5 text-button text-(--white) transition hover:bg-(--middle-red) disabled:opacity-60"
+            isLoading={joinGroupMutation.isPending}
+            loadingLabel="Приєднання…"
           >
-            {joinGroupMutation.isPending && <Spinner />}
-            {joinGroupMutation.isPending ? "Приєднання…" : "Приєднатися"}
-          </button>
+            Приєднатися
+          </Button>
         </div>
       </form>
     </dialog>
