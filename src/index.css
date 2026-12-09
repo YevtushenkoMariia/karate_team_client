@@ -128,6 +128,12 @@
 }
 
 @layer components {
+  /* Великі числа: код помилки, згодом — час тренування на головній.
+     Колір задає місце використання, бо він щоразу інший. */
+  .text-display {
+    @apply font-heading text-6xl font-bold;
+  }
+
   .text-page-title {
     @apply font-heading text-2xl font-bold text-(--black) sm:text-3xl;
   }
@@ -174,5 +180,11 @@
 
   .text-nav {
     @apply font-body text-sm font-bold text-(--dark-grey);
+  }
+
+  /* Напис бренду в шапці й меню. Великі літери тут — частина логотипа,
+     а не оформлення підписів. */
+  .text-wordmark {
+    @apply font-heading text-sm font-bold tracking-wide text-(--black) uppercase;
   }
 }

@@ -14,9 +14,13 @@ type AvatarProps = {
   className?: string;
 };
 
+/**
+ * Розмір ініціалів прив'язаний до діаметра кола, тому тут самі лише
+ * розміри: шрифт і товщину задає сам компонент, колір — пара токенів.
+ */
 const SIZE_CLASSNAMES: Record<AvatarSize, string> = {
   sm: "h-9 w-9 text-sm",
-  md: "h-16 w-16 text-section-title",
+  md: "h-16 w-16 text-xl",
   lg: "h-20 w-20 text-[28px]",
   xl: "h-28 w-28 text-4xl",
 };

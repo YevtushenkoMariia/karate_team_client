@@ -101,7 +101,7 @@ export default function UiIdentity() {
         <Card className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7 lg:gap-10 lg:p-8">
           <div className="max-w-2xl">
             <p className="text-xs font-bold tracking-[0.18em] text-(--red) uppercase">
-              Kata Team · інтерфейс
+              Karate Team · інтерфейс
             </p>
             <p className="mt-3 text-body">
               Каталог наявних візуальних рішень: кольорів, шрифтів, станів
@@ -171,6 +171,12 @@ export default function UiIdentity() {
         >
           <Card className="divide-y divide-(--grey) p-4 sm:p-6">
             <div className="pb-5">
+              <p className="text-display text-(--red)">404</p>
+              <p className="mt-2 text-xs text-(--dark-grey)">
+                Великі числа · Montserrat · 60 px · bold · колір від місця
+              </p>
+            </div>
+            <div className="py-5">
               <p className="text-page-title">Заголовок сторінки</p>
               <p className="mt-2 text-xs text-(--dark-grey)">
                 Montserrat · 24 px, від 640 px — 30 px · bold
@@ -207,6 +213,12 @@ export default function UiIdentity() {
                 <p className="text-button text-(--black)">Текст кнопки</p>
                 <p className="mt-1 text-xs text-(--dark-grey)">
                   16 px · semibold
+                </p>
+              </div>
+              <div>
+                <p className="text-wordmark">Karate Team</p>
+                <p className="mt-1 text-xs text-(--dark-grey)">
+                  Напис бренду · 14 px · bold
                 </p>
               </div>
             </div>

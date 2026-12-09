@@ -43,10 +43,8 @@ export default function Header({
           onClick={handleGoHome}
           className="flex items-center gap-2.5 lg:hidden"
         >
-          <img src={logo} alt="Kata Team" className="h-8 w-8 rounded-full" />
-          <span className="font-heading text-small-bold text-(--black) uppercase">
-            Kata Team
-          </span>
+          <img src={logo} alt="Karate Team" className="h-8 w-8 rounded-full" />
+          <span className="text-wordmark">Karate Team</span>
         </button>
       </div>
 

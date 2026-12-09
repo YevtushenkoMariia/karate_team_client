@@ -56,7 +56,7 @@ export default function NavigationSideBar({
           >
             <img
               src={logo}
-              alt="Kata Team"
+              alt="Karate Team"
               className="h-10 w-10 rounded-full"
             />
           </button>
@@ -73,12 +73,10 @@ export default function NavigationSideBar({
           >
             <img
               src={logo}
-              alt="Kata Team"
+              alt="Karate Team"
               className="h-10 w-10 shrink-0 rounded-full"
             />
-            <span className="truncate font-heading text-sm font-bold tracking-wide text-(--black) uppercase">
-              Kata Team
-            </span>
+            <span className="truncate text-wordmark">Karate Team</span>
           </Link>
         )}
 

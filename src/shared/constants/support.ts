@@ -8,7 +8,7 @@ export const SUPPORT_EMAIL = String(
 ).trim();
 
 /** Префікс теми листа, щоб звернення не губилися в скриньці. */
-export const SUPPORT_SUBJECT_PREFIX = "KARATE TEAM";
+export const SUPPORT_SUBJECT_PREFIX = "Karate Team";
 
 /**
  * Довгі mailto-посилання частина поштових клієнтів обрізає,
