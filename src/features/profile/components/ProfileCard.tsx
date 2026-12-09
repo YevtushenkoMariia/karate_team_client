@@ -3,6 +3,7 @@ import { Pencil } from "lucide-react";
 
 import Avatar from "@/shared/components/Avatar";
 import Button from "@/shared/components/Button";
+import Card from "@/shared/components/Card";
 import { userFormatter } from "@/shared/utils/profile";
 
 import type { ProfileDraft } from "../types/profile.types";
@@ -40,9 +41,10 @@ export default function ProfileCard({
   const roleLabel = userFormatter.GetRoleLabel(role);
 
   return (
-    <div
+    <Card
       className={clsx(
-        "flex flex-col rounded-[20px] border-4 border-(--light-green) bg-(--white) px-8 py-8 shadow-md",
+        // Зелена рамка відрізняє картку самого користувача від списків полів.
+        "flex flex-col border-(--light-green) px-8 py-8",
         "col-span-1 gap-4 md:col-span-2 md:flex-row md:items-center md:gap-8",
         "lg:col-span-1 lg:flex-col lg:items-stretch lg:gap-4",
       )}
@@ -102,6 +104,6 @@ export default function ProfileCard({
           </dl>
         )}
       </div>
-    </div>
+    </Card>
   );
 }

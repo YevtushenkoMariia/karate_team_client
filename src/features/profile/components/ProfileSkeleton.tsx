@@ -1,5 +1,6 @@
 import clsx from "clsx";
 
+import Card from "@/shared/components/Card";
 import Skeleton, { SkeletonScreen } from "@/shared/components/Skeleton";
 
 const LIST_COUNT = 2;
@@ -15,10 +16,9 @@ export default function ProfileSkeleton() {
         "md:grid-cols-2 md:gap-4 lg:grid-cols-3 lg:gap-6",
       )}
     >
-      <div
+      <Card
         className={clsx(
-          "flex flex-col items-center gap-4 rounded-[20px] border-4",
-          "border-(--light-green) bg-(--white) px-8 py-8 shadow-md",
+          "flex flex-col items-center gap-4 border-(--light-green) px-8 py-8",
           "col-span-1 md:col-span-2 lg:col-span-1",
         )}
       >
@@ -26,23 +26,17 @@ export default function ProfileSkeleton() {
         <Skeleton className="h-5 w-40 rounded-full" />
         <Skeleton className="h-4 w-24 rounded-full" />
         <Skeleton className="h-10 w-full rounded-full" />
-      </div>
+      </Card>
 
       {Array.from({ length: LIST_COUNT }, (_, listIndex) => (
-        <div
-          key={listIndex}
-          className={clsx(
-            "flex h-full flex-col gap-5 rounded-[20px]",
-            "bg-(--white) px-8 py-6 shadow-md",
-          )}
-        >
+        <Card key={listIndex} className="flex h-full flex-col gap-5 px-8 py-6">
           {Array.from({ length: ROWS_PER_LIST }, (_, rowIndex) => (
             <div key={rowIndex} className="flex flex-col gap-2">
               <Skeleton className="h-3 w-28 rounded-full" />
               <Skeleton className="h-4 w-44 rounded-full" />
             </div>
           ))}
-        </div>
+        </Card>
       ))}
     </SkeletonScreen>
   );

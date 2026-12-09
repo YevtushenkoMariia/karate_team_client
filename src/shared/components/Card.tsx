@@ -1,20 +1,15 @@
-import clsx from "clsx";
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
+
+import { getCardClassName } from "./cardStyles";
 
 type CardProps = {
   children: ReactNode;
-  className?: string;
-};
+} & HTMLAttributes<HTMLDivElement>;
 
 /** Біла картка з рамкою й тінню — базовий контейнер списків і блоків. */
-export default function Card({ children, className }: CardProps) {
+export default function Card({ children, className, ...rest }: CardProps) {
   return (
-    <div
-      className={clsx(
-        "rounded-[20px] border-2 border-(--grey) bg-(--white) shadow-xs",
-        className,
-      )}
-    >
+    <div className={getCardClassName(className)} {...rest}>
       {children}
     </div>
   );

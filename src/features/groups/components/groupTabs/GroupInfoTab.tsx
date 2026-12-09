@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Check, Copy, UserRound, Users } from "lucide-react";
-import clsx from "clsx";
 
 import { formatMembersCount } from "@/shared/utils/dataFormatter";
 import Avatar from "@/shared/components/Avatar";
+import Card from "@/shared/components/Card";
 import { userFormatter } from "@/shared/utils/profile";
 
 import type { GroupData } from "../../types/groups.types";
@@ -33,12 +33,7 @@ export default function GroupInfoTab({ group }: GroupInfoTabProps) {
   };
 
   return (
-    <div
-      className={clsx(
-        "rounded-[20px] border-2 border-(--grey) bg-(--white) shadow-xs",
-        "flex min-w-0 flex-col gap-4 p-4 md:flex-row md:items-center md:gap-8",
-      )}
-    >
+    <Card className="flex min-w-0 flex-col gap-4 p-4 md:flex-row md:items-center md:gap-8">
       <Avatar
         name={group.name}
         surname={group.author?.surname}
@@ -86,6 +81,6 @@ export default function GroupInfoTab({ group }: GroupInfoTabProps) {
           </button>
         </div>
       </div>
-    </div>
+    </Card>
   );
 }

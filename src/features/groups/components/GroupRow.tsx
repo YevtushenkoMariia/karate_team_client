@@ -2,6 +2,7 @@ import { UserRound, Users } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import Avatar from "@/shared/components/Avatar";
+import Card from "@/shared/components/Card";
 import { formatMembersCount } from "@/shared/utils/dataFormatter";
 import { userFormatter } from "@/shared/utils/profile";
 
@@ -19,7 +20,7 @@ export default function GroupRow({ groupData }: GroupRowProps) {
   );
 
   return (
-    <div
+    <Card
       role="button"
       tabIndex={0}
       onClick={() => navigate(`/groups/${groupData.id}`)}
@@ -30,17 +31,14 @@ export default function GroupRow({ groupData }: GroupRowProps) {
         }
       }}
       className="
-      group w-full rounded-[20px]
-      border-2 border-(--grey)
-      bg-(--white) p-4 shadow-xs
+      group w-full cursor-pointer p-4
       transition-all duration-200
       hover:-translate-y-0.5
-      hover:border-(--light-grey)
+      hover:border-(--red)
       hover:shadow-md
       active:scale-[0.99]
       motion-reduce:hover:translate-y-0
       motion-reduce:active:scale-100
-      cursor-pointer
       "
     >
       <div className="flex items-center justify-between gap-4">
@@ -80,6 +78,6 @@ export default function GroupRow({ groupData }: GroupRowProps) {
           </div>
         </div>
       </div>
-    </div>
+    </Card>
   );
 }

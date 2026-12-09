@@ -5,6 +5,7 @@ import {
   type Id,
   type LocationOption,
 } from "@/shared/domain";
+import { getCardClassName } from "@/shared/components/cardStyles";
 import { MESSAGES } from "@/shared/constants/messages";
 
 import type {
@@ -67,8 +68,9 @@ export default function ProfileEditForm({
     onFieldChange(field, options.find((option) => option.id === id) ?? null);
   };
 
-  const listClassName =
-    "flex h-full flex-col divide-y divide-(--grey) rounded-[20px] bg-(--white) px-8 py-6 shadow-md";
+  const listClassName = getCardClassName(
+    "flex h-full flex-col divide-y divide-(--grey) px-8 py-6",
+  );
 
   const clubField = (
     <FieldRow label="Клуб" fieldId="profile-club">

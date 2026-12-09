@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import clsx from "clsx";
 
+import Card from "@/shared/components/Card";
 import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import Skeleton, { SkeletonScreen } from "@/shared/components/Skeleton";
@@ -13,9 +14,6 @@ import { useGroup } from "../hooks/useGroups";
 import GroupInfoTab from "./groupTabs/GroupInfoTab";
 import GroupMembersTab from "./groupTabs/GroupMembersTab";
 import GroupPlansTab from "./groupTabs/GroupPlansTab";
-
-const CARD_CLASSNAME =
-  "rounded-[20px] border-2 border-(--grey) bg-(--white) shadow-xs";
 
 export default function GroupInfoContent() {
   const { groupId } = useParams();
@@ -51,7 +49,7 @@ export default function GroupInfoContent() {
         {groupQuery.isLoading ? (
           <GroupInfoSkeleton />
         ) : !group ? (
-          <div className={clsx(CARD_CLASSNAME, "px-5 py-12 text-center")}>
+          <Card className="px-5 py-12 text-center">
             <p className="text-body text-(--red)">{errorMessage}</p>
             {groupQuery.isError && (
               <button
@@ -62,7 +60,7 @@ export default function GroupInfoContent() {
                 {MESSAGES.retry}
               </button>
             )}
-          </div>
+          </Card>
         ) : (
           <div className="flex flex-col gap-4">
             <div className="-mx-1 overflow-x-auto ">
@@ -87,7 +85,7 @@ export default function GroupInfoContent() {
 
             {activeTab === "info" && <GroupInfoTab group={group} />}
 
-            {activeTab === "plans" && <GroupPlansTab groupId={group.id} />}
+            {activeTab === "plans" && <GroupPlansTab />}
 
             {activeTab === "members" && <GroupMembersTab groupId={group.id} />}
           </div>
@@ -104,15 +102,13 @@ function GroupInfoSkeleton() {
       className="flex flex-col gap-4"
     >
       <Skeleton className="h-11 w-full max-w-[320px] rounded-full" />
-      <div
-        className={clsx(CARD_CLASSNAME, "flex items-center gap-4 p-5 sm:p-6")}
-      >
+      <Card className="flex items-center gap-4 p-5 sm:p-6">
         <Skeleton className="h-20 w-20 shrink-0 rounded-full" />
         <div className="flex flex-col gap-3">
           <Skeleton className="h-4 w-40 rounded-full" />
           <Skeleton className="h-4 w-28 rounded-full" />
         </div>
-      </div>
+      </Card>
     </SkeletonScreen>
   );
 }

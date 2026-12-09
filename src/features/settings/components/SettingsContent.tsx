@@ -3,6 +3,7 @@ import { LifeBuoy, LogOut } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "@/features/auth";
+import { getCardClassName } from "@/shared/components/cardStyles";
 import { ROUTE_PATHS } from "@/shared/constants/routes";
 
 export default function SettingsContent() {
@@ -20,10 +21,11 @@ export default function SettingsContent() {
         <h2 className="text-section-title text-(--black)">Допомога</h2>
         <Link
           to={ROUTE_PATHS.support}
-          className={clsx(
-            "flex aspect-square w-full max-w-[200px] flex-col items-start justify-between",
-            "rounded-[20px] border-2 border-(--grey) bg-(--white) p-5 shadow-xs",
-            "transition hover:border-(--red) hover:shadow-md",
+          className={getCardClassName(
+            clsx(
+              "flex aspect-square w-full max-w-[200px] flex-col items-start justify-between p-5",
+              "transition hover:border-(--red) hover:shadow-md",
+            ),
           )}
         >
           <span className="rounded-full bg-(--avatar-bg) p-3 text-(--red)">
