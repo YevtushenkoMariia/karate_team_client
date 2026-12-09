@@ -44,6 +44,8 @@ export default function LoginForm({ onRegisterClick }: LoginFormProps) {
       });
 
       login(session);
+      // Блок не знімаємо: форма лишається на екрані ще мить до переходу,
+      // і тап, що стояв у черзі, встигав відправити запит входу вдруге.
       navigate("/home");
     } catch (error) {
       const errors = getAuthFieldErrors(error);
@@ -58,7 +60,7 @@ export default function LoginForm({ onRegisterClick }: LoginFormProps) {
           ),
         );
       }
-    } finally {
+
       setIsSubmitting(false);
     }
   };

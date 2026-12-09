@@ -62,6 +62,8 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
       });
 
       login(session);
+      // Блок не знімаємо: форма лишається на екрані ще мить до переходу,
+      // і тап, що стояв у черзі, встигав відправити запит реєстрації вдруге.
       navigate("/home");
     } catch (error) {
       const errors = getAuthFieldErrors(error);
@@ -76,7 +78,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           ),
         );
       }
-    } finally {
+
       setIsSubmitting(false);
     }
   };
