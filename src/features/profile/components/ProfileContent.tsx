@@ -10,6 +10,7 @@ import { useToast } from "@/shared/hooks/useToast";
 
 import {
   getGeneralInfoItems,
+  getKarateLevel,
   getRoleSpecificItems,
 } from "../utils/profileInfoItems";
 import { toProfileFormValues } from "../utils/profile.mapper";
@@ -78,6 +79,7 @@ export default function ProfileContent() {
           name={userData?.name}
           surname={userData?.surname}
           role={userData?.role}
+          karateLevel={getKarateLevel(userData)}
           isEditing={isEditing}
           draft={draft}
           onFieldChange={setField}

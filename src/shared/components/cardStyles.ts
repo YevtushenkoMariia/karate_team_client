@@ -6,7 +6,7 @@ import clsx from "clsx";
  */
 export function getCardClassName(className?: string) {
   return clsx(
-    "rounded-[20px] border-2 border-(--grey) bg-(--white) shadow-xs",
+    "rounded-[20px] border-2 border-(--grey) bg-(--white)",
     className,
   );
 }

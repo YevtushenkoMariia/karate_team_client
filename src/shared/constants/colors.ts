@@ -15,3 +15,12 @@ export const AVATAR_COLORS: readonly AvatarColor[] = [
   { background: "var(--pink)", color: "var(--black)" }, // 9,3:1
   { background: "var(--grey)", color: "var(--green)" }, // 5,4:1
 ];
+
+/**
+ * Позначка не-людини: група, клуб, розділ. Колір там нічого не означає,
+ * тому він один для всіх — а різнобарвність лишається людям.
+ */
+export const NEUTRAL_AVATAR_COLOR: AvatarColor = {
+  background: "var(--light-grey)",
+  color: "var(--medium-black)",
+};

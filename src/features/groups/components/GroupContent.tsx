@@ -26,7 +26,7 @@ export default function GroupContent() {
           icon={<UserPlus size={18} />}
           onClick={() => setIsJoinOpen(true)}
         >
-          Приєднатися
+          {MESSAGES.empty.join}
         </Button>
       </div>
 
@@ -57,7 +57,7 @@ export default function GroupContent() {
             icon={<UserPlus size={18} />}
             onClick={() => setIsJoinOpen(true)}
           >
-            {MESSAGES.empty.joinByCode}
+            {MESSAGES.empty.join}
           </Button>
         </EmptyState>
       )}

@@ -4,6 +4,7 @@ import {
   karateLevelConvertor,
   sportsmanStatusConvertor,
 } from "@/shared/domain";
+import type { KarateLevel } from "@/shared/domain";
 
 import type { Profile, ProfileCoachRef } from "../types/profile.types";
 
@@ -42,6 +43,15 @@ export function getGeneralInfoItems(
     },
     { label: "Місто", value: city?.name ?? EMPTY },
   ];
+}
+
+/** Ранг профілю, якщо роль його має. У адміністратора рангу немає. */
+export function getKarateLevel(profile: Profile | null): KarateLevel | null {
+  if (profile?.role === "SPORTSMAN" || profile?.role === "COACH") {
+    return profile.karate_level;
+  }
+
+  return null;
 }
 
 /** Поля, які залежать від ролі. */

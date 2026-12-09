@@ -4,6 +4,8 @@ import { Pencil } from "lucide-react";
 import Avatar from "@/shared/components/Avatar";
 import Button from "@/shared/components/Button";
 import Card from "@/shared/components/Card";
+import KarateLevelBadge from "@/shared/components/KarateLevelBadge";
+import type { KarateLevel } from "@/shared/domain";
 import { userFormatter } from "@/shared/utils/profile";
 
 import type { ProfileDraft } from "../types/profile.types";
@@ -16,6 +18,8 @@ type ProfileCardProps = {
   name: string | undefined;
   surname: string | undefined;
   role: ProfileDraft["role"];
+  /** Ранг: показуємо знаком, коли він заповнений. */
+  karateLevel: KarateLevel | null;
   isEditing: boolean;
   draft: ProfileDraft;
   onFieldChange: (field: string, value: ProfileFieldValue) => void;
@@ -27,6 +31,7 @@ export default function ProfileCard({
   name,
   surname,
   role,
+  karateLevel,
   isEditing,
   draft,
   onFieldChange,
@@ -60,7 +65,10 @@ export default function ProfileCard({
               <h2 className="text-section-title text-(--black)">
                 {displayName}
               </h2>
-              <p className="text-small text-(--dark-grey)">{roleLabel}</p>
+              <div className="mt-1 flex flex-wrap items-center justify-center gap-2 md:justify-start">
+                <p className="text-small text-(--dark-grey)">{roleLabel}</p>
+                <KarateLevelBadge level={karateLevel} />
+              </div>
             </div>
 
             <Button

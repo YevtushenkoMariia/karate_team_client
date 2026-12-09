@@ -25,7 +25,7 @@ export default function SettingsContent() {
           className={getCardClassName(
             clsx(
               "flex w-full items-center gap-4 p-4 sm:max-w-md sm:p-5",
-              "transition hover:border-(--red) hover:shadow-md",
+              "transition-colors hover:border-(--red)",
             ),
           )}
         >

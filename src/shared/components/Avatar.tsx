@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import { User } from "lucide-react";
 
+import { NEUTRAL_AVATAR_COLOR } from "../constants/colors";
 import { userFormatter } from "../utils/profile";
 
 type AvatarSize = "sm" | "md" | "lg" | "xl";
@@ -10,6 +11,8 @@ type AvatarProps = {
   surname?: string | null;
   /** Колір беремо з цього рядка, якщо потрібен інший, ніж від літер. */
   colorSeed?: string;
+  /** Позначка не-людини (група, клуб): один спокійний колір для всіх. */
+  neutral?: boolean;
   size?: AvatarSize;
   className?: string;
 };
@@ -30,13 +33,14 @@ export default function Avatar({
   name,
   surname,
   colorSeed,
+  neutral = false,
   size = "md",
   className,
 }: AvatarProps) {
   const letters = userFormatter.GetAvatarLetter(name, surname);
-  const { background, color } = userFormatter.getAvatarColor(
-    colorSeed ?? letters,
-  );
+  const { background, color } = neutral
+    ? NEUTRAL_AVATAR_COLOR
+    : userFormatter.getAvatarColor(colorSeed ?? letters);
 
   return (
     <div

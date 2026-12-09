@@ -10,6 +10,7 @@ import {
 
 import { useAuth } from "@/features/auth";
 import Button from "@/shared/components/Button";
+import { MESSAGES } from "@/shared/constants/messages";
 import FormField from "@/shared/components/FormField";
 import { removeTrailingPeriod } from "@/shared/utils/errorMessage";
 
@@ -145,7 +146,7 @@ export default function JoinGroupModal({ open, onClose }: JoinGroupModalProps) {
 
         {error && <p className="text-small-bold text-(--red)">{error}</p>}
 
-        <div className="flex justify-end gap-3 pt-2">
+        <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
           <Button
             variant="ghost"
             onClick={closeModal}
@@ -158,7 +159,7 @@ export default function JoinGroupModal({ open, onClose }: JoinGroupModalProps) {
             isLoading={joinGroupMutation.isPending}
             loadingLabel="Приєднання…"
           >
-            Приєднатися
+            {MESSAGES.empty.join}
           </Button>
         </div>
       </form>

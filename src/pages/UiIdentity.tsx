@@ -59,29 +59,22 @@ const ICONS = [
 
 function Section({
   id,
-  number,
   title,
   description,
   children,
 }: {
   id: string;
-  number: string;
   title: string;
   description: string;
   children: React.ReactNode;
 }) {
   return (
     <section aria-labelledby={`${id}-title`} className="space-y-4">
-      <div className="flex items-start gap-3">
-        <span className="mt-1 font-mono text-xs font-semibold text-(--red)">
-          {number}
-        </span>
-        <div>
-          <h2 id={`${id}-title`} className="text-section-title">
-            {title}
-          </h2>
-          <p className="mt-1 text-small text-(--dark-grey)">{description}</p>
-        </div>
+      <div>
+        <h2 id={`${id}-title`} className="text-section-title">
+          {title}
+        </h2>
+        <p className="mt-1 text-small text-(--dark-grey)">{description}</p>
       </div>
       {children}
     </section>
@@ -96,12 +89,12 @@ export default function UiIdentity() {
   const [isToggleSelected, setIsToggleSelected] = useState(true);
 
   return (
-    <PageShell title="UI Identity List">
+    <PageShell title="Елементи інтерфейсу">
       <div className="mx-auto max-w-[1440px] space-y-10">
         <Card className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7 lg:gap-10 lg:p-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold tracking-[0.18em] text-(--red) uppercase">
-              Karate Team · інтерфейс
+            <p className="text-small-bold text-(--red)">
+              Інтерфейс Karate Team
             </p>
             <p className="mt-3 text-body">
               Каталог наявних візуальних рішень: кольорів, шрифтів, станів
@@ -111,13 +104,12 @@ export default function UiIdentity() {
           </div>
           <span className="inline-flex w-fit items-center gap-2 rounded-full bg-(--super-light-green) px-4 py-2 text-small-bold text-(--green)">
             <Check aria-hidden="true" className="h-4 w-4" />
-            ADMIN only
+            Лише для адміністратора
           </span>
         </Card>
 
         <Section
           id="colors"
-          number="01"
           title="Кольорова палітра"
           description="Основні кольори з CSS theme; наведення показує точне значення токена."
         >
@@ -125,7 +117,7 @@ export default function UiIdentity() {
             {COLORS.map((color) => (
               <div
                 key={color.token}
-                className="group rounded-2xl border border-(--grey) bg-(--white) p-3 transition hover:-translate-y-0.5 hover:shadow-md motion-reduce:hover:translate-y-0"
+                className="rounded-2xl border border-(--grey) bg-(--white) p-3 transition-colors hover:border-(--red)"
                 title={`${color.token}: ${color.value}`}
               >
                 <div
@@ -165,7 +157,6 @@ export default function UiIdentity() {
 
         <Section
           id="typography"
-          number="02"
           title="Типографіка"
           description="Заголовки й текст використовують Montserrat; розмір адаптується до ширини екрана для назви сторінки."
         >
@@ -173,31 +164,31 @@ export default function UiIdentity() {
             <div className="pb-5">
               <p className="text-display text-(--red)">404</p>
               <p className="mt-2 text-xs text-(--dark-grey)">
-                Великі числа · Montserrat · 60 px · bold · колір від місця
+                Великі числа, Montserrat 60 px, bold; колір задає місце
               </p>
             </div>
             <div className="py-5">
               <p className="text-page-title">Заголовок сторінки</p>
               <p className="mt-2 text-xs text-(--dark-grey)">
-                Montserrat · 24 px, від 640 px — 30 px · bold
+                Montserrat 24 px, від 640 px — 30 px, bold
               </p>
             </div>
             <div className="py-5">
               <p className="text-modal-title">Заголовок модального вікна</p>
               <p className="mt-2 text-xs text-(--dark-grey)">
-                Montserrat · 24 px · bold
+                Montserrat 24 px, bold
               </p>
             </div>
             <div className="py-5">
               <p className="text-section-title">Заголовок секції</p>
               <p className="mt-2 text-xs text-(--dark-grey)">
-                Montserrat · 20 px · semibold
+                Montserrat 20 px, semibold
               </p>
             </div>
             <div className="py-5">
               <p className="text-body">Основний текст інтерфейсу</p>
               <p className="mt-2 text-xs text-(--dark-grey)">
-                Montserrat · 16 px · regular
+                Montserrat 16 px, regular
               </p>
             </div>
             <div className="grid gap-4 pt-5 sm:grid-cols-3">
@@ -212,13 +203,13 @@ export default function UiIdentity() {
               <div>
                 <p className="text-button text-(--black)">Текст кнопки</p>
                 <p className="mt-1 text-xs text-(--dark-grey)">
-                  16 px · semibold
+                  16 px, semibold
                 </p>
               </div>
               <div>
                 <p className="text-wordmark">Karate Team</p>
                 <p className="mt-1 text-xs text-(--dark-grey)">
-                  Напис бренду · 14 px · bold
+                  Напис бренду, 14 px, bold
                 </p>
               </div>
             </div>
@@ -231,7 +222,6 @@ export default function UiIdentity() {
 
         <Section
           id="buttons"
-          number="03"
           title="Кнопки та стани"
           description="Наведення на зразки показує hover; клавіатурний фокус — Tab. Кнопки також можна натискати."
         >
@@ -255,7 +245,7 @@ export default function UiIdentity() {
                       Наведи / натисни
                     </Button>
                     <Button variant={variant} size="sm" disabled>
-                      Disabled
+                      Вимкнена
                     </Button>
                   </div>
                 </div>
@@ -293,7 +283,6 @@ export default function UiIdentity() {
 
         <Section
           id="fields"
-          number="04"
           title="Поля введення"
           description="Зразки інтерактивні: спробуй фокус, введення, помилку та disabled."
         >
@@ -328,7 +317,7 @@ export default function UiIdentity() {
               </div>
               <div>
                 <p className="mb-2 text-small-bold text-(--black)">
-                  Disabled field
+                  Вимкнене поле
                 </p>
                 <FormField
                   id="identity-disabled"
@@ -397,7 +386,6 @@ export default function UiIdentity() {
 
         <Section
           id="cards"
-          number="05"
           title="Картки та контейнери"
           description="Базова Card повторюється в списках і формах; окремі картки додають hover-ефект."
         >
@@ -405,10 +393,10 @@ export default function UiIdentity() {
             <Card className="p-5">
               <p className="text-small-bold text-(--black)">Базова картка</p>
               <p className="mt-2 text-small text-(--dark-grey)">
-                Біла поверхня · рамка 2 px · радіус 20 px · легка тінь.
+                Біла поверхня, рамка 2 px, радіус 20 px.
               </p>
             </Card>
-            <Card className="cursor-pointer p-5 transition hover:border-(--red) hover:shadow-md">
+            <Card className="cursor-pointer p-5 transition-colors hover:border-(--red)">
               <p className="text-small-bold text-(--black)">
                 Картка з hover (наведи)
               </p>
@@ -436,15 +424,15 @@ export default function UiIdentity() {
               <div className="mt-4 flex flex-wrap items-end gap-5">
                 <div className="flex flex-col items-center gap-2">
                   <Avatar name="Марія" surname="Коваль" size="sm" />
-                  <span className="text-xs text-(--dark-grey)">sm · 36 px</span>
+                  <span className="text-xs text-(--dark-grey)">sm, 36 px</span>
                 </div>
                 <div className="flex flex-col items-center gap-2">
                   <Avatar name="Марія" surname="Коваль" size="md" />
-                  <span className="text-xs text-(--dark-grey)">md · 64 px</span>
+                  <span className="text-xs text-(--dark-grey)">md, 64 px</span>
                 </div>
                 <div className="flex flex-col items-center gap-2">
                   <Avatar name="Марія" surname="Коваль" size="lg" />
-                  <span className="text-xs text-(--dark-grey)">lg · 80 px</span>
+                  <span className="text-xs text-(--dark-grey)">lg, 80 px</span>
                 </div>
                 <div className="flex flex-col items-center gap-2">
                   <Avatar size="md" />
@@ -459,7 +447,6 @@ export default function UiIdentity() {
 
         <Section
           id="icons"
-          number="06"
           title="Іконки"
           description="Основний набір — Lucide React: лінійні іконки, стандартний розмір 20 px, керована товщина штриха."
         >
@@ -487,8 +474,7 @@ export default function UiIdentity() {
         </Section>
 
         <p className="pb-2 text-center text-xs text-(--dark-grey)">
-          UI Identity List · джерела токенів і компонентів — поточний код
-          застосунку.
+          Джерело токенів і компонентів — поточний код застосунку.
         </p>
       </div>
     </PageShell>

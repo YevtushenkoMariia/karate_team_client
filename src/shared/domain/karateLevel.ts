@@ -47,3 +47,12 @@ export function karateLevelConvertor(
 
   return `${rank} ${normalizedType}`;
 }
+
+/**
+ * Дан — майстерський ступінь, кю — учнівський. Це єдиний поділ рангів,
+ * однаковий у всіх федераціях, тому інтерфейс спирається саме на нього,
+ * а не на кольори поясів, які різняться від школи до школи.
+ */
+export function isDanLevel(level: KarateLevel | null | undefined): boolean {
+  return Boolean(level?.startsWith("DAN"));
+}

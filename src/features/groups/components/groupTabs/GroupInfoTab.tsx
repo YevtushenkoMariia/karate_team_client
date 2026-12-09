@@ -38,7 +38,7 @@ export default function GroupInfoTab({ group }: GroupInfoTabProps) {
         <Avatar
           name={group.name}
           surname={group.author?.surname}
-          colorSeed={group.name}
+          neutral
           size="lg"
           className="shrink-0"
         />

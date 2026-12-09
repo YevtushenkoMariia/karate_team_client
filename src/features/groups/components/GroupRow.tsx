@@ -30,16 +30,8 @@ export default function GroupRow({ groupData }: GroupRowProps) {
           navigate(`/groups/${groupData.id}`);
         }
       }}
-      className="
-      group w-full cursor-pointer p-4
-      transition-all duration-200
-      hover:-translate-y-0.5
-      hover:border-(--red)
-      hover:shadow-md
-      active:scale-[0.99]
-      motion-reduce:hover:translate-y-0
-      motion-reduce:active:scale-100
-      "
+      className="w-full cursor-pointer p-4 transition-colors
+        hover:border-(--red)"
     >
       <div className="flex items-center justify-between gap-4">
         {/* LEFT */}
@@ -48,7 +40,7 @@ export default function GroupRow({ groupData }: GroupRowProps) {
           <Avatar
             name={groupData.name}
             surname={groupData.author?.surname}
-            colorSeed={groupData.name}
+            neutral
             size="lg"
           />
 
