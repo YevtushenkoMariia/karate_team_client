@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import clsx from "clsx";
 
 import Card from "@/shared/components/Card";
+import ErrorState from "@/shared/components/ErrorState";
 import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import Skeleton, { SkeletonScreen } from "@/shared/components/Skeleton";
@@ -49,17 +50,13 @@ export default function GroupInfoContent() {
         {groupQuery.isLoading ? (
           <GroupInfoSkeleton />
         ) : !group ? (
-          <Card className="px-5 py-12 text-center">
-            <p className="text-body text-(--red)">{errorMessage}</p>
-            {groupQuery.isError && (
-              <button
-                type="button"
-                className="mt-3 text-button text-(--green) underline"
-                onClick={() => void groupQuery.refetch()}
-              >
-                {MESSAGES.retry}
-              </button>
-            )}
+          <Card>
+            <ErrorState
+              message={errorMessage}
+              onRetry={
+                groupQuery.isError ? () => void groupQuery.refetch() : undefined
+              }
+            />
           </Card>
         ) : (
           <div className="flex flex-col gap-4">

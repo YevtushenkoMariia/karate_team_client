@@ -1,5 +1,6 @@
 import clsx from "clsx";
 
+import ErrorState from "@/shared/components/ErrorState";
 import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 
@@ -21,18 +22,14 @@ export default function GroupMembersTab({ groupId }: GroupMembersTabProps) {
         {membersQuery.isLoading ? (
           <GroupMembersSkeleton />
         ) : membersQuery.isError ? (
-          <div className="py-6 text-center">
-            <p className="text-small text-(--red)">
-              {getErrorMessage(membersQuery.error, MESSAGES.errors.membersLoad)}
-            </p>
-            <button
-              type="button"
-              className="mt-2 text-button text-(--green) underline"
-              onClick={() => void membersQuery.refetch()}
-            >
-              {MESSAGES.retry}
-            </button>
-          </div>
+          <ErrorState
+            compact
+            message={getErrorMessage(
+              membersQuery.error,
+              MESSAGES.errors.membersLoad,
+            )}
+            onRetry={() => void membersQuery.refetch()}
+          />
         ) : members.length === 0 ? (
           <div className="flex items-center justify-center py-6">
             <span className="text-small text-(--dark-grey)">

@@ -9,7 +9,7 @@ import {
   collectDiagnostics,
 } from "../utils/support";
 
-import Button from "./Button";
+import ErrorState from "./ErrorState";
 import { getButtonClassName } from "./buttonStyles";
 
 type ErrorBoundaryProps = {
@@ -82,21 +82,20 @@ export default class ErrorBoundary extends Component<
     }
 
     return (
-      <div className="flex flex-col items-center gap-4 p-8 text-center">
-        <h2 className="text-section-title text-(--black)">Щось пішло не так</h2>
-        <p className="text-body text-(--dark-grey)">{MESSAGES.errors.render}</p>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <Button onClick={this.handleRetry}>{MESSAGES.retry}</Button>
-          {this.supportMailto && (
-            <a
-              href={this.supportMailto}
-              className={getButtonClassName({ variant: "outline" })}
-            >
-              Написати в підтримку
-            </a>
-          )}
-        </div>
-      </div>
+      <ErrorState
+        title="Щось пішло не так"
+        message={MESSAGES.errors.render}
+        onRetry={this.handleRetry}
+      >
+        {this.supportMailto && (
+          <a
+            href={this.supportMailto}
+            className={getButtonClassName({ variant: "outline" })}
+          >
+            Написати в підтримку
+          </a>
+        )}
+      </ErrorState>
     );
   }
 }

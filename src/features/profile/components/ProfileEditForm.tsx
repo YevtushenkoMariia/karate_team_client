@@ -6,6 +6,7 @@ import {
   type LocationOption,
 } from "@/shared/domain";
 import { getCardClassName } from "@/shared/components/cardStyles";
+import ErrorState from "@/shared/components/ErrorState";
 import { MESSAGES } from "@/shared/constants/messages";
 
 import type {
@@ -118,15 +119,12 @@ export default function ProfileEditForm({
         </p>
       )}
       {locationsQuery.isError && (
-        <div className="col-span-full text-small text-(--red)">
-          {MESSAGES.errors.locationsLoad}
-          <button
-            type="button"
-            className="ml-2 underline"
-            onClick={() => void locationsQuery.refetch()}
-          >
-            {MESSAGES.retry}
-          </button>
+        <div className="col-span-full">
+          <ErrorState
+            compact
+            message={MESSAGES.errors.locationsLoad}
+            onRetry={() => void locationsQuery.refetch()}
+          />
         </div>
       )}
       <dl className={listClassName}>
