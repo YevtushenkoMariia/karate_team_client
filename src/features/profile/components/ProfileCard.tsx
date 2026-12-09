@@ -8,6 +8,7 @@ import { userFormatter } from "@/shared/utils/profile";
 
 import type { ProfileDraft } from "../types/profile.types";
 import type { ProfileFieldValue } from "../hooks/useProfileDraft";
+import { EDIT_FIELD_CLASSNAME } from "../constants/fieldStyles";
 
 import FieldRow from "./FieldRow";
 
@@ -20,12 +21,6 @@ type ProfileCardProps = {
   onFieldChange: (field: string, value: ProfileFieldValue) => void;
   onStartEdit: () => void;
 };
-
-const inputClassName = clsx(
-  "w-full bg-transparent text-small-bold",
-  "rounded-sm text-(--black) placeholder:font-normal",
-  "placeholder:text-(--dark-grey)",
-);
 
 /** Картка користувача: аватар, ім'я, роль і перехід у режим редагування. */
 export default function ProfileCard({
@@ -44,7 +39,7 @@ export default function ProfileCard({
     <Card
       className={clsx(
         // Зелена рамка відрізняє картку самого користувача від списків полів.
-        "flex flex-col border-(--light-green) px-8 py-8",
+        "flex flex-col border-(--light-green) px-4 py-6 sm:px-6 sm:py-8",
         "col-span-1 gap-4 md:col-span-2 md:flex-row md:items-center md:gap-8",
         "lg:col-span-1 lg:flex-col lg:items-stretch lg:gap-4",
       )}
@@ -62,9 +57,9 @@ export default function ProfileCard({
         {!isEditing ? (
           <>
             <div className="mb-4 text-center md:text-left">
-              <h1 className="text-section-title text-(--black)">
+              <h2 className="text-section-title text-(--black)">
                 {displayName}
-              </h1>
+              </h2>
               <p className="text-small text-(--dark-grey)">{roleLabel}</p>
             </div>
 
@@ -79,11 +74,11 @@ export default function ProfileCard({
             </Button>
           </>
         ) : (
-          <dl className="flex flex-col divide-y divide-(--grey) py-2">
+          <dl className="flex flex-col gap-3">
             <FieldRow label="Ім'я" fieldId="profile-name">
               <input
                 id="profile-name"
-                className={inputClassName}
+                className={EDIT_FIELD_CLASSNAME}
                 value={draft.name ?? ""}
                 onChange={(event) => onFieldChange("name", event.target.value)}
                 placeholder="Ім'я"
@@ -93,7 +88,7 @@ export default function ProfileCard({
             <FieldRow label="Прізвище" fieldId="profile-surname">
               <input
                 id="profile-surname"
-                className={inputClassName}
+                className={EDIT_FIELD_CLASSNAME}
                 value={draft.surname ?? ""}
                 onChange={(event) =>
                   onFieldChange("surname", event.target.value)

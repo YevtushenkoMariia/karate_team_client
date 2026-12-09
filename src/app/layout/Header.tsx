@@ -1,4 +1,4 @@
-import { Menu, Settings } from "lucide-react";
+import { Settings } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import logo from "@/assets/logoSvg.svg";
@@ -6,15 +6,8 @@ import Avatar from "@/shared/components/Avatar";
 import { userFormatter } from "@/shared/utils/profile";
 import { useAuth } from "@/features/auth";
 
-type HeaderProps = {
-  onMenuClick?: () => void;
-  showMenuButton?: boolean;
-};
-
-export default function Header({
-  onMenuClick,
-  showMenuButton = false,
-}: HeaderProps) {
+/** Шапка. Навігацію на мобільному тримає нижня панель вкладок. */
+export default function Header() {
   const navigate = useNavigate();
   const { user } = useAuth();
 
@@ -27,17 +20,6 @@ export default function Header({
   return (
     <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-(--border-soft) bg-(--white) px-4 sm:px-6">
       <div className="flex items-center gap-2">
-        {showMenuButton && (
-          <button
-            type="button"
-            aria-label="Відкрити меню"
-            onClick={onMenuClick}
-            className="rounded-lg p-2 text-(--black) transition-colors hover:bg-(--hover-nav-bg)"
-          >
-            <Menu className="h-5 w-5" />
-          </button>
-        )}
-
         <button
           type="button"
           onClick={handleGoHome}

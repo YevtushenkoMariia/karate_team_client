@@ -38,7 +38,7 @@ export default function GroupContent() {
           onRetry={() => void refetch()}
         />
       ) : groups.length > 0 ? (
-        <div className="mx-auto grid w-full grid-cols-1 gap-4 pb-28 md:grid-cols-2">
+        <div className="mx-auto grid w-full grid-cols-1 gap-4 md:grid-cols-2">
           {groups.map((group) => (
             <GroupRow key={group.id} groupData={group} />
           ))}

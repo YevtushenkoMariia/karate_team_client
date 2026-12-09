@@ -72,8 +72,8 @@ export default function ProfileContent() {
   };
 
   return (
-    <div className="w-full overflow-hidden">
-      <div className="grid grid-cols-1 gap-3 px-4 py-4 md:grid-cols-2 md:gap-4 lg:grid-cols-3 lg:gap-6">
+    <div>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3 lg:gap-6">
         <ProfileCard
           name={userData?.name}
           surname={userData?.surname}
@@ -102,7 +102,12 @@ export default function ProfileContent() {
       </div>
 
       {isEditing && (
-        <div className="flex justify-end gap-3 px-4 pb-4">
+        <div
+          className="sticky bottom-14 z-10 -mx-4 mt-3 flex justify-end gap-3
+            border-t border-(--border-soft) bg-(--white) px-4 py-3
+            sm:-mx-6 sm:px-6
+            lg:static lg:mx-0 lg:border-0 lg:px-0"
+        >
           <Button
             variant="ghost"
             icon={<Undo2 className="h-4 w-4" />}

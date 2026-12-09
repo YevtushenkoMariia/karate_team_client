@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { APP_ROUTES } from "../constants/routes";
+import { APP_ROUTES, MOBILE_TAB_LIMIT } from "../constants/routes";
 
-import { getNavItems, getNavTitle } from "./navigation";
+import { getMobileTabs, getNavItems, getNavTitle } from "./navigation";
 
 describe("getNavItems", () => {
   it("віддає порожній список без ролі", () => {
@@ -38,6 +38,28 @@ describe("getNavItems", () => {
     const ids = getNavItems("ADMIN", APP_ROUTES).map((item) => item.id);
 
     expect(ids).not.toContain("groupInfo");
+  });
+});
+
+describe("getMobileTabs", () => {
+  it("віддає порожній список без ролі", () => {
+    expect(getMobileTabs(undefined, APP_ROUTES)).toEqual([]);
+  });
+
+  it("не бере більше розділів, ніж уміщує панель", () => {
+    expect(getMobileTabs("ADMIN", APP_ROUTES)).toHaveLength(MOBILE_TAB_LIMIT);
+  });
+
+  it("дає спортсмену «Статистику» на четвертому місці", () => {
+    const ids = getMobileTabs("SPORTSMAN", APP_ROUTES).map((item) => item.id);
+
+    expect(ids).toEqual(["home", "plans", "groups", "statistics"]);
+  });
+
+  it("дає тренеру «Спортсменів» замість «Статистики»", () => {
+    const ids = getMobileTabs("COACH", APP_ROUTES).map((item) => item.id);
+
+    expect(ids).toEqual(["home", "plans", "groups", "sportsmens"]);
   });
 });
 
