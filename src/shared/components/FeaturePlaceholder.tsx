@@ -1,17 +1,27 @@
 import { Hourglass } from "lucide-react";
+import { Link } from "react-router-dom";
+
+import { getButtonClassName } from "./buttonStyles";
 
 type FeaturePlaceholderProps = {
   /** Назва розділу, щоб користувач бачив, чого саме ще немає. */
   feature?: string;
+  /**
+   * Компактний варіант для блоку всередині готової сторінки: там
+   * користувачу вже є куди йти, тому посилання зайве.
+   */
+  compact?: boolean;
 };
 
 /**
  * Заглушка для розділів, які ще в роботі. Раніше ці п'ять екранів
  * (головна, плани, повідомлення, спортсмени, статистика) дублювали
- * однакову розмітку англійською.
+ * однакову розмітку англійською. Повний варіант веде до груп — єдиного
+ * розділу з даними, — щоб екран не лишався тупиком.
  */
 export default function FeaturePlaceholder({
   feature,
+  compact = false,
 }: FeaturePlaceholderProps) {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
@@ -26,6 +36,15 @@ export default function FeaturePlaceholder({
           ? `Розділ «${feature}» з'явиться пізніше`
           : "Розділ з'явиться пізніше"}
       </p>
+
+      {!compact && (
+        <Link
+          to="/groups"
+          className={getButtonClassName({ variant: "outline" })}
+        >
+          Перейти до груп
+        </Link>
+      )}
     </div>
   );
 }

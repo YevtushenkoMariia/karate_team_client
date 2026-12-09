@@ -37,6 +37,23 @@
   .loading-bar {
     animation-duration: 2.2s;
   }
+
+  /* Зміни стану (кольори, відкриття сайдбару) — миттєві, без руху. */
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Скелетони без пульсації: сірих блоків достатньо як знака завантаження. */
+  .animate-pulse {
+    animation: none;
+  }
+
+  /* Спінер — повільніше, але не зупиняємо: це сигнал «дія триває». */
+  .animate-spin {
+    animation-duration: 1.5s;
+  }
 }
 
 @theme {
@@ -68,7 +85,9 @@
 
   --light-grey: #f5f5f5;
   --grey: #e7e7e7;
-  --dark-grey: #7f868b;
+  /* Другорядний текст: не світліше, бо падає контраст нижче WCAG AA
+     (4,5:1) на --white і на фоні полів. */
+  --dark-grey: #666c72;
 
   --bg-light-pink: #fff5f6;
   --light-pink: #ffccd6;
@@ -81,7 +100,6 @@
   --black: #051228;
 
   --medium-black: #596169;
-  --dark-grey: #7f868b;
 
   --super-light-green: #f0f5f0;
   --light-green: #819638;
@@ -100,7 +118,22 @@
   --avatar-bg: color-mix(in srgb, var(--light-green) 30%, var(--white));
 }
 
+@layer base {
+  /* Видимий фокус з клавіатури для всіх інтерактивних елементів.
+     Поля FormField і TextareaField показують фокус власною рамкою. */
+  :focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+}
+
 @layer components {
+  /* Великі числа: код помилки, згодом — час тренування на головній.
+     Колір задає місце використання, бо він щоразу інший. */
+  .text-display {
+    @apply font-heading text-6xl font-bold;
+  }
+
   .text-page-title {
     @apply font-heading text-2xl font-bold text-(--black) sm:text-3xl;
   }
@@ -146,6 +179,12 @@
   }
 
   .text-nav {
-    @apply font-bold text-base text-(--dark-grey);
+    @apply font-body text-sm font-bold text-(--dark-grey);
+  }
+
+  /* Напис бренду в шапці й меню. Великі літери тут — частина логотипа,
+     а не оформлення підписів. */
+  .text-wordmark {
+    @apply font-heading text-sm font-bold tracking-wide text-(--black) uppercase;
   }
 }

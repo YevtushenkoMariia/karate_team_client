@@ -1,25 +1,26 @@
-export const AVATAR_COLORS = [
-  // pink
-  "#819638", // light green
-  "#4D6323", // green
-  "#5B8DEF",
-  "#F4A261",
-  "#9B5DE5",
-  "#00B894",
-  "#E76F51",
-  "#F89DAE",
-  "#2A9D8F", // Dark Teal
-  "#E63946", // Imperial Red
-  "#457B9D", // Steel Blue
-  "#6A4C93", // Deep Violet
-  "#D90429", // Crimson
-  "#0077B6", // Pacific Blue
-  "#2D6A4F", // Forest Green
-  "#7209B7", // Grape Purple
-  "#B5179E", // Magenta
-  "#CF5C36", // Burnt Orange
-  "#023E8A", // Navy Blue
-  "#BC4749", // Muted Red
-  "#386641", // Hunter Green
-  "#560BAD", // Deep Indigo
+/**
+ * Пари «фон + ініціали» для аватарок — лише токени з index.css.
+ * М'які фони не сперечаються з червоною кнопкою дії, а контраст
+ * ініціалів не нижче WCAG AA (4,5:1).
+ */
+export type AvatarColor = {
+  background: string;
+  color: string;
+};
+
+export const AVATAR_COLORS: readonly AvatarColor[] = [
+  { background: "var(--avatar-bg)", color: "var(--green)" }, // 4,8:1
+  { background: "var(--light-pink)", color: "var(--dark-red)" }, // 6,3:1
+  { background: "var(--grey)", color: "var(--black)" }, // 15,1:1
+  { background: "var(--pink)", color: "var(--black)" }, // 9,3:1
+  { background: "var(--grey)", color: "var(--green)" }, // 5,4:1
 ];
+
+/**
+ * Позначка не-людини: група, клуб, розділ. Колір там нічого не означає,
+ * тому він один для всіх — а різнобарвність лишається людям.
+ */
+export const NEUTRAL_AVATAR_COLOR: AvatarColor = {
+  background: "var(--light-grey)",
+  color: "var(--medium-black)",
+};

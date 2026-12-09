@@ -8,8 +8,8 @@ export default function Register() {
   return (
     <AuthLayout>
       <AuthCard
-        title="Створення акаунту"
-        subtitle="Зареєструйтеся, щоб отримати доступ"
+        title="Почнімо"
+        subtitle="Створіть профіль, а далі приєднаєтеся до групи за кодом від тренера"
       >
         <RegisterForm onLoginClick={() => navigate("/login")} />
       </AuthCard>

@@ -129,3 +129,21 @@ export type NavigationItem = AppRoute & {
   navLabel: string;
   icon: LucideIcon;
 };
+
+/**
+ * Порядок пунктів у нижній панелі на мобільному: беремо перші чотири,
+ * доступні ролі, п'ятий слот займає «Меню». Тому спортсмен отримує
+ * «Статистику», а тренер — «Спортсменів», і правило лишається даними,
+ * а не умовами в компоненті.
+ */
+export const MOBILE_TAB_ORDER: AppRouteId[] = [
+  "home",
+  "plans",
+  "groups",
+  "sportsmens",
+  "statistics",
+  "messages",
+];
+
+/** Скільки розділів вміщується в панель поруч із «Меню» на 360px. */
+export const MOBILE_TAB_LIMIT = 4;

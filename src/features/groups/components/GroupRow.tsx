@@ -2,6 +2,7 @@ import { UserRound, Users } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import Avatar from "@/shared/components/Avatar";
+import Card from "@/shared/components/Card";
 import { formatMembersCount } from "@/shared/utils/dataFormatter";
 import { userFormatter } from "@/shared/utils/profile";
 
@@ -19,7 +20,7 @@ export default function GroupRow({ groupData }: GroupRowProps) {
   );
 
   return (
-    <div
+    <Card
       role="button"
       tabIndex={0}
       onClick={() => navigate(`/groups/${groupData.id}`)}
@@ -29,17 +30,8 @@ export default function GroupRow({ groupData }: GroupRowProps) {
           navigate(`/groups/${groupData.id}`);
         }
       }}
-      className="
-      group w-full rounded-[20px]
-      border-2 border-(--grey)
-      bg-(--white) p-4 shadow-xs
-      transition-all duration-200
-      hover:-translate-y-0.5
-      hover:border-(--light-grey)
-      hover:shadow-md
-      active:scale-[0.99]
-      cursor-pointer
-      "
+      className="w-full cursor-pointer p-4 transition-colors
+        hover:border-(--red)"
     >
       <div className="flex items-center justify-between gap-4">
         {/* LEFT */}
@@ -48,18 +40,13 @@ export default function GroupRow({ groupData }: GroupRowProps) {
           <Avatar
             name={groupData.name}
             surname={groupData.author?.surname}
-            colorSeed={groupData.name}
+            neutral
             size="lg"
           />
 
           {/* Main info */}
           <div className="min-w-0 text-left">
-            <h3
-              className="truncate r text-body-bold -title text-(--black)
-              "
-            >
-              {groupData.name}
-            </h3>
+            <h3 className="truncate text-body-bold">{groupData.name}</h3>
 
             <div className="mt-2 flex flex-col gap-y-2 ">
               <div
@@ -83,6 +70,6 @@ export default function GroupRow({ groupData }: GroupRowProps) {
           </div>
         </div>
       </div>
-    </div>
+    </Card>
   );
 }

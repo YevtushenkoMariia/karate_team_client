@@ -9,6 +9,9 @@ import {
   collectDiagnostics,
 } from "../utils/support";
 
+import ErrorState from "./ErrorState";
+import { getButtonClassName } from "./buttonStyles";
+
 type ErrorBoundaryProps = {
   children: ReactNode;
   /** Зміна цього значення (напр. маршруту) скидає помилку. */
@@ -79,27 +82,20 @@ export default class ErrorBoundary extends Component<
     }
 
     return (
-      <div className="flex flex-col items-center gap-4 p-8 text-center">
-        <h2 className="text-section-title text-(--black)">Щось пішло не так</h2>
-        <p className="text-body text-(--dark-grey)">{MESSAGES.errors.render}</p>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={this.handleRetry}
-            className="rounded-full bg-(--red) px-5 py-2.5 text-button text-white transition hover:bg-(--middle-red)"
+      <ErrorState
+        title="Щось пішло не так"
+        message={MESSAGES.errors.render}
+        onRetry={this.handleRetry}
+      >
+        {this.supportMailto && (
+          <a
+            href={this.supportMailto}
+            className={getButtonClassName({ variant: "outline" })}
           >
-            {MESSAGES.retry}
-          </button>
-          {this.supportMailto && (
-            <a
-              href={this.supportMailto}
-              className="rounded-full border-2 border-(--grey) px-5 py-2.5 text-button text-(--green) transition hover:bg-(--avatar-bg)"
-            >
-              Написати в підтримку
-            </a>
-          )}
-        </div>
-      </div>
+            Написати в підтримку
+          </a>
+        )}
+      </ErrorState>
     );
   }
 }

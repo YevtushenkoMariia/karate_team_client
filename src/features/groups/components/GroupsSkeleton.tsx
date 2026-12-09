@@ -1,5 +1,4 @@
-import clsx from "clsx";
-
+import Card from "@/shared/components/Card";
 import Skeleton, { SkeletonScreen } from "@/shared/components/Skeleton";
 
 const CARD_COUNT = 4;
@@ -12,13 +11,7 @@ export default function GroupsSkeleton() {
       className="mx-auto grid w-full grid-cols-1 gap-4 pb-28 md:grid-cols-2"
     >
       {Array.from({ length: CARD_COUNT }, (_, index) => (
-        <div
-          key={index}
-          className={clsx(
-            "w-full rounded-[20px] border-2 border-(--grey)",
-            "bg-(--white) p-4 shadow-xs",
-          )}
-        >
+        <Card key={index} className="w-full p-4">
           <div className="flex items-center gap-4">
             <Skeleton className="h-20 w-20 shrink-0 rounded-full" />
             <div className="flex min-w-0 flex-1 flex-col gap-3">
@@ -27,7 +20,7 @@ export default function GroupsSkeleton() {
               <Skeleton className="h-4 w-1/4 rounded-full" />
             </div>
           </div>
-        </div>
+        </Card>
       ))}
     </SkeletonScreen>
   );

@@ -1,8 +1,10 @@
-import { UserPlus } from "lucide-react";
+import { UserPlus, Users } from "lucide-react";
 import { useState } from "react";
 
 import { useAuth } from "@/features/auth";
 import Button from "@/shared/components/Button";
+import EmptyState from "@/shared/components/EmptyState";
+import ErrorState from "@/shared/components/ErrorState";
 import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 
@@ -24,39 +26,40 @@ export default function GroupContent() {
           icon={<UserPlus size={18} />}
           onClick={() => setIsJoinOpen(true)}
         >
-          Приєднатися
+          {MESSAGES.empty.join}
         </Button>
       </div>
 
       {isLoading ? (
         <GroupsSkeleton />
       ) : error ? (
-        <div className="flex flex-col items-center gap-3 p-8 text-center">
-          <p className="text-body text-(--red)">
-            {getErrorMessage(error, MESSAGES.errors.groupsLoad)}
-          </p>
-          <button
-            type="button"
-            className="text-button text-(--green) underline"
-            onClick={() => void refetch()}
-          >
-            {MESSAGES.retry}
-          </button>
-        </div>
+        <ErrorState
+          message={getErrorMessage(error, MESSAGES.errors.groupsLoad)}
+          onRetry={() => void refetch()}
+        />
       ) : groups.length > 0 ? (
-        <div className="mx-auto grid w-full grid-cols-1 gap-4 pb-28 md:grid-cols-2">
+        <div className="mx-auto grid w-full grid-cols-1 gap-4 md:grid-cols-2">
           {groups.map((group) => (
             <GroupRow key={group.id} groupData={group} />
           ))}
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center p-8">
-          <p className="text-body text-(--dark-grey)">
-            {user?.role === "SPORTSMAN"
-              ? MESSAGES.empty.groups
-              : MESSAGES.empty.groupsWithCreate}
-          </p>
-        </div>
+        <EmptyState
+          icon={Users}
+          message={MESSAGES.empty.groups}
+          hint={
+            user?.role === "SPORTSMAN"
+              ? MESSAGES.empty.groupsHintSportsman
+              : MESSAGES.empty.groupsHintCoach
+          }
+        >
+          <Button
+            icon={<UserPlus size={18} />}
+            onClick={() => setIsJoinOpen(true)}
+          >
+            {MESSAGES.empty.join}
+          </Button>
+        </EmptyState>
       )}
 
       <JoinGroupModal open={isJoinOpen} onClose={() => setIsJoinOpen(false)} />

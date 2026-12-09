@@ -5,6 +5,8 @@ import {
   type Id,
   type LocationOption,
 } from "@/shared/domain";
+import { getCardClassName } from "@/shared/components/cardStyles";
+import ErrorState from "@/shared/components/ErrorState";
 import { MESSAGES } from "@/shared/constants/messages";
 
 import type {
@@ -12,6 +14,7 @@ import type {
   ProfileDraft,
   ProfileLocation,
 } from "../types/profile.types";
+import { EDIT_FIELD_CLASSNAME } from "../constants/fieldStyles";
 import { useLocations } from "../hooks/useLocations";
 import { formatCoaches } from "../utils/profileInfoItems";
 
@@ -25,9 +28,6 @@ type ProfileEditFormProps = {
     value: string | ProfileLocation | null,
   ) => void;
 };
-
-const fieldControlClassName =
-  " w-full bg-transparent text-small-bold text-(--black) outline-none placeholder:text-[color:var(--dark-grey)]";
 
 /**
  * Довідник може не містити поточного значення профілю
@@ -67,14 +67,15 @@ export default function ProfileEditForm({
     onFieldChange(field, options.find((option) => option.id === id) ?? null);
   };
 
-  const listClassName =
-    "flex h-full flex-col divide-y divide-[color:var(--grey)] rounded-[20px] bg-(--white) px-8 py-6 shadow-md";
+  const listClassName = getCardClassName(
+    "flex h-full flex-col gap-3 px-4 py-5 sm:px-6",
+  );
 
   const clubField = (
     <FieldRow label="Клуб" fieldId="profile-club">
       <select
         id="profile-club"
-        className={fieldControlClassName}
+        className={EDIT_FIELD_CLASSNAME}
         value={draft.club?.id ?? ""}
         onChange={(event) =>
           handleLocationChange("club", event.target.value, clubs)
@@ -94,7 +95,7 @@ export default function ProfileEditForm({
     <FieldRow label="Рівень" fieldId="profile-karate-level">
       <select
         id="profile-karate-level"
-        className={fieldControlClassName}
+        className={EDIT_FIELD_CLASSNAME}
         value={draft.karate_level ?? ""}
         onChange={(event) => onFieldChange("karate_level", event.target.value)}
       >
@@ -116,22 +117,19 @@ export default function ProfileEditForm({
         </p>
       )}
       {locationsQuery.isError && (
-        <div className="col-span-full text-small text-(--red)">
-          {MESSAGES.errors.locationsLoad}
-          <button
-            type="button"
-            className="ml-2 underline"
-            onClick={() => void locationsQuery.refetch()}
-          >
-            {MESSAGES.retry}
-          </button>
+        <div className="col-span-full">
+          <ErrorState
+            compact
+            message={MESSAGES.errors.locationsLoad}
+            onRetry={() => void locationsQuery.refetch()}
+          />
         </div>
       )}
       <dl className={listClassName}>
         <FieldRow label="Електронна пошта" fieldId="profile-email">
           <input
             id="profile-email"
-            className={fieldControlClassName}
+            className={EDIT_FIELD_CLASSNAME}
             type="email"
             value={draft.email ?? ""}
             onChange={(event) => onFieldChange("email", event.target.value)}
@@ -142,7 +140,7 @@ export default function ProfileEditForm({
         <FieldRow label="Номер телефону" fieldId="profile-phone">
           <input
             id="profile-phone"
-            className={fieldControlClassName}
+            className={EDIT_FIELD_CLASSNAME}
             type="tel"
             value={draft.phone_number ?? ""}
             onChange={(event) =>
@@ -154,7 +152,7 @@ export default function ProfileEditForm({
         <FieldRow label="Дата народження" fieldId="profile-birth-date">
           <input
             id="profile-birth-date"
-            className={fieldControlClassName}
+            className={EDIT_FIELD_CLASSNAME}
             type="date"
             value={draft.birth_date ?? ""}
             onChange={(event) =>
@@ -165,7 +163,7 @@ export default function ProfileEditForm({
         <FieldRow label="Місто" fieldId="profile-city">
           <select
             id="profile-city"
-            className={fieldControlClassName}
+            className={EDIT_FIELD_CLASSNAME}
             value={draft.city?.id ?? ""}
             onChange={(event) =>
               handleLocationChange("city", event.target.value, cities)
@@ -188,7 +186,7 @@ export default function ProfileEditForm({
           <FieldRow label="Статус" fieldId="profile-status">
             <select
               id="profile-status"
-              className={fieldControlClassName}
+              className={EDIT_FIELD_CLASSNAME}
               value={draft.status ?? ""}
               onChange={(event) => onFieldChange("status", event.target.value)}
             >
@@ -206,7 +204,7 @@ export default function ProfileEditForm({
           >
             <input
               id="profile-coach"
-              className={fieldControlClassName}
+              className={EDIT_FIELD_CLASSNAME}
               value={formatCoaches(draft.coaches ?? [])}
               placeholder="Тренер"
               disabled
@@ -221,7 +219,7 @@ export default function ProfileEditForm({
           <FieldRow label="Посада" fieldId="profile-position">
             <input
               id="profile-position"
-              className={fieldControlClassName}
+              className={EDIT_FIELD_CLASSNAME}
               value={draft.position ?? ""}
               onChange={(event) =>
                 onFieldChange("position", event.target.value)
@@ -233,7 +231,7 @@ export default function ProfileEditForm({
           <FieldRow label="Спеціалізація" fieldId="profile-specialization">
             <input
               id="profile-specialization"
-              className={fieldControlClassName}
+              className={EDIT_FIELD_CLASSNAME}
               value={draft.specialization ?? ""}
               onChange={(event) =>
                 onFieldChange("specialization", event.target.value)

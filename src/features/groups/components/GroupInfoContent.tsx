@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import type { KeyboardEvent } from "react";
+import { useParams } from "react-router-dom";
 import clsx from "clsx";
 
+import Card from "@/shared/components/Card";
+import ErrorState from "@/shared/components/ErrorState";
+import PageShell from "@/shared/components/PageShell";
 import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import Skeleton, { SkeletonScreen } from "@/shared/components/Skeleton";
@@ -14,12 +17,8 @@ import GroupInfoTab from "./groupTabs/GroupInfoTab";
 import GroupMembersTab from "./groupTabs/GroupMembersTab";
 import GroupPlansTab from "./groupTabs/GroupPlansTab";
 
-const CARD_CLASSNAME =
-  "rounded-[20px] border-2 border-(--grey) bg-(--white) shadow-xs";
-
 export default function GroupInfoContent() {
   const { groupId } = useParams();
-  const navigate = useNavigate();
 
   const groupQuery = useGroup(groupId);
   const group = groupQuery.data ?? null;
@@ -30,70 +29,109 @@ export default function GroupInfoContent() {
 
   const pageTitle = group?.name ?? "Група";
 
+  /**
+   * Клавіатура в tablist: стрілки переходять між вкладками по колу,
+   * Home і End — на першу й останню. Фокус іде за активною вкладкою.
+   */
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    const step =
+      event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+
+    let nextIndex: number | null = null;
+
+    if (step !== 0) {
+      const current = TABS.findIndex((tab) => tab.id === activeTab);
+      nextIndex = (current + step + TABS.length) % TABS.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = TABS.length - 1;
+    }
+
+    if (nextIndex === null) return;
+
+    event.preventDefault();
+    setActiveTab(TABS[nextIndex].id);
+    document.getElementById(`group-tab-${TABS[nextIndex].id}`)?.focus();
+  };
+
   return (
-    <div>
-      <h1 className="mt-3 font-heading text-2xl font-bold text-(--black) sm:text-3xl">
-        {groupQuery.isLoading ? "Завантаження..." : pageTitle}
-      </h1>
-
-      <button
-        type="button"
-        onClick={() => navigate("/groups")}
-        className="inline-flex items-center gap-2 rounded-xl pl-2 pr-4 py-2 
-          text-small text-(--dark-grey) transition-colors
-          hover:bg-(--hover-nav-bg) hover:text-(--black)"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        До груп
-      </button>
-
-      <div className="mt-2 pb-8">
+    <PageShell
+      title={pageTitle}
+      backTo="/groups"
+      backLabel="До груп"
+      isTitleLoading={groupQuery.isLoading}
+    >
+      <div className="pb-8">
         {groupQuery.isLoading ? (
           <GroupInfoSkeleton />
         ) : !group ? (
-          <div className={clsx(CARD_CLASSNAME, "px-5 py-12 text-center")}>
-            <p className="text-body text-(--red)">{errorMessage}</p>
-            {groupQuery.isError && (
-              <button
-                type="button"
-                className="mt-3 text-button text-(--green) underline"
-                onClick={() => void groupQuery.refetch()}
-              >
-                {MESSAGES.retry}
-              </button>
-            )}
-          </div>
+          <Card>
+            <ErrorState
+              message={errorMessage}
+              onRetry={
+                groupQuery.isError ? () => void groupQuery.refetch() : undefined
+              }
+            />
+          </Card>
         ) : (
           <div className="flex flex-col gap-4">
-            <div className="-mx-1 overflow-x-auto ">
-              <div className="inline-flex w-full ">
-                {TABS.map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    className={clsx(
-                      "px-4 py-2 text-small bg-(--white) whitespace-nowrap transition-colors sm:px-6 border-b-3 border-(--white)",
-                      activeTab === tab.id
-                        ? " font-bold text-(--red) shadow-xs border-(--red) hover:bg-(--light-grey) hover:text-(--middle-red) hover:border-(--middle-red)"
-                        : " text-(--dark-grey) hover:bg-(--light-grey) hover:text-(--medium-black) border-(--white)",
-                    )}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
+            <div className="-mx-1 overflow-x-auto">
+              <div
+                role="tablist"
+                aria-label="Розділи групи"
+                className="inline-flex w-full"
+              >
+                {TABS.map((tab) => {
+                  const isActive = activeTab === tab.id;
+
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      id={`group-tab-${tab.id}`}
+                      aria-selected={isActive}
+                      aria-controls={`group-panel-${tab.id}`}
+                      /* У tablist по вкладках ходять стрілками, тому
+                         Tab веде одразу до вмісту активної вкладки. */
+                      tabIndex={isActive ? 0 : -1}
+                      onClick={() => setActiveTab(tab.id)}
+                      onKeyDown={handleTabKeyDown}
+                      className={clsx(
+                        "min-h-11 border-b-3 bg-(--white) px-4 whitespace-nowrap transition-colors sm:px-6",
+                        isActive
+                          ? "border-(--red) text-small-bold text-(--red) hover:border-(--middle-red) hover:bg-(--light-grey) hover:text-(--middle-red)"
+                          : "border-(--white) text-small text-(--dark-grey) hover:bg-(--light-grey) hover:text-(--medium-black)",
+                      )}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {activeTab === "info" && <GroupInfoTab group={group} />}
+            <div
+              role="tabpanel"
+              id={`group-panel-${activeTab}`}
+              aria-labelledby={`group-tab-${activeTab}`}
+            >
+              {activeTab === "info" && <GroupInfoTab group={group} />}
 
-            {activeTab === "plans" && <GroupPlansTab groupId={group.id} />}
+              {activeTab === "plans" && <GroupPlansTab />}
 
-            {activeTab === "members" && <GroupMembersTab groupId={group.id} />}
+              {activeTab === "members" && (
+                <GroupMembersTab
+                  groupId={group.id}
+                  onShowCode={() => setActiveTab("info")}
+                />
+              )}
+            </div>
           </div>
         )}
       </div>
-    </div>
+    </PageShell>
   );
 }
 
@@ -104,15 +142,13 @@ function GroupInfoSkeleton() {
       className="flex flex-col gap-4"
     >
       <Skeleton className="h-11 w-full max-w-[320px] rounded-full" />
-      <div
-        className={clsx(CARD_CLASSNAME, "flex items-center gap-4 p-5 sm:p-6")}
-      >
+      <Card className="flex items-center gap-4 p-5 sm:p-6">
         <Skeleton className="h-20 w-20 shrink-0 rounded-full" />
         <div className="flex flex-col gap-3">
           <Skeleton className="h-4 w-40 rounded-full" />
           <Skeleton className="h-4 w-28 rounded-full" />
         </div>
-      </div>
+      </Card>
     </SkeletonScreen>
   );
 }

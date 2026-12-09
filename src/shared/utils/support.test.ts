@@ -26,7 +26,7 @@ describe("buildSupportMessage", () => {
       description: "Натискаю «Зберегти» — нічого не відбувається",
     });
 
-    expect(subject).toBe("[KARATE TEAM] Не зберігається профіль");
+    expect(subject).toBe("[Karate Team] Не зберігається профіль");
     expect(body).toContain("Тип звернення: Помилка в застосунку");
     expect(body).toContain("Натискаю «Зберегти»");
   });
@@ -38,7 +38,7 @@ describe("buildSupportMessage", () => {
       description: "Як приєднатися до групи?",
     });
 
-    expect(subject).toBe("[KARATE TEAM] Питання");
+    expect(subject).toBe("[Karate Team] Питання");
   });
 
   it("пропускає порожні блоки", () => {
@@ -93,7 +93,7 @@ describe("collectDiagnostics", () => {
 describe("buildSupportMailto", () => {
   it("кодує тему й тіло та ставить пробіл як %20", () => {
     const url = buildSupportMailto("support@example.com", {
-      subject: "[KARATE TEAM] Тема листа",
+      subject: "[Karate Team] Тема листа",
       body: "рядок один\nрядок два",
     });
 

@@ -3,12 +3,14 @@ import { useState } from "react";
 
 import { useAuth } from "@/features/auth";
 import Button from "@/shared/components/Button";
+import ErrorState from "@/shared/components/ErrorState";
 import { MESSAGES } from "@/shared/constants/messages";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import { useToast } from "@/shared/hooks/useToast";
 
 import {
   getGeneralInfoItems,
+  getKarateLevel,
   getRoleSpecificItems,
 } from "../utils/profileInfoItems";
 import { toProfileFormValues } from "../utils/profile.mapper";
@@ -33,11 +35,7 @@ export default function ProfileContent() {
     : null;
 
   if (!user?.id || !user.role) {
-    return (
-      <p className="p-8 text-center text-body text-(--dark-grey)">
-        {MESSAGES.errors.unknownUser}
-      </p>
-    );
+    return <ErrorState message={MESSAGES.errors.unknownUser} />;
   }
 
   if (profileQuery.isLoading) {
@@ -46,18 +44,13 @@ export default function ProfileContent() {
 
   if (profileQuery.isError) {
     return (
-      <div className="flex flex-col items-center gap-3 p-8 text-center">
-        <p className="text-body text-(--red)">
-          {getErrorMessage(profileQuery.error, MESSAGES.errors.profileLoad)}
-        </p>
-        <button
-          type="button"
-          className="text-button text-(--green) underline"
-          onClick={() => void profileQuery.refetch()}
-        >
-          {MESSAGES.retry}
-        </button>
-      </div>
+      <ErrorState
+        message={getErrorMessage(
+          profileQuery.error,
+          MESSAGES.errors.profileLoad,
+        )}
+        onRetry={() => void profileQuery.refetch()}
+      />
     );
   }
 
@@ -80,12 +73,13 @@ export default function ProfileContent() {
   };
 
   return (
-    <div className="w-full overflow-hidden">
-      <div className="grid grid-cols-1 gap-3 px-4 py-4 md:grid-cols-2 md:gap-4 lg:grid-cols-3 lg:gap-6">
+    <div>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3 lg:gap-6">
         <ProfileCard
           name={userData?.name}
           surname={userData?.surname}
           role={userData?.role}
+          karateLevel={getKarateLevel(userData)}
           isEditing={isEditing}
           draft={draft}
           onFieldChange={setField}
@@ -110,9 +104,14 @@ export default function ProfileContent() {
       </div>
 
       {isEditing && (
-        <div className="flex justify-end gap-3 px-4 pb-4">
+        <div
+          className="sticky bottom-14 z-10 -mx-4 mt-3 flex justify-end gap-3
+            border-t border-(--border-soft) bg-(--white) px-4 py-3
+            sm:-mx-6 sm:px-6
+            lg:static lg:mx-0 lg:border-0 lg:px-0"
+        >
           <Button
-            variant="primary"
+            variant="ghost"
             icon={<Undo2 className="h-4 w-4" />}
             onClick={handleCancel}
             disabled={saveProfileMutation.isPending}
@@ -120,7 +119,7 @@ export default function ProfileContent() {
             Скасувати
           </Button>
           <Button
-            variant="secondary"
+            variant="primary"
             icon={<Check className="h-4 w-4" />}
             onClick={() => {
               void handleSave();

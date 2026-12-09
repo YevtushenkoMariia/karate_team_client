@@ -3,6 +3,8 @@ import { LifeBuoy, LogOut } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "@/features/auth";
+import Button from "@/shared/components/Button";
+import { getCardClassName } from "@/shared/components/cardStyles";
 import { ROUTE_PATHS } from "@/shared/constants/routes";
 
 export default function SettingsContent() {
@@ -20,16 +22,17 @@ export default function SettingsContent() {
         <h2 className="text-section-title text-(--black)">Допомога</h2>
         <Link
           to={ROUTE_PATHS.support}
-          className={clsx(
-            "flex aspect-square w-full max-w-[200px] flex-col items-start justify-between",
-            "rounded-[20px] border-2 border-(--grey) bg-(--white) p-5 shadow-xs",
-            "transition hover:border-(--red) hover:shadow-md",
+          className={getCardClassName(
+            clsx(
+              "flex w-full items-center gap-4 p-4 sm:max-w-md sm:p-5",
+              "transition-colors hover:border-(--red)",
+            ),
           )}
         >
-          <span className="rounded-full bg-(--avatar-bg) p-3 text-(--red)">
+          <span className="shrink-0 rounded-full bg-(--avatar-bg) p-3 text-(--red)">
             <LifeBuoy aria-hidden="true" className="h-6 w-6" />
           </span>
-          <span>
+          <span className="min-w-0">
             <span className="block text-button text-(--black)">
               Написати в підтримку
             </span>
@@ -42,17 +45,12 @@ export default function SettingsContent() {
 
       <section className="space-y-3">
         <h2 className="text-section-title text-(--black)">Акаунт</h2>
-        <button
-          type="button"
-          className={clsx(
-            "inline-flex items-center gap-2 rounded-full bg-(--red) px-8 py-2",
-            "text-button text-white transition hover:bg-(--middle-red)",
-          )}
+        <Button
+          icon={<LogOut aria-hidden="true" className="h-4 w-4" />}
           onClick={handleLogout}
         >
-          <LogOut className="h-4 w-4" />
           Вийти
-        </button>
+        </Button>
       </section>
     </div>
   );

@@ -7,7 +7,10 @@ export default function Login() {
 
   return (
     <AuthLayout>
-      <AuthCard title="Ласкаво просимо" subtitle="Увійдіть у свій акаунт">
+      <AuthCard
+        title="З поверненням"
+        subtitle="Увійдіть, щоб побачити свої групи й тренування"
+      >
         <LoginForm onRegisterClick={() => navigate("/register")} />
       </AuthCard>
     </AuthLayout>

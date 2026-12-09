@@ -1,3 +1,5 @@
+import { getCardClassName } from "@/shared/components/cardStyles";
+
 import type { ProfileInfoItem } from "../utils/profileInfoItems";
 
 type ProfileInfoListProps = {
@@ -6,15 +8,15 @@ type ProfileInfoListProps = {
 
 export default function ProfileInfoList({ items }: ProfileInfoListProps) {
   return (
-    <dl className="flex h-full flex-col divide-y divide-[color:var(--grey)] rounded-[20px] bg-(--white) px-8 py-6 shadow-md">
+    <dl
+      className={getCardClassName(
+        "flex h-full flex-col divide-y divide-(--grey) px-8 py-6",
+      )}
+    >
       {items.map((item) => (
         <div key={item.label} className="py-2 first:pt-0">
-          <dt className="text-label text-[color:var(--dark-grey)]">
-            {item.label}
-          </dt>
-          <dd className="mt-1 text-small-bold text-[color:var(--black)]">
-            {item.value}
-          </dd>
+          <dt className="text-label">{item.label}</dt>
+          <dd className="mt-1 text-small-bold">{item.value}</dd>
         </div>
       ))}
     </dl>

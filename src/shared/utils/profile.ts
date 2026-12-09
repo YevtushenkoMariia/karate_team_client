@@ -1,4 +1,4 @@
-import { AVATAR_COLORS } from "../constants/colors";
+import { AVATAR_COLORS, type AvatarColor } from "../constants/colors";
 import { ROLE_LABELS, type Role } from "../domain";
 
 import { logger } from "./logger";
@@ -37,7 +37,7 @@ export class UserInfoFormatter {
     return ROLE_LABELS[role] ?? UNKNOWN_USER_LABEL;
   }
 
-  public getAvatarColor(name: string): string {
+  public getAvatarColor(name: string): AvatarColor {
     const hash = [...name].reduce((acc, char) => acc + char.charCodeAt(0), 0);
 
     return AVATAR_COLORS[hash % AVATAR_COLORS.length];

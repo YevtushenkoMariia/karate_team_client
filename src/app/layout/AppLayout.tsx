@@ -5,6 +5,7 @@ import ErrorBoundary from "@/shared/components/ErrorBoundary";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { DESKTOP_SIZE } from "@/shared/constants/mediaQuery";
 
+import BottomTabBar from "./BottomTabBar";
 import Header from "./Header";
 import NavigationSideBar from "./NavigationSideBar";
 
@@ -53,15 +54,20 @@ export default function AppLayout() {
           desktopOpen ? "lg:ml-64" : "lg:ml-20"
         }`}
       >
-        <Header onMenuClick={toggleSidebar} showMenuButton={!isDesktop} />
+        <Header />
 
-        <main className="flex-1 overflow-auto bg-(--white) px-4 py-6 sm:px-6 lg:px-8">
+        {/* Нижній відступ лишає місце під панель вкладок на мобільному. */}
+        <main className="flex-1 overflow-auto bg-(--white) px-4 pt-6 pb-24 sm:px-6 lg:px-8 lg:pb-6">
           {/* Падіння однієї сторінки не ламає навігацію та шапку. */}
           <ErrorBoundary resetKey={pathname}>
             <Outlet />
           </ErrorBoundary>
         </main>
       </div>
+
+      {!isDesktop && (
+        <BottomTabBar onMenuClick={toggleSidebar} menuOpen={sidebarOpen} />
+      )}
     </div>
   );
 }

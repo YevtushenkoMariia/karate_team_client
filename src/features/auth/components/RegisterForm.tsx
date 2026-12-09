@@ -4,7 +4,7 @@ import { EyeIcon, EyeOffIcon, User, Mail, Lock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import FormField from "@/shared/components/FormField";
-import Spinner from "@/shared/components/Spinner";
+import Button from "@/shared/components/Button";
 import type { Role } from "@/shared/domain";
 import { getErrorMessage } from "@/shared/utils/errorMessage";
 import { useToast } from "@/shared/hooks/useToast";
@@ -62,6 +62,8 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
       });
 
       login(session);
+      // Блок не знімаємо: форма лишається на екрані ще мить до переходу,
+      // і тап, що стояв у черзі, встигав відправити запит реєстрації вдруге.
       navigate("/home");
     } catch (error) {
       const errors = getAuthFieldErrors(error);
@@ -76,7 +78,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           ),
         );
       }
-    } finally {
+
       setIsSubmitting(false);
     }
   };
@@ -85,13 +87,18 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
     <form onSubmit={handleSubmit}>
       {/* Поля на час запиту заблоковані: fieldset вимикає все, що в ньому. */}
       <fieldset className="space-y-4" disabled={isSubmitting}>
-        <div className="flex rounded-2xl border border-(--grey) bg-(--grey)/30 p-1">
+        <div
+          role="group"
+          aria-label="Роль"
+          className="flex rounded-2xl border border-(--grey) bg-(--grey)/30 p-1"
+        >
           <button
             type="button"
             onClick={() => setRole("SPORTSMAN")}
-            className={`h-8 flex-1 rounded-xl text-small-bold transition ${
+            aria-pressed={role === "SPORTSMAN"}
+            className={`h-11 flex-1 rounded-xl text-small-bold transition ${
               role === "SPORTSMAN"
-                ? "bg-(--red) text-white"
+                ? "bg-(--red) text-(--white)"
                 : "text-(--dark-grey) hover:text-(--red)"
             }`}
           >
@@ -100,9 +107,10 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           <button
             type="button"
             onClick={() => setRole("COACH")}
-            className={`h-8 flex-1 rounded-xl text-small-bold transition ${
+            aria-pressed={role === "COACH"}
+            className={`h-11 flex-1 rounded-xl text-small-bold transition ${
               role === "COACH"
-                ? "bg-(--red) text-white"
+                ? "bg-(--red) text-(--white)"
                 : "text-(--dark-grey) hover:text-(--red)"
             }`}
           >
@@ -110,9 +118,10 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField
             id="lastName"
+            label="Прізвище"
             type="text"
             placeholder="Прізвище"
             required
@@ -136,6 +145,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           />
           <FormField
             id="firstName"
+            label="Ім’я"
             type="text"
             placeholder="Ім’я"
             required
@@ -161,6 +171,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
 
         <FormField
           id="email"
+          label="Електронна пошта"
           type="email"
           placeholder="Електронна пошта"
           required
@@ -184,6 +195,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
 
         <FormField
           id="password"
+          label="Пароль"
           type={showPassword ? "text" : "password"}
           placeholder="Пароль"
           required
@@ -222,6 +234,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
 
         <FormField
           id="confirmPassword"
+          label="Підтвердження пароля"
           type={showConfirmPassword ? "text" : "password"}
           placeholder="Підтвердіть пароль"
           required
@@ -260,21 +273,21 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           }
         />
 
-        <button
+        <Button
           type="submit"
-          aria-busy={isSubmitting || undefined}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-(--red) text-button text-white transition hover:bg-(--middle-red) disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:bg-(--red)"
+          className="h-12 w-full"
+          isLoading={isSubmitting}
+          loadingLabel="Створюємо профіль…"
         >
-          {isSubmitting && <Spinner />}
-          {isSubmitting ? "Створюємо профіль…" : "Зареєструватися"}
-        </button>
+          Зареєструватися
+        </Button>
 
         <p className="text-center text-small text-(--dark-grey)">
-          Вже маєш акаунт?{" "}
+          Вже маєте акаунт?{" "}
           <button
             type="button"
             onClick={onLoginClick}
-            className="font-bold text-(--red) hover:text-(--dark-red)"
+            className="text-small-bold text-(--red) hover:text-(--dark-red)"
           >
             Увійти
           </button>

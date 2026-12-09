@@ -1,13 +1,10 @@
-type GroupPlansTabProps = {
-  groupId: string;
-};
+import Card from "@/shared/components/Card";
+import FeaturePlaceholder from "@/shared/components/FeaturePlaceholder";
 
-export default function GroupPlansTab({ groupId }: GroupPlansTabProps) {
+export default function GroupPlansTab() {
   return (
-    <div className="rounded-[20px] border-4 border-dashed border-(--light-green) bg-(--white) px-4 py-16">
-      <p className="text-center text-small text-(--dark-grey)">
-        Плани для цієї групи з’являться пізніше (groupId: {groupId})
-      </p>
-    </div>
+    <Card>
+      <FeaturePlaceholder compact feature="Плани групи" />
+    </Card>
   );
 }
