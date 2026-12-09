@@ -98,7 +98,7 @@ export default function SupportForm({ errorMessage }: SupportFormProps) {
               aria-pressed={category === value}
               className={`rounded-full px-4 py-2 text-small-bold transition ${
                 category === value
-                  ? "bg-(--red) text-white"
+                  ? "bg-(--red) text-(--white)"
                   : "bg-(--grey)/40 text-(--dark-grey) hover:text-(--red)"
               }`}
             >

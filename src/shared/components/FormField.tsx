@@ -41,7 +41,7 @@ export default function FormField({
           value={value}
           onChange={onChange}
           className={`w-full rounded-2xl border border-(--grey) bg-(--grey)/40 py-3.5 text-(--black) outline-none transition placeholder:text-(--dark-grey) focus:border-(--red) focus:border-[2px] text-placeholder
-            focus:bg-white ${
+            focus:bg-(--white) ${
               icon ? "pl-12" : "pl-4"
             } ${trailing ? "pr-12" : "pr-4"}`}
           aria-invalid={error ? true : undefined}
@@ -57,7 +57,7 @@ export default function FormField({
       {error && (
         <p
           id={`${id}-error`}
-          className="mt-1 px-2 text-sm font-medium text-(--red)"
+          className="mt-1 px-2 text-small-bold text-(--red)"
           role="alert"
         >
           {error}

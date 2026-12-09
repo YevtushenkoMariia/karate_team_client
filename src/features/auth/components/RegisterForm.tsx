@@ -91,7 +91,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
             onClick={() => setRole("SPORTSMAN")}
             className={`h-8 flex-1 rounded-xl text-small-bold transition ${
               role === "SPORTSMAN"
-                ? "bg-(--red) text-white"
+                ? "bg-(--red) text-(--white)"
                 : "text-(--dark-grey) hover:text-(--red)"
             }`}
           >
@@ -102,7 +102,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
             onClick={() => setRole("COACH")}
             className={`h-8 flex-1 rounded-xl text-small-bold transition ${
               role === "COACH"
-                ? "bg-(--red) text-white"
+                ? "bg-(--red) text-(--white)"
                 : "text-(--dark-grey) hover:text-(--red)"
             }`}
           >
@@ -263,7 +263,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
         <button
           type="submit"
           aria-busy={isSubmitting || undefined}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-(--red) text-button text-white transition hover:bg-(--middle-red) disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:bg-(--red)"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-(--red) text-button text-(--white) transition hover:bg-(--middle-red) disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:bg-(--red)"
         >
           {isSubmitting && <Spinner />}
           {isSubmitting ? "Створюємо профіль…" : "Зареєструватися"}
@@ -274,7 +274,7 @@ export default function RegisterForm({ onLoginClick }: RegisterFormProps) {
           <button
             type="button"
             onClick={onLoginClick}
-            className="font-bold text-(--red) hover:text-(--dark-red)"
+            className="text-small-bold text-(--red) hover:text-(--dark-red)"
           >
             Увійти
           </button>

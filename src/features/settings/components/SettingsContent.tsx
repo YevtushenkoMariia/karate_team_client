@@ -46,7 +46,7 @@ export default function SettingsContent() {
           type="button"
           className={clsx(
             "inline-flex items-center gap-2 rounded-full bg-(--red) px-8 py-2",
-            "text-button text-white transition hover:bg-(--middle-red)",
+            "text-button text-(--white) transition hover:bg-(--middle-red)",
           )}
           onClick={handleLogout}
         >

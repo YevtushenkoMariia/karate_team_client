@@ -30,17 +30,19 @@ export default function Avatar({
   className,
 }: AvatarProps) {
   const letters = userFormatter.GetAvatarLetter(name, surname);
-  const backgroundColor = userFormatter.getAvatarColor(colorSeed ?? letters);
+  const { background, color } = userFormatter.getAvatarColor(
+    colorSeed ?? letters,
+  );
 
   return (
     <div
       className={clsx(
         "flex shrink-0 items-center justify-center rounded-full",
-        "font-heading font-bold text-(--white)",
+        "font-heading font-bold",
         SIZE_CLASSNAMES[size],
         className,
       )}
-      style={{ backgroundColor }}
+      style={{ backgroundColor: background, color }}
     >
       {letters || (
         <User aria-hidden="true" className="h-1/2 w-1/2" strokeWidth={1.5} />

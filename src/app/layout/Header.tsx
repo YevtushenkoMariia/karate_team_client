@@ -62,7 +62,7 @@ export default function Header({
             colorSeed={displayName}
             size="sm"
           />
-          <span className="hidden font-body text-sm font-semibold text-(--black) sm:inline">
+          <span className="hidden text-small-bold text-(--black) sm:inline">
             {displayName}
           </span>
         </button>

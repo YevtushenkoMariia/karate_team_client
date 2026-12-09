@@ -117,7 +117,7 @@ export default function NavigationSideBar({
                         ? "justify-center px-2 py-3"
                         : "gap-3 px-3 py-2.5",
                       isActive
-                        ? "bg-(--active-nav-bg) text-(--red)"
+                        ? "bg-(--active-nav-bg) text-(--dark-red)"
                         : "text-(--medium-black) hover:bg-(--hover-nav-bg)",
                     )
                   }
@@ -127,20 +127,11 @@ export default function NavigationSideBar({
                       <Icon
                         className={clsx(
                           "h-5 w-5 shrink-0 transition-colors",
-                          isActive ? "text-(--red)" : "text-(--medium-grey)",
+                          isActive ? "text-(--dark-red)" : "text-(--dark-grey)",
                         )}
                         strokeWidth={isActive ? 2.25 : 1.75}
                       />
-                      {!collapsed && (
-                        <span
-                          className={clsx(
-                            "font-body text-sm transition-colors",
-                            isActive ? "font-bold" : "",
-                          )}
-                        >
-                          {item.navLabel}
-                        </span>
-                      )}
+                      {!collapsed && <span>{item.navLabel}</span>}
                     </>
                   )}
                 </NavLink>

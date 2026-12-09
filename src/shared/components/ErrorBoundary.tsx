@@ -86,7 +86,7 @@ export default class ErrorBoundary extends Component<
           <button
             type="button"
             onClick={this.handleRetry}
-            className="rounded-full bg-(--red) px-5 py-2.5 text-button text-white transition hover:bg-(--middle-red)"
+            className="rounded-full bg-(--red) px-5 py-2.5 text-button text-(--white) transition hover:bg-(--middle-red)"
           >
             {MESSAGES.retry}
           </button>

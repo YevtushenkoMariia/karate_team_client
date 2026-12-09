@@ -38,6 +38,8 @@ export default function GroupRow({ groupData }: GroupRowProps) {
       hover:border-(--light-grey)
       hover:shadow-md
       active:scale-[0.99]
+      motion-reduce:hover:translate-y-0
+      motion-reduce:active:scale-100
       cursor-pointer
       "
     >
@@ -54,12 +56,7 @@ export default function GroupRow({ groupData }: GroupRowProps) {
 
           {/* Main info */}
           <div className="min-w-0 text-left">
-            <h3
-              className="truncate r text-body-bold -title text-(--black)
-              "
-            >
-              {groupData.name}
-            </h3>
+            <h3 className="truncate text-body-bold">{groupData.name}</h3>
 
             <div className="mt-2 flex flex-col gap-y-2 ">
               <div

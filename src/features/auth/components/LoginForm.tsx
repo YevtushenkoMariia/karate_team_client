@@ -131,7 +131,7 @@ export default function LoginForm({ onRegisterClick }: LoginFormProps) {
         <button
           type="submit"
           aria-busy={isSubmitting || undefined}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-(--red) text-button text-white transition hover:bg-(--middle-red) disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:bg-(--red)"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-(--red) text-button text-(--white) transition hover:bg-(--middle-red) disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:bg-(--red)"
         >
           {isSubmitting && <Spinner />}
           {isSubmitting ? "Входимо…" : "Увійти"}

@@ -10,7 +10,7 @@ type FieldRowProps = {
 export default function FieldRow({ label, fieldId, children }: FieldRowProps) {
   return (
     <div className="py-2 first:pt-0">
-      <dt className="text-label text-[color:var(--dark-grey)]">
+      <dt className="text-label">
         {fieldId ? <label htmlFor={fieldId}>{label}</label> : label}
       </dt>
       <dd>{children}</dd>

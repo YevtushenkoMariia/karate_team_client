@@ -31,7 +31,7 @@ export default function TextareaField({
         id={id}
         name={id}
         rows={rows}
-        className={`w-full rounded-2xl border border-(--grey) bg-(--grey)/40 px-4 py-3 text-placeholder text-(--black) outline-none transition placeholder:text-(--dark-grey) focus:border-[2px] focus:border-(--red) focus:bg-white disabled:opacity-60 ${className ?? ""}`}
+        className={`w-full rounded-2xl border border-(--grey) bg-(--grey)/40 px-4 py-3 text-placeholder text-(--black) outline-none transition placeholder:text-(--dark-grey) focus:border-[2px] focus:border-(--red) focus:bg-(--white) disabled:opacity-60 ${className ?? ""}`}
         aria-invalid={error ? true : undefined}
         aria-describedby={
           error ? `${id}-error` : hint ? `${id}-hint` : undefined
@@ -41,14 +41,14 @@ export default function TextareaField({
       {error ? (
         <p
           id={`${id}-error`}
-          className="mt-1 px-2 text-sm font-medium text-(--red)"
+          className="mt-1 px-2 text-small-bold text-(--red)"
           role="alert"
         >
           {error}
         </p>
       ) : (
         hint && (
-          <p id={`${id}-hint`} className="mt-1 px-2 text-sm text-(--dark-grey)">
+          <p id={`${id}-hint`} className="mt-1 px-2 text-caption">
             {hint}
           </p>
         )

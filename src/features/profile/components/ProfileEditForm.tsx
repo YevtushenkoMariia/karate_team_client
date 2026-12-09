@@ -27,7 +27,7 @@ type ProfileEditFormProps = {
 };
 
 const fieldControlClassName =
-  " w-full bg-transparent text-small-bold text-(--black) outline-none placeholder:text-[color:var(--dark-grey)]";
+  "w-full rounded-sm bg-transparent text-small-bold text-(--black) placeholder:text-(--dark-grey)";
 
 /**
  * Довідник може не містити поточного значення профілю
@@ -68,7 +68,7 @@ export default function ProfileEditForm({
   };
 
   const listClassName =
-    "flex h-full flex-col divide-y divide-[color:var(--grey)] rounded-[20px] bg-(--white) px-8 py-6 shadow-md";
+    "flex h-full flex-col divide-y divide-(--grey) rounded-[20px] bg-(--white) px-8 py-6 shadow-md";
 
   const clubField = (
     <FieldRow label="Клуб" fieldId="profile-club">

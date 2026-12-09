@@ -18,8 +18,8 @@ type ButtonProps = {
 } & ButtonHTMLAttributes<HTMLButtonElement>;
 
 const VARIANT_CLASSNAMES: Record<ButtonVariant, string> = {
-  primary: "bg-(--red) text-white hover:bg-(--middle-red)",
-  secondary: "bg-(--light-green) text-white hover:opacity-90",
+  primary: "bg-(--red) text-(--white) hover:bg-(--middle-red)",
+  secondary: "bg-(--green) text-(--white) hover:opacity-90",
   ghost: "text-(--dark-grey) hover:bg-(--hover-nav-bg) hover:text-(--black)",
   outline: "border-2 border-(--grey) text-(--green) hover:bg-(--avatar-bg)",
 };

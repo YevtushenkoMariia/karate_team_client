@@ -22,8 +22,8 @@ type ProfileCardProps = {
 
 const inputClassName = clsx(
   "w-full bg-transparent text-small-bold",
-  "text-(--black) outline-none placeholder:font-normal",
-  "placeholder:text-[color:var(--dark-grey)]",
+  "rounded-sm text-(--black) placeholder:font-normal",
+  "placeholder:text-(--dark-grey)",
 );
 
 /** Картка користувача: аватар, ім'я, роль і перехід у режим редагування. */
@@ -52,7 +52,7 @@ export default function ProfileCard({
           name={name}
           surname={surname}
           size="xl"
-          className="self-center ring-1 ring-[color:var(--light-green)]/20"
+          className="self-center ring-1 ring-(--light-green)/20"
         />
       </div>
 
@@ -77,7 +77,7 @@ export default function ProfileCard({
             </Button>
           </>
         ) : (
-          <dl className="flex flex-col divide-y divide-[color:var(--grey)] py-2">
+          <dl className="flex flex-col divide-y divide-(--grey) py-2">
             <FieldRow label="Ім'я" fieldId="profile-name">
               <input
                 id="profile-name"

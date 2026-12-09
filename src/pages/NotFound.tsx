@@ -18,7 +18,7 @@ export default function NotFound() {
       </p>
       <Link
         to={target}
-        className="rounded-full bg-(--red) px-5 py-2.5 text-button text-white transition hover:bg-(--middle-red)"
+        className="rounded-full bg-(--red) px-5 py-2.5 text-button text-(--white) transition hover:bg-(--middle-red)"
       >
         {isAuthenticated ? "На головну" : "До входу"}
       </Link>

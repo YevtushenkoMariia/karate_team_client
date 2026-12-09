@@ -26,7 +26,7 @@ const COLORS = [
   { name: "Світлий сірий", token: "--light-grey", value: "#f5f5f5" },
   { name: "Додатковий світлий", token: "--dark-white", value: "#f5f5f5" },
   { name: "Сірий", token: "--grey", value: "#e7e7e7" },
-  { name: "Текст другорядний", token: "--dark-grey", value: "#7f868b" },
+  { name: "Текст другорядний", token: "--dark-grey", value: "#666c72" },
   { name: "Текст приглушений", token: "--medium-black", value: "#596169" },
   { name: "Чорнильний", token: "--black", value: "#051228" },
   { name: "Основний червоний", token: "--red", value: "#dc1c33" },
@@ -125,7 +125,7 @@ export default function UiIdentity() {
             {COLORS.map((color) => (
               <div
                 key={color.token}
-                className="group rounded-2xl border border-(--grey) bg-(--white) p-3 transition hover:-translate-y-0.5 hover:shadow-md"
+                className="group rounded-2xl border border-(--grey) bg-(--white) p-3 transition hover:-translate-y-0.5 hover:shadow-md motion-reduce:hover:translate-y-0"
                 title={`${color.token}: ${color.value}`}
               >
                 <div
@@ -147,7 +147,7 @@ export default function UiIdentity() {
           <Card className="p-4">
             <p className="text-small-bold text-(--black)">Похідні UI-токени</p>
             <div className="mt-3 flex flex-wrap gap-2 text-xs">
-              <span className="rounded-full bg-(--active-nav-bg) px-3 py-1.5 text-(--red)">
+              <span className="rounded-full bg-(--active-nav-bg) px-3 py-1.5 text-(--dark-red)">
                 Активна навігація
               </span>
               <span className="rounded-full bg-(--hover-nav-bg) px-3 py-1.5 text-(--black)">
@@ -265,7 +265,7 @@ export default function UiIdentity() {
                 onClick={() => setIsToggleSelected((selected) => !selected)}
                 className={`rounded-full px-4 py-2 text-small-bold transition ${
                   isToggleSelected
-                    ? "bg-(--red) text-white"
+                    ? "bg-(--red) text-(--white)"
                     : "bg-(--grey)/40 text-(--dark-grey) hover:text-(--red)"
                 }`}
               >
